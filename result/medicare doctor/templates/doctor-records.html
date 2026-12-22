@@ -1,0 +1,622 @@
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MediCare – Hồ sơ khám bệnh</title>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root{--teal:#0f8f80;--teal-d:#0b6f63;--teal-l:#e3f4f1;--bg:#f2f7f7;--ink:#14282b;--mut:#7a8f92;--line:#e3ecec;--amber:#fdf1d3;--amber-t:#a9741a;--blue:#e8eef7;--blue-t:#4a6288;--red:#e5484d;--r:16px}
+*{box-sizing:border-box;margin:0}
+body{font-family:'Be Vietnam Pro',system-ui,sans-serif;background:var(--bg);color:var(--ink);font-size:13px}
+button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.app{display:grid;grid-template-columns:240px 1fr;min-height:100vh}
+aside{background:#fff;border-right:1px solid var(--line);padding:18px;display:flex;flex-direction:column;gap:6px;position:sticky;top:0;height:100vh}
+.brand{display:flex;gap:12px;align-items:center;margin-bottom:20px}
+.brand i{width:44px;height:44px;border-radius:12px;background:var(--teal-l);color:var(--teal);display:grid;place-items:center}
+.brand i svg{width:22px;height:22px}
+.brand b{font-size:19px;color:var(--teal-d);display:block}.brand small{font-size:9.5px;color:var(--teal);font-weight:600}
+.grp{font-size:11px;color:var(--mut);font-weight:600;margin:0 0 6px 8px}
+nav button{display:flex;align-items:center;gap:12px;width:100%;padding:10px 12px;border-radius:12px;font-size:14px;color:#4a5f62;text-align:left}
+nav button:hover{background:var(--bg)}
+nav button.on{background:var(--teal-l);color:var(--teal-d);font-weight:600}
+nav .bd{margin-left:auto;background:#fde8e8;color:var(--red);border-radius:99px;font-size:11px;padding:2px 8px}
+.help{margin-top:auto;border:1px solid var(--line);border-radius:var(--r);padding:14px;background:var(--bg)}
+.help h4{font-size:13.5px;margin:10px 0 6px}.help p{color:var(--mut);font-size:13px;line-height:1.5}.help a{color:var(--teal-d);font-weight:600;display:inline-flex;gap:6px;margin-top:12px;text-decoration:none}
+.status{font-size:12px;color:var(--mut);display:flex;gap:8px;align-items:center;margin-top:12px}.status i{width:10px;height:10px;border-radius:50%;background:#2fbf71}
+main{min-width:0}
+header{height:68px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;padding:0 28px;gap:16px}
+.crumb{color:var(--mut)}.crumb b{color:var(--ink);font-weight:500}
+.sp{flex:1}.today{color:var(--mut)}
+.ib{width:38px;height:38px;border:1px solid var(--line);border-radius:12px;display:grid;place-items:center;position:relative;background:#fff}
+.ib .dot{position:absolute;top:8px;right:10px;width:8px;height:8px;background:var(--red);border-radius:50%}
+.me{display:flex;gap:12px;align-items:center}.av{width:36px;height:36px;border-radius:50%;background:var(--teal-l);color:var(--teal-d);display:grid;place-items:center;font-weight:700}
+.me b{display:block}.me small{color:var(--mut);font-size:12px}
+.out{display:flex;gap:8px;align-items:center;padding:9px 14px;border:1px solid var(--line);border-radius:12px;color:#4a5f62}
+.wrap{padding:24px 28px}
+.hello{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:20px}
+.hello small{color:var(--teal);font-weight:600;font-size:12px}
+h1{font-size:26px;margin:8px 0 6px;font-weight:600}.hello p{color:var(--mut)}.hello p b{color:var(--teal-d)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:9px 14px;border-radius:10px;border:1px solid var(--line);background:#fff;font-weight:500}
+.btn.pri{background:var(--teal);color:#fff;border-color:var(--teal);font-weight:600}.btn.pri:hover{background:var(--teal-d)}
+.btn:disabled{opacity:.5;cursor:wait}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:16px}
+.st{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:16px;display:flex;gap:12px;align-items:flex-start}
+.st i{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:var(--teal-l);color:var(--teal)}
+.st.a i{background:var(--amber);color:var(--amber-t)}.st.b i{background:var(--blue);color:var(--blue-t)}
+.st small{font-size:10px;color:var(--mut);font-weight:600;display:block}.st strong{font-size:26px;font-weight:600;display:block;line-height:1.2}.st span{font-size:11px;color:var(--mut)}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) 310px;gap:16px;align-items:start}
+.card{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:18px}
+.card h3{font-size:16px;font-weight:500}.card .sub{color:var(--mut);font-size:12px;margin:4px 0 12px}
+.ch{display:flex;justify-content:space-between;align-items:baseline}.ch a{color:var(--teal-d);font-weight:600;font-size:12.5px;text-decoration:none}
+.tabs{display:flex;gap:24px;border-bottom:1px solid var(--line);margin-bottom:6px}
+.tabs button{padding:10px 0;color:var(--mut);font-size:13px;border-bottom:2px solid transparent;margin-bottom:-1px}
+.tabs button.on{color:var(--teal-d);font-weight:600;border-color:var(--teal)}
+.tabs em{font-style:normal;background:var(--teal-l);border-radius:99px;padding:1px 7px;font-size:11px;margin-left:4px}
+.row{display:grid;grid-template-columns:54px 40px minmax(0,1fr) auto auto auto;gap:12px;align-items:center;padding:12px 10px;border-bottom:1px solid var(--line)}
+.row:last-child{border:0}.row.next{background:#f1faf8;border:1px solid #cfe9e4;border-radius:14px}
+.tm b{font-size:15px;display:block}.tm small{color:var(--mut);font-size:11px}
+.pa{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;font-weight:700;background:var(--teal-l);color:var(--teal-d)}
+.pn b{font-weight:600}.pn small{color:var(--mut);margin-left:6px;font-size:11px}.pn p{color:#4a5f62;margin:2px 0;font-size:12.5px}
+.pn .w{display:flex;gap:6px;align-items:center;color:var(--mut);font-size:12px}.pn .w svg{width:15px;height:15px}
+.tag{font-size:11px;padding:4px 9px;border-radius:99px;white-space:nowrap;background:#e8f3ef;color:var(--teal-d)}
+.tag.waiting{background:var(--amber);color:var(--amber-t)}.tag.confirmed{background:var(--blue);color:var(--blue-t)}.tag.in_progress{background:#dff1fb;color:#1a6e99}
+.lnk{color:var(--teal-d);font-weight:600;font-size:12.5px}
+.empty{padding:40px;text-align:center;color:var(--mut)}
+.nx .top{display:flex;justify-content:space-between;align-items:center}.nx small{font-size:11px;color:var(--teal);font-weight:600}
+.nx h3{margin:10px 0}.pbox{display:flex;gap:12px;align-items:center;background:var(--bg);padding:12px;border-radius:14px;margin-bottom:12px}
+.kv{padding:9px 0;border-bottom:1px solid var(--line)}.kv small{display:block;font-size:10.5px;color:var(--mut);font-weight:600;margin-bottom:4px}
+.nx .btn{width:100%;margin-top:14px;padding:11px}.nx .lnk{display:block;text-align:center;margin-top:14px;font-size:12.5px}
+.note{display:flex;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}.note:last-child{border:0}
+.note i{width:36px;height:36px;border-radius:10px;background:var(--teal-l);color:var(--teal);display:grid;place-items:center}.note.a i{background:var(--amber);color:var(--amber-t)}.note.b i{background:var(--blue);color:var(--blue-t)}
+.note b{font-size:13px;display:block}.note small{color:var(--mut);font-size:12px}
+.hide{display:none!important}
+.mask{position:fixed;inset:0;background:rgba(20,40,43,.45);display:grid;place-items:center;padding:20px;z-index:20}
+.modal{background:#fff;border-radius:20px;padding:28px;width:min(560px,100%);max-height:90vh;overflow:auto}
+.modal h3{font-size:20px;margin-bottom:16px}.modal label{display:block;font-size:12px;color:var(--mut);font-weight:600;margin:14px 0 6px}
+.modal textarea{width:100%;font:inherit;padding:12px;border:1px solid var(--line);border-radius:12px;min-height:80px;resize:vertical}
+.acts{display:flex;gap:10px;justify-content:flex-end;margin-top:22px}
+.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;padding:12px 20px;border-radius:12px;z-index:30}
+.toast.err{background:var(--red)}
+@media(max-width:1100px){.cols{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:800px){.app{grid-template-columns:1fr}aside{position:static;height:auto}.help{display:none}.wrap{padding:20px}header{padding:0 20px}.row{grid-template-columns:60px 1fr;row-gap:10px}.row .pa{display:none}.row>*:nth-child(n+4){grid-column:2}}
+.patient-head{margin-bottom:20px}.eyebrow{color:var(--teal);font-weight:700;letter-spacing:1.5px}.patient-muted{color:var(--mut);line-height:1.7}.patient-toolbar{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:18px}.patient-toolbar input{font:inherit;border:1px solid var(--line);padding:12px 14px;border-radius:12px;min-width:300px;max-width:100%;width:430px}.patient-toolbar span{color:var(--mut)}.patient-scroll{overflow-x:auto}.patient-table{width:100%;border-collapse:collapse;text-align:left;min-width:720px}.patient-table th{background:var(--bg);font-size:10px;letter-spacing:.5px;color:var(--mut);padding:16px 14px}.patient-table td{border-bottom:1px solid var(--line);padding:17px 14px;color:#4a5f62}.patient-identity{display:flex;gap:12px;align-items:center}.patient-identity b{color:var(--ink);display:block}.patient-identity small{display:block;color:var(--mut);margin-top:5px}.patient-foot{margin-top:16px;font-size:11px}
+.toolbar {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.toolbar input {
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 12px;
+    color: var(--ink);
+    background: white;
+}
+
+#search {
+    flex: 1;
+    min-width: 200px;
+}
+
+.table-scroll {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+    min-width: 760px;
+}
+
+th {
+    background: var(--bg);
+    color: var(--mut);
+    font-size: 11px;
+    padding: 16px;
+}
+
+td {
+    padding: 18px 16px;
+    border-bottom: 1px solid var(--line);
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+
+td small {
+    display: block;
+    color: var(--mut);
+}
+
+
+
+
+
+.empty {
+    text-align: center;
+    color: var(--mut);
+    padding: 40px;
+}
+
+.error {
+    color: #b42318;
+}
+
+.footer {
+    margin-top: 18px;
+    color: var(--mut);
+    font-size: 12px;
+}
+
+dialog {
+    border: none;
+    border-radius: 20px;
+    width: min(650px, 94vw);
+    max-height: 90vh;
+    overflow-y: auto;
+    padding: 28px;
+    margin: auto;
+    color: var(--ink);
+}
+
+dialog::backdrop {
+    background: rgba(20, 40, 43, .45);
+}
+
+dialog h2 {
+    font-size: 22px;
+    margin-bottom: 18px;
+}
+
+.detail {
+    padding: 12px 0;
+    border-bottom: 1px solid var(--line);
+}
+
+.detail small {
+    display: block;
+    font-size: 11px;
+    color: var(--mut);
+    font-weight: 600;
+    margin-bottom: 6px;
+}
+
+.detail p {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    line-height: 1.7;
+}
+
+.actions {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 22px;
+}
+
+
+.muted{color:var(--mut)} .toolbar input{font:inherit} .toolbar{margin-bottom:18px} .footer{font-size:11px} .record-head{margin-bottom:20px} .record-head .eyebrow{font-size:12px} .link{color:var(--teal-d);font-weight:600;font-size:12.5px} dialog{width:min(560px,94vw)} dialog h2{font-size:20px;margin-bottom:16px} .detail{padding:9px 0} .detail small{font-size:10.5px;margin-bottom:4px} .detail p{line-height:1.5} th{font-size:10px;letter-spacing:.5px;padding:16px 14px} td{padding:17px 14px;color:#4a5f62} td b{color:var(--ink)} @media(max-width:800px){header{height:auto;min-height:68px;flex-wrap:wrap;padding:12px 20px}.stats{grid-template-columns:1fr}}
+</style>
+</head>
+
+<body>
+<div class="app">
+
+<aside>
+  <div class="brand"><i><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></i><div><b>MediCare</b><small>CỔNG THÔNG TIN BÁC SĨ</small></div></div>
+  <div class="grp">KHÔNG GIAN LÀM VIỆC</div>
+  <nav id="nav"></nav>
+  <div class="help"><svg viewBox="0 0 24 24" style="color:var(--teal)"><path d="M20.8 5.6a5.5 5.5 0 0 0-7.8 0L12 6.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 22l8.8-8.6a5.5 5.5 0 0 0 0-7.8z"/></svg>
+    <h4>Cần hỗ trợ vận hành?</h4><p>Đội ngũ MediCare luôn sẵn sàng hỗ trợ bác sĩ.</p><a href="mailto:support@medicare.vn">Liên hệ hỗ trợ</a></div>
+  <div class="status"><i></i>Hệ thống hoạt động ổn định</div>
+</aside>
+<main>
+  <header>
+    <div class="crumb">Bác sĩ &nbsp;/&nbsp; <b id="crumb">Hồ sơ khám bệnh</b></div><div class="sp"></div>
+    <div class="today" id="todayTxt"></div>
+    <button class="ib" id="bell" aria-label="Thông báo"><svg viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9M13.7 21a2 2 0 0 1-3.4 0"/></svg><span class="dot"></span></button>
+    <div class="me"><div class="av" id="meAv">BS</div><div><b id="meName">…</b><small id="meSpec"></small></div></div>
+    <button class="out" id="logout"><svg viewBox="0 0 24 24"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4M10 17l5-5-5-5M15 12H3"/></svg>Đăng xuất</button>
+  </header>
+    <div class="wrap">
+        <div class="record-head"><small class="eyebrow">HỒ SƠ BỆNH ÁN ĐIỆN TỬ</small>
+        <h1>Hồ sơ khám bệnh</h1>
+
+        <p class="muted">
+            Quản lý và tra cứu kết quả các ca khám đã hoàn thành.
+        </p>
+
+        </div>
+        <div class="stats">
+            <div class="st "><i><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zM14 2v6h6"/></svg></i><div>
+                <small>TỔNG HỒ SƠ</small>
+                <strong id="total">—</strong>
+                <span>Hồ sơ đã lưu</span>
+            </div></div>
+
+            <div class="st a"><i><svg viewBox="0 0 24 24"><path d="M3 4h18v18H3zM16 2v4M8 2v4M3 10h18"/></svg></i><div>
+                <small>HỒ SƠ HÔM NAY</small>
+                <strong id="todayCount">—</strong>
+                <span>Theo ngày khám</span>
+            </div></div>
+
+            <div class="st b"><i><svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8"/></svg></i><div>
+                <small>BỆNH NHÂN</small>
+                <strong id="patientCount">—</strong>
+                <span>Theo mã bệnh nhân</span>
+            </div></div>
+        </div>
+
+        <div class="card">
+            <div class="toolbar">
+                <input
+                    id="search"
+                    type="search"
+                    placeholder="Tìm tên, mã bệnh nhân, mã lịch hẹn..."
+                    aria-label="Tìm kiếm hồ sơ"
+                >
+
+                <input
+                    id="dateFilter"
+                    type="date"
+                    aria-label="Lọc theo ngày khám"
+                >
+
+                <button class="btn" id="reset">
+                    Xóa bộ lọc
+                </button>
+
+                <button class="btn pri" id="reload">
+                    Làm mới
+                </button>
+            </div>
+
+            <div class="table-scroll">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>BỆNH NHÂN</th>
+                            <th>MÃ LỊCH HẸN</th>
+                            <th>NGÀY KHÁM</th>
+                            <th>CHẨN ĐOÁN</th>
+                            <th>TRẠNG THÁI</th>
+                            <th>THAO TÁC</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="recordRows">
+                        <tr>
+                            <td colspan="6" class="empty">
+                                Đang tải hồ sơ khám bệnh...
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <p class="footer" id="resultCount"></p>
+        </div>
+    </div>
+</main>
+</div>
+
+<dialog id="recordModal">
+    <h2 id="modalTitle">Chi tiết hồ sơ</h2>
+    <div id="modalBody"></div>
+
+    <div class="actions">
+        <button class="btn" id="closeModal">Đóng</button>
+    </div>
+</dialog>
+
+<script>
+const $ = id => document.getElementById(id);
+
+let records = [];
+let loaded = false;
+
+const esc = value => String(value ?? '').replace(
+    /[&<>"']/g,
+    c => ({
+        '&': '&amp;',
+        '<': '&lt;',
+        '>': '&gt;',
+        '"': '&quot;',
+        "'": '&#39;'
+    }[c])
+);
+
+function localDate() {
+    const d = new Date();
+
+    return [
+        d.getFullYear(),
+        String(d.getMonth() + 1).padStart(2, '0'),
+        String(d.getDate()).padStart(2, '0')
+    ].join('-');
+}
+
+function formatDate(value) {
+    return value
+        ? value.slice(0, 10).split('-').reverse().join('/')
+        : 'Chưa ghi nhận';
+}
+
+function normalize(value) {
+    return String(value ?? '')
+        .toLowerCase()
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '')
+        .replace(/đ/g, 'd')
+        .trim();
+}
+
+$('todayTxt').textContent =
+    'Hôm nay, ' + formatDate(localDate());
+
+const NAV = [['overview', 'Tổng quan', 'M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z'], ['appointments', 'Lịch khám của tôi', 'M3 4h18v18H3zM16 2v4M8 2v4M3 10h18'],
+  ['patients', 'Bệnh nhân', 'M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8M23 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8'],
+  ['records', 'Hồ sơ khám bệnh', 'M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zM14 2v6h6M8 13h8M8 17h8'], ['schedule', 'Lịch làm việc', 'M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20M12 6v6l4 2']];
+
+function renderNav(count = 0) {
+  $('nav').innerHTML = NAV.map(([k,t,p]) => `<button type="button" class="${k === 'records' ? 'on' : ''}" data-go="${k}" ${k === 'records' ? 'aria-current="page"' : ''}><svg viewBox="0 0 24 24"><path d="${p}"/></svg>${t}${k === 'appointments' && count ? `<span class="bd">${count}</span>` : ''}</button>`).join('');
+}
+$('nav').addEventListener('click', e => {
+  const b = e.target.closest('[data-go]'); if (!b) return;
+  const k = b.dataset.go;
+  if (k === 'records') return;
+  location.href = k === 'schedule' ? '/doctor/schedule' : '/doctor/dashboard#' + k;
+});
+$('logout').onclick = () => { const f = document.createElement('form'); f.method = 'POST'; f.action = '/doctor/logout'; document.body.appendChild(f); f.submit(); };
+$('bell').onclick = () => { const t = document.createElement('div'); t.className = 'toast'; t.textContent = 'Chưa có thông báo mới.'; document.body.append(t); setTimeout(() => t.remove(), 3000); };
+async function loadShell() {
+  $('todayTxt').textContent = 'Hôm nay, ' + formatDate(localDate());
+  async function get(path) {
+    const res = await fetch(path, {credentials:'same-origin',cache:'no-store'});
+    if (res.status === 401 || (res.redirected && res.url.includes('/doctor/login'))) { location.replace('/doctor/login'); throw new Error('Phiên đăng nhập hết hạn'); }
+    if (!res.ok) throw new Error('HTTP ' + res.status);
+    return res.json();
+  }
+  await Promise.allSettled([
+    get('/api/doctor/me').then(me => { $('meName').textContent = me.name || 'Bác sĩ'; $('meSpec').textContent = me.specialty || ''; $('meAv').textContent = (me.name || '').replace(/^BS\.?\s*/i,'').trim().split(/\s+/).slice(-2).map(w=>w[0] || '').join('').toUpperCase() || 'BS'; }),
+    get('/api/doctor/appointments?date=' + localDate()).then(list => { if (!Array.isArray(list)) throw new Error('Dữ liệu lịch không hợp lệ'); renderNav(list.length); })
+  ]).then(results => results.forEach(x => { if (x.status === 'rejected') console.warn('Không tải được thông tin header/sidebar', x.reason); }));
+}
+renderNav();
+
+async function loadRecords() {
+    loaded = false;
+    records = [];
+
+    $('total').textContent = '—';
+    $('todayCount').textContent = '—';
+    $('patientCount').textContent = '—';
+    $('resultCount').textContent = '';
+
+    $('reload').disabled = true;
+
+    $('recordRows').innerHTML = `
+        <tr>
+            <td colspan="6" class="empty">
+                Đang tải hồ sơ khám bệnh...
+            </td>
+        </tr>
+    `;
+
+    try {
+        const res = await fetch('/api/doctor/records', {
+            credentials: 'same-origin',
+            cache: 'no-store'
+        });
+
+        if (res.status === 401) {
+            window.location.replace('/doctor/login');
+            return;
+        }
+
+        if (!res.ok) {
+            const error = await res.json().catch(() => ({}));
+
+            throw new Error(
+                error.message || 'Lỗi HTTP ' + res.status
+            );
+        }
+
+        const data = await res.json();
+
+        if (!Array.isArray(data)) {
+            throw new Error('Dữ liệu hồ sơ không hợp lệ');
+        }
+
+        records = data;
+        loaded = true;
+
+        renderStats();
+        renderRecords();
+
+    } catch (error) {
+        $('recordRows').innerHTML = `
+            <tr>
+                <td colspan="6" class="empty error">
+                    ${esc(error.message)}
+                </td>
+            </tr>
+        `;
+    } finally {
+        $('reload').disabled = false;
+    }
+}
+
+function renderStats() {
+    $('total').textContent = records.length;
+
+    $('todayCount').textContent = records.filter(
+        r => r.date === localDate()
+    ).length;
+
+    $('patientCount').textContent = new Set(
+        records
+            .filter(r => r.patientId != null)
+            .map(r => r.patientId)
+    ).size;
+}
+
+function renderRecords() {
+    if (!loaded) return;
+
+    const keyword = normalize($('search').value);
+    const selectedDate = $('dateFilter').value;
+
+    const filtered = records.filter(r => {
+        const content = normalize([
+            r.name,
+            r.patientCode,
+            r.appointmentCode,
+            r.diagnosis
+        ].join(' '));
+
+        return content.includes(keyword)
+            && (!selectedDate || r.date === selectedDate);
+    });
+
+    $('resultCount').textContent =
+        `Hiển thị ${filtered.length}/${records.length} hồ sơ · Dữ liệu từ SQL Server`;
+
+    if (!filtered.length) {
+        $('recordRows').innerHTML = `
+            <tr>
+                <td colspan="6" class="empty">
+                    Không tìm thấy hồ sơ khám bệnh.
+                </td>
+            </tr>
+        `;
+        return;
+    }
+
+    $('recordRows').innerHTML = filtered.map(r => `
+        <tr>
+            <td>
+                <b>${esc(r.name)}</b>
+                <small>${esc(r.patientCode)}</small>
+            </td>
+
+            <td>${esc(r.appointmentCode)}</td>
+
+            <td>
+                ${esc(formatDate(r.date))}
+                <small>${esc(r.time)}</small>
+            </td>
+
+            <td>
+                ${esc(r.diagnosis || 'Chưa ghi nhận')}
+            </td>
+
+            <td>
+                <span class="tag">Hoàn tất</span>
+            </td>
+
+            <td>
+                <button
+                    class="link"
+                    data-record="${esc(r.id)}"
+                >
+                    Xem chi tiết
+                </button>
+            </td>
+        </tr>
+    `).join('');
+}
+
+function showRecord(id) {
+    const r = records.find(
+        item => String(item.id) === String(id)
+    );
+
+    if (!r) return;
+
+    $('modalTitle').textContent =
+        'Hồ sơ ' + r.name;
+
+    const fields = [
+        ['MÃ BỆNH NHÂN', r.patientCode],
+        ['MÃ LỊCH HẸN', r.appointmentCode],
+        ['NGÀY KHÁM', formatDate(r.date)],
+        ['GIỜ KHÁM', r.time],
+        ['LÝ DO KHÁM', r.reason || 'Chưa ghi nhận'],
+        ['CHẨN ĐOÁN', r.diagnosis || 'Chưa ghi nhận'],
+        ['ĐƠN THUỐC', r.prescription || 'Chưa kê đơn'],
+        ['GHI CHÚ', r.note || 'Không có ghi chú']
+    ];
+
+    $('modalBody').innerHTML = fields.map(
+        ([label, value]) => `
+            <div class="detail">
+                <small>${esc(label)}</small>
+                <p>${esc(value)}</p>
+            </div>
+        `
+    ).join('');
+
+    $('recordModal').showModal();
+}
+
+$('recordRows').addEventListener('click', e => {
+    const button = e.target.closest('[data-record]');
+
+    if (button) {
+        showRecord(button.dataset.record);
+    }
+});
+
+$('search').addEventListener('input', renderRecords);
+
+$('dateFilter').addEventListener(
+    'change',
+    renderRecords
+);
+
+$('reset').addEventListener('click', () => {
+    $('search').value = '';
+    $('dateFilter').value = '';
+    renderRecords();
+});
+
+$('reload').addEventListener('click', () => { loadRecords(); loadShell(); });
+
+$('closeModal').addEventListener('click', () => {
+    $('recordModal').close();
+});
+
+window.addEventListener('pagehide', () => {
+    records = [];
+    loaded = false;
+    $('recordRows').textContent = '';
+    $('modalBody').textContent = '';
+    $('modalTitle').textContent = 'Chi tiết hồ sơ';
+    $('resultCount').textContent = '';
+    $('total').textContent = '—';
+    $('todayCount').textContent = '—';
+    $('patientCount').textContent = '—';
+
+    if ($('recordModal').open) {
+        $('recordModal').close();
+    }
+});
+
+window.addEventListener('pageshow', e => {
+    if (e.persisted) { loadRecords(); loadShell(); }
+});
+
+loadRecords();
+loadShell();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,727 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MediCare – Lịch làm việc</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--teal:#0f8f80;--teal-d:#0b6f63;--teal-l:#e3f4f1;--bg:#f2f7f7;--ink:#14282b;--mut:#7a8f92;--line:#e3ecec;--amber:#fdf1d3;--amber-t:#a9741a;--blue:#e8eef7;--blue-t:#4a6288;--red:#e5484d;--r:16px}
+*{box-sizing:border-box;margin:0}
+body{font-family:'Be Vietnam Pro',system-ui,sans-serif;background:var(--bg);color:var(--ink);font-size:13px}
+button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.app{display:grid;grid-template-columns:240px 1fr;min-height:100vh}
+aside{background:#fff;border-right:1px solid var(--line);padding:18px;display:flex;flex-direction:column;gap:6px;position:sticky;top:0;height:100vh}
+.brand{display:flex;gap:12px;align-items:center;margin-bottom:20px}
+.brand i{width:44px;height:44px;border-radius:12px;background:var(--teal-l);color:var(--teal);display:grid;place-items:center}
+.brand i svg{width:22px;height:22px}
+.brand b{font-size:19px;color:var(--teal-d);display:block}.brand small{font-size:9.5px;color:var(--teal);font-weight:600}
+.grp{font-size:11px;color:var(--mut);font-weight:600;margin:0 0 6px 8px}
+nav button{display:flex;align-items:center;gap:12px;width:100%;padding:10px 12px;border-radius:12px;font-size:14px;color:#4a5f62;text-align:left}
+nav button:hover{background:var(--bg)}
+nav button.on{background:var(--teal-l);color:var(--teal-d);font-weight:600}
+nav .bd{margin-left:auto;background:#fde8e8;color:var(--red);border-radius:99px;font-size:11px;padding:2px 8px}
+.help{margin-top:auto;border:1px solid var(--line);border-radius:var(--r);padding:14px;background:var(--bg)}
+.help h4{font-size:13.5px;margin:10px 0 6px}.help p{color:var(--mut);font-size:13px;line-height:1.5}.help a{color:var(--teal-d);font-weight:600;display:inline-flex;gap:6px;margin-top:12px;text-decoration:none}
+.status{font-size:12px;color:var(--mut);display:flex;gap:8px;align-items:center;margin-top:12px}.status i{width:10px;height:10px;border-radius:50%;background:#2fbf71}
+main{min-width:0}
+header{height:68px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;padding:0 28px;gap:16px}
+.crumb{color:var(--mut)}.crumb b{color:var(--ink);font-weight:500}
+.sp{flex:1}.today{color:var(--mut)}
+.ib{width:38px;height:38px;border:1px solid var(--line);border-radius:12px;display:grid;place-items:center;position:relative;background:#fff}
+.ib .dot{position:absolute;top:8px;right:10px;width:8px;height:8px;background:var(--red);border-radius:50%}
+.me{display:flex;gap:12px;align-items:center}.av{width:36px;height:36px;border-radius:50%;background:var(--teal-l);color:var(--teal-d);display:grid;place-items:center;font-weight:700}
+.me b{display:block}.me small{color:var(--mut);font-size:12px}
+.out{display:flex;gap:8px;align-items:center;padding:9px 14px;border:1px solid var(--line);border-radius:12px;color:#4a5f62}
+.wrap{padding:24px 28px}
+.hello{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:20px}
+.hello small{color:var(--teal);font-weight:600;font-size:12px}
+h1{font-size:26px;margin:8px 0 6px;font-weight:600}.hello p{color:var(--mut)}.hello p b{color:var(--teal-d)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:9px 14px;border-radius:10px;border:1px solid var(--line);background:#fff;font-weight:500}
+.btn.pri{background:var(--teal);color:#fff;border-color:var(--teal);font-weight:600}.btn.pri:hover{background:var(--teal-d)}
+.btn:disabled{opacity:.5;cursor:wait}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:16px}
+.st{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:16px;display:flex;gap:12px;align-items:flex-start}
+.st i{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:var(--teal-l);color:var(--teal)}
+.st.a i{background:var(--amber);color:var(--amber-t)}.st.b i{background:var(--blue);color:var(--blue-t)}
+.st small{font-size:10px;color:var(--mut);font-weight:600;display:block}.st strong{font-size:26px;font-weight:600;display:block;line-height:1.2}.st span{font-size:11px;color:var(--mut)}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) 310px;gap:16px;align-items:start}
+.card{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:18px}
+.card h3{font-size:16px;font-weight:500}.card .sub{color:var(--mut);font-size:12px;margin:4px 0 12px}
+.ch{display:flex;justify-content:space-between;align-items:baseline}.ch a{color:var(--teal-d);font-weight:600;font-size:12.5px;text-decoration:none}
+.tabs{display:flex;gap:24px;border-bottom:1px solid var(--line);margin-bottom:6px}
+.tabs button{padding:10px 0;color:var(--mut);font-size:13px;border-bottom:2px solid transparent;margin-bottom:-1px}
+.tabs button.on{color:var(--teal-d);font-weight:600;border-color:var(--teal)}
+.tabs em{font-style:normal;background:var(--teal-l);border-radius:99px;padding:1px 7px;font-size:11px;margin-left:4px}
+.row{display:grid;grid-template-columns:54px 40px minmax(0,1fr) auto auto auto;gap:12px;align-items:center;padding:12px 10px;border-bottom:1px solid var(--line)}
+.row:last-child{border:0}.row.next{background:#f1faf8;border:1px solid #cfe9e4;border-radius:14px}
+.tm b{font-size:15px;display:block}.tm small{color:var(--mut);font-size:11px}
+.pa{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;font-weight:700;background:var(--teal-l);color:var(--teal-d)}
+.pn b{font-weight:600}.pn small{color:var(--mut);margin-left:6px;font-size:11px}.pn p{color:#4a5f62;margin:2px 0;font-size:12.5px}
+.pn .w{display:flex;gap:6px;align-items:center;color:var(--mut);font-size:12px}.pn .w svg{width:15px;height:15px}
+.tag{font-size:11px;padding:4px 9px;border-radius:99px;white-space:nowrap;background:#e8f3ef;color:var(--teal-d)}
+.tag.waiting{background:var(--amber);color:var(--amber-t)}.tag.confirmed{background:var(--blue);color:var(--blue-t)}.tag.in_progress{background:#dff1fb;color:#1a6e99}
+.lnk{color:var(--teal-d);font-weight:600;font-size:12.5px}
+.empty{padding:40px;text-align:center;color:var(--mut)}
+.nx .top{display:flex;justify-content:space-between;align-items:center}.nx small{font-size:11px;color:var(--teal);font-weight:600}
+.nx h3{margin:10px 0}.pbox{display:flex;gap:12px;align-items:center;background:var(--bg);padding:12px;border-radius:14px;margin-bottom:12px}
+.kv{padding:9px 0;border-bottom:1px solid var(--line)}.kv small{display:block;font-size:10.5px;color:var(--mut);font-weight:600;margin-bottom:4px}
+.nx .btn{width:100%;margin-top:14px;padding:11px}.nx .lnk{display:block;text-align:center;margin-top:14px;font-size:12.5px}
+.note{display:flex;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}.note:last-child{border:0}
+.note i{width:36px;height:36px;border-radius:10px;background:var(--teal-l);color:var(--teal);display:grid;place-items:center}.note.a i{background:var(--amber);color:var(--amber-t)}.note.b i{background:var(--blue);color:var(--blue-t)}
+.note b{font-size:13px;display:block}.note small{color:var(--mut);font-size:12px}
+.hide{display:none!important}
+.mask{position:fixed;inset:0;background:rgba(20,40,43,.45);display:grid;place-items:center;padding:20px;z-index:20}
+.modal{background:#fff;border-radius:20px;padding:28px;width:min(560px,100%);max-height:90vh;overflow:auto}
+.modal h3{font-size:20px;margin-bottom:16px}.modal label{display:block;font-size:12px;color:var(--mut);font-weight:600;margin:14px 0 6px}
+.modal textarea{width:100%;font:inherit;padding:12px;border:1px solid var(--line);border-radius:12px;min-height:80px;resize:vertical}
+.acts{display:flex;gap:10px;justify-content:flex-end;margin-top:22px}
+.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;padding:12px 20px;border-radius:12px;z-index:30}
+.toast.err{background:var(--red)}
+@media(max-width:1100px){.cols{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:800px){.app{grid-template-columns:1fr}aside{position:static;height:auto}.help{display:none}.wrap{padding:20px}header{padding:0 20px}.row{grid-template-columns:60px 1fr;row-gap:10px}.row .pa{display:none}.row>*:nth-child(n+4){grid-column:2}}
+.patient-head{margin-bottom:20px}.eyebrow{color:var(--teal);font-weight:700;letter-spacing:1.5px}.patient-muted{color:var(--mut);line-height:1.7}.patient-toolbar{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:18px}.patient-toolbar input{font:inherit;border:1px solid var(--line);padding:12px 14px;border-radius:12px;min-width:300px;max-width:100%;width:430px}.patient-toolbar span{color:var(--mut)}.patient-scroll{overflow-x:auto}.patient-table{width:100%;border-collapse:collapse;text-align:left;min-width:720px}.patient-table th{background:var(--bg);font-size:10px;letter-spacing:.5px;color:var(--mut);padding:16px 14px}.patient-table td{border-bottom:1px solid var(--line);padding:17px 14px;color:#4a5f62}.patient-identity{display:flex;gap:12px;align-items:center}.patient-identity b{color:var(--ink);display:block}.patient-identity small{display:block;color:var(--mut);margin-top:5px}.patient-foot{margin-top:16px;font-size:11px}
+.week-tools{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:16px}.week-tools h3{flex:1}.week-scroll{overflow-x:auto}.week-grid{display:grid;grid-template-columns:repeat(7,minmax(125px,1fr));gap:8px;min-width:910px}.day{border:1px solid var(--line);border-radius:12px;padding:10px;background:var(--bg)}.day.today-day{border-color:var(--teal)}.day h4{margin-bottom:5px}.day>small{color:var(--mut)}.shift{background:white;border:1px solid var(--line);border-radius:10px;padding:10px;margin-top:10px;min-height:125px}.shift.closed{opacity:.75}.shift p{margin:7px 0;font-size:11px}.shift .tag{display:inline-block;margin-top:6px}.shift .bar{height:5px;background:var(--line);border-radius:9px;overflow:hidden}.shift .bar i{display:block;height:100%;background:var(--teal)}.week-note{color:var(--mut);font-size:11px;margin-top:16px}.week-error{color:var(--red)}
+
+/* Thao tác quản lý ca làm việc */
+.shift-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-top: 10px;
+}
+
+.shift-btn {
+    width: 100%;
+    padding: 8px 5px;
+    border-radius: 8px;
+    font-size: 11px;
+    font-weight: 600;
+    border: 1px solid transparent;
+    transition: background .2s;
+}
+
+.shift-btn.close-shift {
+    background: #fff0f0;
+    color: #c03939;
+    border-color: #f3cccc;
+}
+
+.shift-btn.close-shift:hover:not(:disabled) {
+    background: #fbdada;
+}
+
+.shift-btn.open-shift {
+    background: #e3f4f1;
+    color: #0b6f63;
+    border-color: #bde4dc;
+}
+
+.shift-btn.open-shift:hover:not(:disabled) {
+    background: #ccebe5;
+}
+
+.shift-btn.capacity-btn {
+    background: #fff;
+    color: #0b6f63;
+    border-color: #cce4df;
+}
+
+.shift-btn:disabled {
+    background: #edf0f0;
+    color: #98a5a5;
+    border-color: #e3ecec;
+    cursor: not-allowed;
+}
+
+.shift-lock {
+    font-size: 10px;
+    color: #7a8f92;
+    line-height: 1.5;
+    margin-top: 4px;
+}
+
+</style>
+</head>
+<body>
+<div class="app">
+<aside>
+  <div class="brand"><i><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></i><div><b>MediCare</b><small>CỔNG THÔNG TIN BÁC SĨ</small></div></div>
+  <div class="grp">KHÔNG GIAN LÀM VIỆC</div>
+  <nav id="nav"></nav>
+  <div class="help"><svg viewBox="0 0 24 24" style="color:var(--teal)"><path d="M20.8 5.6a5.5 5.5 0 0 0-7.8 0L12 6.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 22l8.8-8.6a5.5 5.5 0 0 0 0-7.8z"/></svg>
+    <h4>Cần hỗ trợ vận hành?</h4><p>Đội ngũ MediCare luôn sẵn sàng hỗ trợ bác sĩ.</p><a href="mailto:support@medicare.vn">Liên hệ hỗ trợ</a></div>
+  <div class="status"><i></i>Hệ thống hoạt động ổn định</div>
+</aside>
+<main>
+  <header>
+    <div class="crumb">Bác sĩ &nbsp;/&nbsp; <b id="crumb">Lịch làm việc</b></div><div class="sp"></div>
+    <div class="today" id="todayTxt"></div>
+    <button class="ib" id="bell" aria-label="Thông báo"><svg viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9M13.7 21a2 2 0 0 1-3.4 0"/></svg><span class="dot"></span></button>
+    <div class="me"><div class="av" id="meAv">BS</div><div><b id="meName">…</b><small id="meSpec"></small></div></div>
+    <button class="out" id="logout"><svg viewBox="0 0 24 24"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4M10 17l5-5-5-5M15 12H3"/></svg>Đăng xuất</button>
+  </header>
+  <div class="wrap">
+    <div class="patient-head"><small class="eyebrow">QUẢN LÝ LỊCH LÀM VIỆC</small><h1>Lịch làm việc</h1><p class="patient-muted">Theo dõi ca làm việc và sức chứa lịch khám của bác sĩ.</p></div>
+<div class="stats"><div class="st"><i><svg viewBox="0 0 24 24"><path d="M3 4h18v18H3zM16 2v4M8 2v4M3 10h18"/></svg></i><div><small>CA ĐANG MỞ</small><strong id="openCount">—</strong><span>Trong tuần đang xem</span></div></div><div class="st a"><i><svg viewBox="0 0 24 24"><path d="M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20M12 6v6l4 2"/></svg></i><div><small>LƯỢT ĐÃ ĐẶT</small><strong id="bookedCount">—</strong><span>Tất cả ca trong tuần</span></div></div><div class="st b"><i><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></i><div><small>SỨC CHỨA CÒN LẠI</small><strong id="availableCount">—</strong><span>Chỉ tính ca đang mở</span></div></div></div>
+<div class="card"><div class="week-tools"><h3 id="weekTitle"></h3><button class="btn" id="prev">‹ Tuần trước</button><button class="btn" id="current">Tuần này</button><button class="btn" id="next">Tuần sau ›</button><button class="btn pri" id="reload">Làm mới</button></div><div id="weekStatus" role="status"></div><div class="week-scroll"><div class="week-grid" id="weekGrid"></div></div><p class="week-note">Sức chứa còn lại không phải số khung giờ có thể đặt. Trang chỉ xem lịch, chưa hỗ trợ đóng/mở ca.</p></div></div></main></div><script>
+const $ = id => document.getElementById(id);
+
+
+
+
+const esc = value => String(value ?? '').replace(
+    /[&<>"']/g,
+    c => ({
+        '&': '&amp;',
+        '<': '&lt;',
+        '>': '&gt;',
+        '"': '&quot;',
+        "'": '&#39;'
+    }[c])
+);
+
+function localDate() {
+    const d = new Date();
+
+    return [
+        d.getFullYear(),
+        String(d.getMonth() + 1).padStart(2, '0'),
+        String(d.getDate()).padStart(2, '0')
+    ].join('-');
+}
+
+function formatDate(value) {
+    return value
+        ? value.slice(0, 10).split('-').reverse().join('/')
+        : 'Chưa ghi nhận';
+}
+
+function normalize(value) {
+    return String(value ?? '')
+        .toLowerCase()
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '')
+        .replace(/đ/g, 'd')
+        .trim();
+}
+
+$('todayTxt').textContent =
+    'Hôm nay, ' + formatDate(localDate());
+
+const NAV = [['overview', 'Tổng quan', 'M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z'], ['appointments', 'Lịch khám của tôi', 'M3 4h18v18H3zM16 2v4M8 2v4M3 10h18'],
+  ['patients', 'Bệnh nhân', 'M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8M23 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8'],
+  ['records', 'Hồ sơ khám bệnh', 'M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zM14 2v6h6M8 13h8M8 17h8'], ['schedule', 'Lịch làm việc', 'M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20M12 6v6l4 2']];
+
+function renderNav(count = 0) {
+  $('nav').innerHTML = NAV.map(([k,t,p]) => `<button type="button" class="${k === 'schedule' ? 'on' : ''}" data-go="${k}" ${k === 'schedule' ? 'aria-current="page"' : ''}><svg viewBox="0 0 24 24"><path d="${p}"/></svg>${t}${k === 'appointments' && count ? `<span class="bd">${count}</span>` : ''}</button>`).join('');
+}
+$('nav').addEventListener('click', e => {
+  const b = e.target.closest('[data-go]'); if (!b) return;
+  const k = b.dataset.go;
+  if (k === 'schedule') return;
+  location.href = k === 'records' ? '/doctor/records' : '/doctor/dashboard#' + k;
+});
+$('logout').onclick = () => { const f = document.createElement('form'); f.method = 'POST'; f.action = '/doctor/logout'; document.body.appendChild(f); f.submit(); };
+$('bell').onclick = () => { const t = document.createElement('div'); t.className = 'toast'; t.textContent = 'Chưa có thông báo mới.'; document.body.append(t); setTimeout(() => t.remove(), 3000); };
+async function loadShell() {
+  $('todayTxt').textContent = 'Hôm nay, ' + formatDate(localDate());
+  async function get(path) {
+    const res = await fetch(path, {credentials:'same-origin',cache:'no-store'});
+    if (res.status === 401 || (res.redirected && res.url.includes('/doctor/login'))) { location.replace('/doctor/login'); throw new Error('Phiên đăng nhập hết hạn'); }
+    if (!res.ok) throw new Error('HTTP ' + res.status);
+    return res.json();
+  }
+  await Promise.allSettled([
+    get('/api/doctor/me').then(me => { $('meName').textContent = me.name || 'Bác sĩ'; $('meSpec').textContent = me.specialty || ''; $('meAv').textContent = (me.name || '').replace(/^BS\.?\s*/i,'').trim().split(/\s+/).slice(-2).map(w=>w[0] || '').join('').toUpperCase() || 'BS'; }),
+    get('/api/doctor/appointments?date=' + localDate()).then(list => { if (!Array.isArray(list)) throw new Error('Dữ liệu lịch không hợp lệ'); renderNav(list.length); })
+  ]).then(results => results.forEach(x => { if (x.status === 'rejected') console.warn('Không tải được thông tin header/sidebar', x.reason); }));
+}
+renderNav();
+
+let shifts = [];
+let ready = false;
+let week = monday(new Date());
+let loading = false;
+let updating = false;
+
+function monday(d) {
+    const x = new Date(
+        d.getFullYear(),
+        d.getMonth(),
+        d.getDate()
+    );
+    x.setDate(x.getDate() - (x.getDay() + 6) % 7);
+    return x;
+}
+
+function add(d, n) {
+    const x = new Date(d);
+    x.setDate(x.getDate() + n);
+    return x;
+}
+
+function iso(d) {
+    return [
+        d.getFullYear(),
+        String(d.getMonth() + 1).padStart(2, '0'),
+        String(d.getDate()).padStart(2, '0')
+    ].join('-');
+}
+
+// Kiểm tra ca đã bắt đầu hay chưa
+function hasStarted(s) {
+    const start = new Date(
+        s.date + 'T' + s.startTime + ':00'
+    );
+
+    return start.getTime() <= Date.now();
+}
+
+// Khóa thao tác khi đang gọi API
+function syncControls() {
+    const busy = loading || updating;
+
+    for (const id of [
+        'prev', 'next', 'current', 'reload'
+    ]) {
+        $(id).disabled = busy;
+    }
+
+    document.querySelectorAll('.shift-btn')
+        .forEach(btn => {
+            btn.disabled =
+                busy || btn.dataset.locked === '1';
+        });
+}
+
+// Tạo các nút thao tác trên từng ca
+function renderShiftActions(s) {
+    const id = Number(s.id);
+    const started = hasStarted(s);
+    const booked = Number(s.booked);
+    const cannotClose = s.active && booked > 0;
+
+    const locked = started || cannotClose;
+
+    let label = s.active
+        ? 'Ngừng nhận lịch'
+        : 'Mở lại ca';
+
+    let reason = '';
+
+    if (started) {
+        label = 'Không thể chỉnh sửa';
+        reason = 'Ca đã bắt đầu hoặc đã qua.';
+    } else if (cannotClose) {
+        label = 'Không thể đóng ca';
+        reason = 'Ca đã có bệnh nhân đặt lịch.';
+    }
+
+    return `
+        <div class="shift-actions">
+            <button
+                class="shift-btn ${
+                    s.active ? 'close-shift' : 'open-shift'
+                }"
+                data-locked="${locked ? '1' : '0'}"
+                ${locked ? 'disabled' : ''}
+                onclick="toggleShift(${id})">
+                ${label}
+            </button>
+
+            <button
+                class="shift-btn capacity-btn"
+                data-locked="${started ? '1' : '0'}"
+                ${started ? 'disabled' : ''}
+                onclick="editCapacity(${id})">
+                Chỉnh sức chứa
+            </button>
+
+            ${reason
+                ? `<p class="shift-lock">${reason}</p>`
+                : ''}
+        </div>
+    `;
+}
+
+// Hiển thị lịch theo tuần
+function renderWeek() {
+    $('weekTitle').textContent =
+        formatDate(iso(week)) + ' – ' +
+        formatDate(iso(add(week, 6)));
+
+    if (!ready) return;
+
+    const days = Array.from(
+        { length: 7 },
+        (_, i) => iso(add(week, i))
+    );
+
+    const rows = shifts.filter(
+        s => days.includes(s.date)
+    );
+
+    $('openCount').textContent =
+        rows.filter(s => s.active).length;
+
+    $('bookedCount').textContent =
+        rows.reduce(
+            (n, s) => n + Number(s.booked), 0
+        );
+
+    $('availableCount').textContent =
+        rows.filter(s => s.active).reduce(
+            (n, s) =>
+                n + Math.max(0, Number(s.available)),
+            0
+        );
+
+    const dayNames = [
+        'Thứ hai',
+        'Thứ ba',
+        'Thứ tư',
+        'Thứ năm',
+        'Thứ sáu',
+        'Thứ bảy',
+        'Chủ nhật'
+    ];
+
+    $('weekGrid').innerHTML = days.map((date, i) => {
+        const items = rows
+            .filter(s => s.date === date)
+            .sort((a, b) =>
+                a.startTime.localeCompare(b.startTime)
+            );
+
+        return `
+            <div class="day ${
+                date === localDate() ? 'today-day' : ''
+            }">
+                <h4>${dayNames[i]}</h4>
+                <small>${formatDate(date)}</small>
+
+                ${items.length
+                    ? items.map(s => `
+                        <div class="shift ${
+                            s.active ? '' : 'closed'
+                        }">
+                            <b>
+                                ${esc(s.startTime)} –
+                                ${esc(s.endTime)}
+                            </b>
+                            <br>
+
+                            <span class="tag ${
+                                s.active ? '' : 'waiting'
+                            }">
+                                ${s.active
+                                    ? 'Đang mở'
+                                    : 'Đã đóng'}
+                            </span>
+
+                            <p>
+                                Đã đặt:
+                                ${esc(s.booked)}/${esc(s.capacity)}
+                            </p>
+
+                            <div class="bar">
+                                <i style="width:${
+                                    Math.max(
+                                        0,
+                                        Math.min(
+                                            100,
+                                            100 * s.booked /
+                                            (s.capacity || 1)
+                                        )
+                                    )
+                                }%"></i>
+                            </div>
+
+                            <p>
+                                Còn lại:
+                                ${s.active
+                                    ? esc(s.available)
+                                    : '0'}
+                            </p>
+
+                            <small>${esc(s.note || '')}</small>
+
+                            ${renderShiftActions(s)}
+                        </div>
+                    `).join('')
+                    : `
+                        <div class="shift">
+                            <small>Không có dữ liệu ca</small>
+                        </div>
+                    `
+                }
+            </div>
+        `;
+    }).join('');
+
+    $('weekStatus').textContent = rows.length
+        ? ''
+        : 'Không có dữ liệu ca làm việc trong tuần này.';
+
+    syncControls();
+}
+
+// Tải lịch từ backend theo tuần đang chọn
+async function loadSchedule() {
+    if (loading) return;
+
+    loading = true;
+    ready = false;
+    shifts = [];
+
+    syncControls();
+    renderWeek();
+
+    $('weekGrid').textContent = '';
+    $('weekStatus').className = '';
+    $('weekStatus').textContent =
+        'Đang tải lịch làm việc...';
+
+    for (const id of [
+        'openCount',
+        'bookedCount',
+        'availableCount'
+    ]) {
+        $(id).textContent = '—';
+    }
+
+    try {
+        const res = await fetch(
+            '/api/doctor/schedule?date=' +
+            encodeURIComponent(iso(week)),
+            {
+                credentials: 'same-origin',
+                cache: 'no-store'
+            }
+        );
+
+        if (
+            res.status === 401 ||
+            (
+                res.redirected &&
+                res.url.includes('/doctor/login')
+            )
+        ) {
+            location.replace('/doctor/login');
+            return;
+        }
+
+        if (!res.ok) {
+            throw new Error('HTTP ' + res.status);
+        }
+
+        const data = await res.json();
+
+        if (!Array.isArray(data.shifts)) {
+            throw new Error(
+                'Dữ liệu ca không hợp lệ'
+            );
+        }
+
+        shifts = data.shifts;
+        ready = true;
+
+        renderWeek();
+
+    } catch (e) {
+        $('weekStatus').className = 'week-error';
+
+        $('weekStatus').textContent =
+            'Không tải được lịch: ' + e.message;
+
+    } finally {
+        loading = false;
+        syncControls();
+    }
+}
+
+// Gọi API cập nhật ca
+async function updateShift(id, payload) {
+    if (updating || loading) return;
+
+    updating = true;
+    syncControls();
+
+    try {
+        const res = await fetch(
+            '/api/doctor/schedule/' + id,
+            {
+                method: 'PATCH',
+                credentials: 'same-origin',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify(payload)
+            }
+        );
+
+        if (
+            res.status === 401 ||
+            (
+                res.redirected &&
+                res.url.includes('/doctor/login')
+            )
+        ) {
+            location.replace('/doctor/login');
+            return;
+        }
+
+        const data = await res.json().catch(() => ({}));
+
+        if (!res.ok || data.success === false) {
+            throw new Error(
+                data.message ||
+                'Cập nhật thất bại: HTTP ' + res.status
+            );
+        }
+
+        await loadSchedule();
+
+        alert(
+            data.message || 'Cập nhật ca thành công!'
+        );
+
+    } catch (e) {
+        alert(e.message);
+        await loadSchedule();
+
+    } finally {
+        updating = false;
+        syncControls();
+    }
+}
+
+// Đóng hoặc mở lại ca
+async function toggleShift(id) {
+    if (updating || loading) return;
+
+    const s = shifts.find(
+        x => Number(x.id) === Number(id)
+    );
+
+    if (!s) return;
+
+    if (hasStarted(s)) {
+        alert('Không thể sửa ca đã bắt đầu hoặc đã qua.');
+        return;
+    }
+
+    if (s.active && Number(s.booked) > 0) {
+        alert('Ca đã có bệnh nhân đặt lịch.');
+        return;
+    }
+
+    const action = s.active
+        ? 'ngừng nhận lịch'
+        : 'mở lại ca';
+
+    const confirmed = confirm(
+        'Bạn có chắc muốn ' + action + '?\n\n' +
+        'Ngày: ' + formatDate(s.date) + '\n' +
+        'Ca: ' + s.startTime + ' – ' + s.endTime
+    );
+
+    if (!confirmed) return;
+
+    await updateShift(id, {
+        active: !s.active
+    });
+}
+
+// Chỉnh số lượt tối đa của ca
+async function editCapacity(id) {
+    if (updating || loading) return;
+
+    const s = shifts.find(
+        x => Number(x.id) === Number(id)
+    );
+
+    if (!s) return;
+
+    if (hasStarted(s)) {
+        alert('Không thể sửa ca đã bắt đầu hoặc đã qua.');
+        return;
+    }
+
+    const minimum = Math.max(
+        1, Number(s.booked)
+    );
+
+    const value = prompt(
+        'Nhập sức chứa mới của ca (' +
+        minimum + '–8 lượt):\n\n' +
+        'Ngày: ' + formatDate(s.date) + '\n' +
+        'Ca: ' + s.startTime + ' – ' + s.endTime +
+        '\nĐã đặt: ' + s.booked + ' lượt',
+        String(s.capacity)
+    );
+
+    if (value === null) return;
+
+    const capacity = Number(value);
+
+    if (
+        !Number.isInteger(capacity) ||
+        capacity < minimum ||
+        capacity > 8
+    ) {
+        alert(
+            'Sức chứa phải là số nguyên từ ' +
+            minimum + ' đến 8.'
+        );
+        return;
+    }
+
+    if (capacity === Number(s.capacity)) return;
+
+    if (!confirm(
+        'Thay đổi sức chứa từ ' +
+        s.capacity + ' thành ' +
+        capacity + ' lượt?'
+    )) return;
+
+    await updateShift(id, { capacity });
+}
+
+// Điều hướng tuần
+$('prev').onclick = () => {
+    week = add(week, -7);
+    loadSchedule();
+};
+
+$('next').onclick = () => {
+    week = add(week, 7);
+    loadSchedule();
+};
+
+$('current').onclick = () => {
+    week = monday(new Date());
+    loadSchedule();
+};
+
+$('reload').onclick = () => {
+    loadSchedule();
+    loadShell();
+};
+
+window.addEventListener('pageshow', e => {
+    if (e.persisted) {
+        loadSchedule();
+        loadShell();
+    }
+});
+
+renderWeek();
+loadSchedule();
+loadShell();
+
+</script></body></html>

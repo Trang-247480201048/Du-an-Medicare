@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MediCare – Cổng thông tin bác sĩ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--teal:#0f8f80;--teal-d:#0b6f63;--teal-l:#e3f4f1;--bg:#f2f7f7;--ink:#14282b;--mut:#7a8f92;--line:#e3ecec;--amber:#fdf1d3;--amber-t:#a9741a;--blue:#e8eef7;--blue-t:#4a6288;--red:#e5484d;--r:16px}
+*{box-sizing:border-box;margin:0}
+body{font-family:'Be Vietnam Pro',system-ui,sans-serif;background:var(--bg);color:var(--ink);font-size:13px}
+button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.app{display:grid;grid-template-columns:240px 1fr;min-height:100vh}
+aside{background:#fff;border-right:1px solid var(--line);padding:18px;display:flex;flex-direction:column;gap:6px;position:sticky;top:0;height:100vh}
+.brand{display:flex;gap:12px;align-items:center;margin-bottom:20px}
+.brand i{width:44px;height:44px;border-radius:12px;background:var(--teal-l);color:var(--teal);display:grid;place-items:center}
+.brand i svg{width:22px;height:22px}
+.brand b{font-size:19px;color:var(--teal-d);display:block}.brand small{font-size:9.5px;color:var(--teal);font-weight:600}
+.grp{font-size:11px;color:var(--mut);font-weight:600;margin:0 0 6px 8px}
+nav button{display:flex;align-items:center;gap:12px;width:100%;padding:10px 12px;border-radius:12px;font-size:14px;color:#4a5f62;text-align:left}
+nav button:hover{background:var(--bg)}
+nav button.on{background:var(--teal-l);color:var(--teal-d);font-weight:600}
+nav .bd{margin-left:auto;background:#fde8e8;color:var(--red);border-radius:99px;font-size:11px;padding:2px 8px}
+.help{margin-top:auto;border:1px solid var(--line);border-radius:var(--r);padding:14px;background:var(--bg)}
+.help h4{font-size:13.5px;margin:10px 0 6px}.help p{color:var(--mut);font-size:13px;line-height:1.5}.help a{color:var(--teal-d);font-weight:600;display:inline-flex;gap:6px;margin-top:12px;text-decoration:none}
+.status{font-size:12px;color:var(--mut);display:flex;gap:8px;align-items:center;margin-top:12px}.status i{width:10px;height:10px;border-radius:50%;background:#2fbf71}
+main{min-width:0}
+header{height:68px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;padding:0 28px;gap:16px}
+.crumb{color:var(--mut)}.crumb b{color:var(--ink);font-weight:500}
+.sp{flex:1}.today{color:var(--mut)}
+.ib{width:38px;height:38px;border:1px solid var(--line);border-radius:12px;display:grid;place-items:center;position:relative;background:#fff}
+.ib .dot{position:absolute;top:8px;right:10px;width:8px;height:8px;background:var(--red);border-radius:50%}
+.me{display:flex;gap:12px;align-items:center}.av{width:36px;height:36px;border-radius:50%;background:var(--teal-l);color:var(--teal-d);display:grid;place-items:center;font-weight:700}
+.me b{display:block}.me small{color:var(--mut);font-size:12px}
+.out{display:flex;gap:8px;align-items:center;padding:9px 14px;border:1px solid var(--line);border-radius:12px;color:#4a5f62}
+.wrap{padding:24px 28px}
+.hello{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:20px}
+.hello small{color:var(--teal);font-weight:600;font-size:12px}
+h1{font-size:26px;margin:8px 0 6px;font-weight:600}.hello p{color:var(--mut)}.hello p b{color:var(--teal-d)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:9px 14px;border-radius:10px;border:1px solid var(--line);background:#fff;font-weight:500}
+.btn.pri{background:var(--teal);color:#fff;border-color:var(--teal);font-weight:600}.btn.pri:hover{background:var(--teal-d)}
+.btn:disabled{opacity:.5;cursor:wait}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:16px}
+.st{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:16px;display:flex;gap:12px;align-items:flex-start}
+.st i{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:var(--teal-l);color:var(--teal)}
+.st.a i{background:var(--amber);color:var(--amber-t)}.st.b i{background:var(--blue);color:var(--blue-t)}
+.st small{font-size:10px;color:var(--mut);font-weight:600;display:block}.st strong{font-size:26px;font-weight:600;display:block;line-height:1.2}.st span{font-size:11px;color:var(--mut)}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) 310px;gap:16px;align-items:start}
+.card{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:18px}
+.card h3{font-size:16px;font-weight:500}.card .sub{color:var(--mut);font-size:12px;margin:4px 0 12px}
+.ch{display:flex;justify-content:space-between;align-items:baseline}.ch a{color:var(--teal-d);font-weight:600;font-size:12.5px;text-decoration:none}
+.tabs{display:flex;gap:24px;border-bottom:1px solid var(--line);margin-bottom:6px}
+.tabs button{padding:10px 0;color:var(--mut);font-size:13px;border-bottom:2px solid transparent;margin-bottom:-1px}
+.tabs button.on{color:var(--teal-d);font-weight:600;border-color:var(--teal)}
+.tabs em{font-style:normal;background:var(--teal-l);border-radius:99px;padding:1px 7px;font-size:11px;margin-left:4px}
+.row{display:grid;grid-template-columns:54px 40px minmax(0,1fr) auto auto auto;gap:12px;align-items:center;padding:12px 10px;border-bottom:1px solid var(--line)}
+.row:last-child{border:0}.row.next{background:#f1faf8;border:1px solid #cfe9e4;border-radius:14px}
+.tm b{font-size:15px;display:block}.tm small{color:var(--mut);font-size:11px}
+.pa{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;font-weight:700;background:var(--teal-l);color:var(--teal-d)}
+.pn b{font-weight:600}.pn small{color:var(--mut);margin-left:6px;font-size:11px}.pn p{color:#4a5f62;margin:2px 0;font-size:12.5px}
+.pn .w{display:flex;gap:6px;align-items:center;color:var(--mut);font-size:12px}.pn .w svg{width:15px;height:15px}
+.tag{font-size:11px;padding:4px 9px;border-radius:99px;white-space:nowrap;background:#e8f3ef;color:var(--teal-d)}
+.tag.waiting{background:var(--amber);color:var(--amber-t)}.tag.confirmed{background:var(--blue);color:var(--blue-t)}.tag.in_progress{background:#dff1fb;color:#1a6e99}
+.lnk{color:var(--teal-d);font-weight:600;font-size:12.5px}
+.empty{padding:40px;text-align:center;color:var(--mut)}
+.nx .top{display:flex;justify-content:space-between;align-items:center}.nx small{font-size:11px;color:var(--teal);font-weight:600}
+.nx h3{margin:10px 0}.pbox{display:flex;gap:12px;align-items:center;background:var(--bg);padding:12px;border-radius:14px;margin-bottom:12px}
+.kv{padding:9px 0;border-bottom:1px solid var(--line)}.kv small{display:block;font-size:10.5px;color:var(--mut);font-weight:600;margin-bottom:4px}
+.nx .btn{width:100%;margin-top:14px;padding:11px}.nx .lnk{display:block;text-align:center;margin-top:14px;font-size:12.5px}
+.note{display:flex;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}.note:last-child{border:0}
+.note i{width:36px;height:36px;border-radius:10px;background:var(--teal-l);color:var(--teal);display:grid;place-items:center}.note.a i{background:var(--amber);color:var(--amber-t)}.note.b i{background:var(--blue);color:var(--blue-t)}
+.note b{font-size:13px;display:block}.note small{color:var(--mut);font-size:12px}
+.hide{display:none!important}
+.mask{position:fixed;inset:0;background:rgba(20,40,43,.45);display:grid;place-items:center;padding:20px;z-index:20}
+.modal{background:#fff;border-radius:20px;padding:28px;width:min(560px,100%);max-height:90vh;overflow:auto}
+.modal h3{font-size:20px;margin-bottom:16px}.modal label{display:block;font-size:12px;color:var(--mut);font-weight:600;margin:14px 0 6px}
+.modal textarea{width:100%;font:inherit;padding:12px;border:1px solid var(--line);border-radius:12px;min-height:80px;resize:vertical}
+.acts{display:flex;gap:10px;justify-content:flex-end;margin-top:22px}
+.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;padding:12px 20px;border-radius:12px;z-index:30}
+.toast.err{background:var(--red)}
+@media(max-width:1100px){.cols{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:800px){.app{grid-template-columns:1fr}aside{position:static;height:auto}.help{display:none}.wrap{padding:20px}header{padding:0 20px}.row{grid-template-columns:60px 1fr;row-gap:10px}.row .pa{display:none}.row>*:nth-child(n+4){grid-column:2}}
+.patient-head{margin-bottom:20px}.eyebrow{color:var(--teal);font-weight:700;letter-spacing:1.5px}.patient-muted{color:var(--mut);line-height:1.7}.patient-toolbar{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:18px}.patient-toolbar input{font:inherit;border:1px solid var(--line);padding:12px 14px;border-radius:12px;min-width:300px;max-width:100%;width:430px}.patient-toolbar span{color:var(--mut)}.patient-scroll{overflow-x:auto}.patient-table{width:100%;border-collapse:collapse;text-align:left;min-width:720px}.patient-table th{background:var(--bg);font-size:10px;letter-spacing:.5px;color:var(--mut);padding:16px 14px}.patient-table td{border-bottom:1px solid var(--line);padding:17px 14px;color:#4a5f62}.patient-identity{display:flex;gap:12px;align-items:center}.patient-identity b{color:var(--ink);display:block}.patient-identity small{display:block;color:var(--mut);margin-top:5px}.patient-foot{margin-top:16px;font-size:11px}
+
+/* Module hồ sơ / lịch làm việc */
+.mc2-toolbar{display:flex;gap:12px;flex-wrap:wrap;align-items:center;justify-content:space-between;margin:0 0 16px}
+.mc2-toolbar input,.mc2-toolbar select{padding:10px 12px;border:1px solid var(--line);border-radius:10px;font:inherit;background:#fff}
+.mc2-module-title{font-size:23px;margin:0 0 7px}.mc2-muted{color:var(--mut);line-height:1.7;margin:0 0 16px}
+.mc2-slot-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(185px,1fr));gap:12px}
+.mc2-slot{padding:15px;border:1px solid var(--line);border-radius:13px;background:#fff;display:grid;gap:9px}
+.mc2-slot strong{font-size:15px}.mc2-slot small{color:var(--mut)}
+.mc2-slot button{border-radius:9px;padding:10px 12px;font-weight:600;background:var(--teal-l);color:var(--teal-d)}
+.mc2-slot button:disabled{opacity:.6;cursor:not-allowed;background:#edf0f1;color:#697b7e}
+.mc2-slot.busy{border-color:#f2cfcf;background:#fff9f9}.mc2-slot.busy button{background:#e8f3ef}
+.mc2-slot.booked{background:#f5f6f7}
+.mc2-record{padding:17px;border:1px solid var(--line);border-radius:13px;margin-bottom:12px;background:#fff}
+.mc2-record-header{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:8px}
+.mc2-record p{margin:8px 0;white-space:pre-wrap;line-height:1.6}
+.mc2-record .btn{margin-top:10px}
+</style>
+</head>
+<body>
+<div class="app">
+<aside>
+  <div class="brand"><i><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></i><div><b>MediCare</b><small>CỔNG THÔNG TIN BÁC SĨ</small></div></div>
+  <div class="grp">KHÔNG GIAN LÀM VIỆC</div>
+  <nav id="nav"></nav>
+  <div class="help"><svg viewBox="0 0 24 24" style="color:var(--teal)"><path d="M20.8 5.6a5.5 5.5 0 0 0-7.8 0L12 6.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 22l8.8-8.6a5.5 5.5 0 0 0 0-7.8z"/></svg>
+    <h4>Cần hỗ trợ vận hành?</h4><p>Đội ngũ MediCare luôn sẵn sàng hỗ trợ bác sĩ.</p><a href="mailto:support@medicare.vn">Liên hệ hỗ trợ</a></div>
+  <div class="status"><i></i>Hệ thống hoạt động ổn định</div>
+</aside>
+<main>
+  <header>
+    <div class="crumb">Bác sĩ &nbsp;/&nbsp; <b id="crumb">Cổng làm việc</b></div><div class="sp"></div>
+    <div class="today" id="todayTxt"></div>
+    <button class="ib" id="bell" aria-label="Thông báo"><svg viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9M13.7 21a2 2 0 0 1-3.4 0"/></svg><span class="dot"></span></button>
+    <div class="me"><div class="av" id="meAv">BS</div><div><b id="meName">…</b><small id="meSpec"></small></div></div>
+    <button class="out" id="logout"><svg viewBox="0 0 24 24"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4M10 17l5-5-5-5M15 12H3"/></svg>Đăng xuất</button>
+  </header>
+  <div class="wrap">
+    <section id="v-overview">
+      <div class="hello"><div><small id="dow"></small><h1 id="greet"></h1><p id="subGreet"></p></div>
+        <button class="btn" data-go="appointments"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>Xem lịch tuần</button></div>
+      <div class="stats" id="stats"></div>
+    </section>
+    <section id="v-stub" class="hide"><div class="card empty" id="stubTxt"></div></section>
+    <section id="v-patients" class="hide">
+      <div class="patient-head"><div><small class="eyebrow">DANH SÁCH BỆNH NHÂN</small><h1>Bệnh nhân của tôi</h1><p class="patient-muted">Các bệnh nhân trong lịch khám được phân công cho bác sĩ đang đăng nhập.</p></div></div>
+      <div class="card"><div class="patient-toolbar"><input id="patientSearch" type="search" placeholder="Tìm theo tên bệnh nhân hoặc lý do khám..." aria-label="Tìm bệnh nhân"><span id="patientCount"></span></div><div class="patient-scroll"><table class="patient-table"><thead><tr><th>BỆNH NHÂN</th><th>LÝ DO KHÁM</th><th>LỊCH HẸN</th><th>TRẠNG THÁI</th><th></th></tr></thead><tbody id="patientRows"></tbody></table></div><p class="patient-muted patient-foot">Danh sách lấy từ tất cả lịch hẹn được phân công cho bác sĩ đang đăng nhập, bao gồm các lượt khám trước đây.</p></div>
+    </section>
+
+    <section id="v-records" class="hide">
+      <h1 class="mc2-module-title">Hồ sơ khám bệnh</h1>
+      <p class="mc2-muted">Kết quả khám đã lưu trên SQL Server cho những lịch hẹn thuộc bác sĩ đang đăng nhập. Mỗi hồ sơ gắn với một mã lịch hẹn.</p>
+      <div class="mc2-toolbar"><input id="mc2RecordSearch" type="search" placeholder="Tìm bệnh nhân, mã lịch hẹn, chẩn đoán..." aria-label="Tìm hồ sơ"><span id="mc2RecordCount"></span></div>
+      <div id="mc2RecordList"><div class="empty">Đang tải hồ sơ khám bệnh...</div></div>
+    </section>
+    <section id="v-schedule" class="hide">
+      <h1 class="mc2-module-title">Lịch làm việc của tôi</h1>
+      <p class="mc2-muted">Lịch ca do Admin quy định. Bác sĩ có thể khóa hoặc mở lại khung giờ 30 phút còn trống. Những khung đã được bệnh nhân đặt không thể khóa tại đây.</p>
+      <div class="mc2-toolbar"><label>Chọn ngày <input type="date" id="mc2ScheduleDate"></label><button class="btn" type="button" id="mc2ScheduleReload">Làm mới</button></div>
+      <div class="card"><div id="mc2ScheduleInfo" class="mc2-muted">Đang tải lịch làm việc...</div><div id="mc2ScheduleSlots" class="mc2-slot-grid"></div></div>
+    </section>
+    <div class="cols" id="cols">
+      <div class="card" id="listCard">
+        <div class="ch"><h3 id="listHeading">Lịch khám của tôi</h3><div id="dateTools" class="hide" style="display:flex;align-items:center;gap:9px"><button id="allDates" class="btn" type="button">Tất cả lịch</button><input type="date" id="dateIn" style="font:inherit;padding:8px 12px;border:1px solid var(--line);border-radius:10px"></div><a href="#" data-go="appointments" id="seeAll">Xem tất cả</a></div>
+        <p class="sub">Các lịch đã được admin xác nhận và chuyển đến bác sĩ</p>
+        <div class="tabs" id="tabs"></div><div id="list"></div>
+      </div>
+      <div id="side">
+        <div class="card nx" id="next"></div>
+        <div class="card" style="margin-top:22px"><h3>Cần chú ý</h3><p class="sub">Thông tin hỗ trợ trong ngày</p><div id="notes"></div></div>
+      </div>
+    </div>
+    <section id="completedSection" class="card" style="margin-top:18px">
+      <div class="ch"><h3>Lịch đã khám · Lịch sử hoàn tất</h3><span style="color:var(--mut);font-size:12px">Tất cả ngày · Lưu trên SQL Server</span></div>
+      <p class="sub">Các ca đã hoàn thành của bác sĩ, kể cả những ngày trước</p>
+      <div id="completedList"><div class="empty">Đang tải lịch đã khám...</div></div>
+    </section>
+    <section id="upcomingSection" class="card" style="margin-top:18px">
+      <div class="ch"><h3>Lịch khám sắp tới (7 ngày)</h3><span style="color:var(--mut);font-size:12px">Từ ngày mai · Đã được Admin xác nhận</span></div>
+      <p class="sub">Lịch của bác sĩ đang đăng nhập, lấy trực tiếp từ SQL Server</p>
+      <div id="upcomingList"><div class="empty">Đang tải lịch sắp tới...</div></div>
+    </section>
+  </div>
+</main>
+</div>
+
+<script>
+/* ================= CẤU HÌNH ================= */
+const CONFIG = {
+  API_BASE: '/api',        // đổi thành URL backend, ví dụ http://localhost:8080/api
+  USE_MOCK: false,          // đặt false khi nối backend thật
+  LOGIN_PAGE: '/doctor/login'
+};
+/* Endpoint backend cần có (đổi tên cho khớp API của bạn):
+   GET  /doctor/me                          -> {id,name,shortName,specialty}
+   GET  /doctor/appointments?date=YYYY-MM-DD-> [appointment]   (chỉ lịch admin đã xác nhận, gán cho bác sĩ này)
+   POST /doctor/appointments/:id/start      -> bắt đầu khám (status = in_progress)
+   POST /doctor/appointments/:id/complete   -> body {diagnosis,prescription,note}
+   GET  /doctor/patients/:id/records        -> [{date,diagnosis}]
+   appointment = {id,time,endTime,status,room,reason,history,checkinAt,recordDone,
+                  patient:{id,code,name,gender,age}}
+   status: confirmed | waiting (đã check-in) | in_progress | completed */
+
+/* ================= API ================= */
+async function api(path, opts = {}) {
+  if (CONFIG.USE_MOCK) return mock(path, opts);
+  const res = await fetch(CONFIG.API_BASE + path, {
+    method: opts.method || 'GET',
+    credentials: 'same-origin',
+    headers: { 'Content-Type': 'application/json' },
+    body: opts.body ? JSON.stringify(opts.body) : undefined
+  });
+  if (res.redirected && res.url.includes('/doctor/login')) { throw new Error('Phiên đăng nhập đã hết hạn. Hãy tải lại trang và đăng nhập.'); }
+  if (!res.ok) { const e = await res.json().catch(() => ({})); throw new Error(e.message || 'Lỗi ' + res.status); }
+  return res.status === 204 ? null : res.json();
+}
+function logout() { const f = document.createElement('form'); f.method = 'POST'; f.action = '/doctor/logout'; document.body.appendChild(f); f.submit(); }
+
+/* ================= DỮ LIỆU MẪU (khi USE_MOCK = true) ================= */
+const P = (id, code, name, gender, age) => ({ id, code, name, gender, age });
+let MOCK = [
+  { id: 1, time: '08:00', endTime: '08:30', status: 'completed', room: 'P. 203', reason: 'Đau đầu, chóng mặt', history: 'Không', recordDone: false, patient: P(1, 'BN-02101', 'Nguyễn Minh Anh', 'Nữ', 32) },
+  { id: 2, time: '09:00', endTime: '09:30', status: 'waiting', room: 'P. 203', reason: 'Tái khám huyết áp', history: 'Tăng huyết áp độ I', checkinAt: '08:42', patient: P(2, 'BN-02458', 'Trần Quốc Huy', 'Nam', 45) },
+  { id: 3, time: '10:00', endTime: '10:30', status: 'confirmed', room: 'P. 204', reason: 'Ho và đau họng', history: 'Không', patient: P(3, 'BN-02460', 'Lê Thu Trang', 'Nữ', 27) },
+  { id: 4, time: '11:00', endTime: '11:30', status: 'confirmed', room: 'P. 203', reason: 'Đau vùng thượng vị', history: 'Viêm dạ dày', patient: P(4, 'BN-02475', 'Phạm Đức Long', 'Nam', 51) },
+  { id: 5, time: '14:00', endTime: '14:30', status: 'confirmed', room: 'P. 204', reason: 'Mệt mỏi, mất ngủ', history: 'Không', patient: P(5, 'BN-02490', 'Võ Ngọc Mai', 'Nữ', 38) }
+];
+async function mock(path, opts) {
+  await new Promise(r => setTimeout(r, 150));
+  if (path === '/doctor/me') return { id: 1, name: 'BS. An Lê', shortName: 'An', specialty: 'Nội tổng quát' };
+  if (path.startsWith('/doctor/appointments?')) return MOCK;
+  let m;
+  if ((m = path.match(/^\/doctor\/appointments\/(\d+)\/start$/))) { MOCK.find(a => a.id == m[1]).status = 'in_progress'; return {}; }
+  if ((m = path.match(/^\/doctor\/appointments\/(\d+)\/complete$/))) { const a = MOCK.find(a => a.id == m[1]); a.status = 'completed'; a.recordDone = true; return {}; }
+  if (path.match(/\/records$/)) return [{ date: '15/09/2026', diagnosis: 'Tăng huyết áp độ I, kê amlodipine' }];
+  return [];
+}
+
+/* ================= TRẠNG THÁI ================= */
+const localISODate = () => { const d = new Date(); return [d.getFullYear(), String(d.getMonth()+1).padStart(2,'0'), String(d.getDate()).padStart(2,'0')].join('-'); };
+const S = { dateFilter: false, me: null, list: [], upcoming: [], completed: [], patients: [], tab: 'all', view: 'overview', date: localISODate() };
+const LBL = { completed: 'Đã khám', waiting: 'Đang chờ', confirmed: 'Đã xác nhận', in_progress: 'Đang khám' };
+const TABS = [['all', 'Tất cả'], ['waiting', 'Đang chờ'], ['confirmed', 'Sắp tới'], ['completed', 'Đã khám']];
+const NAV = [['overview', 'Tổng quan', 'M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z'], ['appointments', 'Lịch khám của tôi', 'M3 4h18v18H3zM16 2v4M8 2v4M3 10h18'],
+  ['patients', 'Bệnh nhân', 'M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8M23 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8'],
+  ['records', 'Hồ sơ khám bệnh', 'M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zM14 2v6h6M8 13h8M8 17h8'], ['schedule', 'Lịch làm việc', 'M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20M12 6v6l4 2']];
+const IC = {
+  cal: 'M3 4h18v18H3zM16 2v4M8 2v4M3 10h18', clock: 'M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20M12 6v6l4 2', check: 'M20 6 9 17l-5-5',
+  pin: 'M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0M12 13a3 3 0 1 0 0-6 3 3 0 0 0 0 6',
+  steth: 'M4.8 2.3A.3.3 0 1 0 5 2H4a2 2 0 0 0-2 2v5a6 6 0 0 0 12 0V4a2 2 0 0 0-2-2h-1a.2.2 0 1 0 .3.3M8 15v1a6 6 0 0 0 12 0v-3M20 11a2 2 0 1 0 0 4 2 2 0 0 0 0-4', doc: 'M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zM14 2v6h6'
+};
+const ico = p => `<svg viewBox="0 0 24 24"><path d="${IC[p] || p}"/></svg>`;
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const ini = n => n.trim().split(/\s+/).slice(-2).map(w => w[0]).join('').toUpperCase();
+function toast(msg, err) { const t = document.createElement('div'); t.className = 'toast' + (err ? ' err' : ''); t.textContent = msg; document.body.append(t); setTimeout(() => t.remove(), 3000); }
+const mins = t => { const [h, m] = t.split(':'); return h * 60 + +m; };
+const nowMin = () => { const d = new Date(); return d.getHours() * 60 + d.getMinutes(); };
+
+/* ================= TẢI DỮ LIỆU ================= */
+async function loadList() {
+  try { S.list = (await api('/doctor/appointments?date=' + S.date)) || []; }
+  catch (e) { S.list = []; toast(e.message, true); }
+  S.list.sort((a, b) => a.time.localeCompare(b.time)); render();
+}
+async function loadUpcoming() {
+  try {
+    S.upcoming = await api('/doctor/upcoming');
+    if (!Array.isArray(S.upcoming)) throw new Error('Dữ liệu lịch sắp tới không hợp lệ');
+  } catch (e) {
+    S.upcoming = [];
+    $('upcomingList').textContent = 'Không tải được lịch sắp tới: ' + e.message;
+    return;
+  }
+  renderUpcoming(); render();
+}
+function renderUpcoming() {
+  const el = $('upcomingList');
+  if (!S.upcoming.length) {
+    el.innerHTML = '<div class="empty">Chưa có lịch đã xác nhận trong 7 ngày tới.</div>';
+    return;
+  }
+  el.innerHTML = S.upcoming.map(a => `<div class="row" style="grid-template-columns:105px minmax(0,1fr) auto auto">
+    <div class="tm"><b>${esc(a.time)}</b><small>${esc(a.date.split('-').reverse().join('/'))}</small></div>
+    <div class="pn"><b>${esc(a.patient)}</b><p>${esc(a.reason)}</p></div>
+    <span class="tag confirmed">${esc(a.status)}</span>
+    <button class="lnk" data-upcoming-date="${esc(a.date)}">Xem lịch ngày</button>
+  </div>`).join('');
+}
+async function loadCompleted() {
+  try {
+    S.completed = await api('/doctor/completed');
+    if (!Array.isArray(S.completed)) throw new Error('Dữ liệu lịch đã khám không hợp lệ');
+  } catch (e) {
+    S.completed = [];
+    $('completedList').textContent = 'Không tải được lịch đã khám: ' + e.message;
+    return;
+  }
+  $('completedList').innerHTML = S.completed.length
+    ? S.completed.map(a => `<div class="row" style="grid-template-columns:105px minmax(0,1fr) auto auto">
+        <div class="tm"><b>${esc(a.time)}</b><small>${esc(a.date.split('-').reverse().join('/'))}</small></div>
+        <div class="pn"><b>${esc(a.patient)}</b><p>${esc(a.reason)}</p></div>
+        <span class="tag">Đã khám</span>
+        <button class="lnk" data-completed-date="${esc(a.date)}">Xem lịch ngày</button>
+      </div>`).join('')
+    : '<div class="empty">Chưa có ca khám hoàn tất.</div>';
+  render();
+}
+async function init() {
+  try { S.me = await api('/doctor/me'); } catch (e) { toast(e.message, true); S.me = { name: 'Bác sĩ' }; }
+  $('meName').textContent = S.me.name; $('meSpec').textContent = S.me.specialty || ''; $('meAv').textContent = ini(S.me.name.replace(/^BS\.?\s*/i, ''));
+  const d = new Date(); $('todayTxt').textContent = 'Hôm nay, ' + d.toLocaleDateString('vi-VN', { day: '2-digit', month: '2-digit', year: 'numeric' });
+  $('dow').textContent = d.toLocaleDateString('vi-VN', { weekday: 'long', day: 'numeric', month: 'long' }).toUpperCase();
+  const h = d.getHours(); $('greet').textContent = `Chào buổi ${h < 12 ? 'sáng' : h < 18 ? 'chiều' : 'tối'}, bác sĩ ${S.me.shortName || S.me.name.split(' ').pop()}!`;
+  $('dateIn').value = S.date; await loadList(); await loadUpcoming(); await loadCompleted(); await loadPatients();
+}
+
+/* Danh sách tổng hợp cho bốn tab tại Tổng quan; không thay đổi dữ liệu SQL. */
+function overviewAppointments() {
+  const today = localISODate();
+  const merged = new Map();
+  for (const a of S.list) merged.set(String(a.id), { ...a, date: S.date });
+  for (const a of S.upcoming) if (!merged.has(String(a.id))) merged.set(String(a.id), {
+    id: a.id, date: a.date, time: a.time, endTime: '',
+    status: a.status === 'Đang khám' ? 'in_progress' : 'confirmed',
+    room: 'Chưa phân phòng', reason: a.reason, history: '',
+    patient: { id: a.id, code: `LH-${String(a.id).padStart(6,'0')}`, name: a.patient, gender: '', age: '' }
+  });
+  for (const a of S.completed) merged.set(String(a.id), {
+    ...(merged.get(String(a.id)) || {}), id: a.id, date: a.date,
+    time: a.time, endTime: '', status: 'completed', room: 'Chưa phân phòng',
+    reason: a.reason, history: '', recordDone: true,
+    patient: { id: a.id, code: `LH-${String(a.id).padStart(6,'0')}`, name: a.patient, gender: '', age: '' }
+  });
+  return [...merged.values()].sort((a,b) => (b.date || today).localeCompare(a.date || today) || a.time.localeCompare(b.time));
+}
+/* ================= HIỂN THỊ ================= */
+function render() {
+  const L = S.list, cnt = s => L.filter(a => a.status === s).length;
+  const done = cnt('completed');
+  $('nav').innerHTML = NAV.map(([k, t, p]) => `<button class="${S.view === k ? 'on' : ''}" data-go="${k}">${ico(p)}${t}${k === 'appointments' && L.length ? `<span class="bd">${L.length}</span>` : ''}</button>`).join('');
+  $('subGreet').innerHTML = `Bác sĩ có <b>${L.length} lịch khám</b> đã được xác nhận trong hôm nay.`;
+  const card = (c, i, k, v, s) => `<div class="st ${c}"><i>${ico(i)}</i><div><small>${k}</small><strong>${String(v).padStart(2, '0')}</strong><span>${s}</span></div></div>`;
+  $('stats').innerHTML = card('', 'cal', 'LỊCH KHÁM HÔM NAY', L.length, 'Ca khám đã xác nhận') + card('a', 'clock', 'ĐANG CHỜ KHÁM', cnt('waiting'), 'Bệnh nhân đã check-in')
+    + card('b', 'check', 'ĐÃ HOÀN THÀNH', done, `${L.length - done} ca khám còn lại`);
+  const tabList = S.view === 'appointments' && S.dateFilter ? L : overviewAppointments();
+  $('listHeading').textContent = S.view === 'appointments' ? (S.dateFilter ? 'Lịch khám ngày ' + S.date.split('-').reverse().join('/') : 'Lịch khám của tôi · Tổng hợp') : 'Lịch khám của tôi (tất cả trạng thái)';
+  $('tabs').innerHTML = TABS.map(([k, t]) => `<button class="${S.tab === k ? 'on' : ''}" data-tab="${k}">${t}${k === 'all' ? `<em>${tabList.length}</em>` : ''}</button>`).join('');
+  const show = S.tab === 'all' ? tabList : tabList.filter(a =>
+    S.tab === 'waiting' ? ['waiting', 'in_progress'].includes(a.status) : a.status === S.tab);
+  const nx = nextAppt();
+  $('list').innerHTML = show.length ? show.map(a => row(a, nx)).join('') : '<div class="empty">Không có lịch khám nào.</div>';
+  renderNext(nx); renderNotes(); if (S.view === 'patients') renderPatients();
+}
+function nextAppt() { return S.list.find(a => a.status === 'in_progress') || S.list.find(a => a.status === 'waiting') || S.list.find(a => a.status === 'confirmed'); }
+function row(a, nx) {
+  const p = a.patient, canStart = (a.status === 'confirmed' || a.status === 'in_progress') && (!a.date || a.date <= localISODate());
+  return `<div class="row ${nx && nx.id === a.id ? 'next' : ''}">
+    <div class="tm"><b>${esc(a.time)}</b><small>${esc(a.date ? a.date.split('-').reverse().join('/') : a.endTime)}</small></div><div class="pa">${esc(ini(p.name))}</div>
+    <div class="pn"><b>${esc(p.name)}</b><small>${p.gender ? esc(p.gender) + ' · ' : ''}${p.age ? esc(p.age) + ' tuổi' : ''}</small><p>${esc(a.reason)}</p>
+      <div class="w">${ico('pin')}Khám tại phòng · ${esc(a.room)}</div></div>
+    <span class="tag ${esc(a.status)}">${LBL[a.status] || esc(a.status)}</span>
+    <button class="lnk" data-act="profile" data-id="${a.id}">Xem hồ sơ</button>
+    ${canStart ? `<button class="btn pri" data-act="start" data-id="${a.id}">${ico('steth')}${a.status === 'in_progress' ? 'Tiếp tục khám' : 'Bắt đầu khám'}</button>` : '<span></span>'}</div>`;
+}
+function renderNext(a) {
+  if (!a) { $('next').innerHTML = '<small>CA KHÁM TIẾP THEO</small><div class="empty">Đã hết ca khám trong hôm nay.</div>'; return; }
+  const p = a.patient, diff = mins(a.time) - nowMin();
+  const when = a.status === 'in_progress' ? 'Đang khám' : diff > 0 ? `Còn ${diff} phút` : 'Đã đến giờ';
+  $('next').innerHTML = `<div class="top"><small>CA KHÁM TIẾP THEO</small><span class="tag ${esc(a.status)}">${LBL[a.status]}</span></div>
+    <h3>${esc(a.time)} · ${when}</h3><div class="pbox"><div class="pa">${esc(ini(p.name))}</div><div><b>${esc(p.name)}</b><br><small style="color:var(--mut)">${p.gender ? esc(p.gender) + ' · ' : ''}${p.age ? esc(p.age) + ' tuổi' : ''} · ${esc(p.code)}</small></div></div>
+    <div class="kv"><small>LÝ DO KHÁM</small>${esc(a.reason)}</div><div class="kv"><small>TIỀN SỬ</small>${esc(a.history || 'Chưa ghi nhận')}</div>
+    <div class="kv" style="border:0"><small>HÌNH THỨC</small>Khám tại phòng · ${esc(a.room)}</div>
+    <button class="btn pri" data-act="start" data-id="${a.id}">${ico('steth')}${a.status === 'in_progress' ? 'Tiếp tục khám' : 'Bắt đầu khám'}</button>
+    <button class="lnk" data-act="profile" data-id="${a.id}">Xem hồ sơ bệnh nhân</button>`;
+}
+function renderNotes() {
+  const w = S.list.filter(a => a.status === 'waiting'), inc = S.list.filter(a => a.status === 'completed' && !a.recordDone);
+  const n = (c, i, t, s) => `<div class="note ${c}"><i>${ico(i)}</i><div><b>${t}</b><small>${s}</small></div></div>`;
+  $('notes').innerHTML = (w.length ? n('a', 'clock', `${w.length} bệnh nhân đang chờ`, 'Đã check-in lúc ' + esc(w[0].checkinAt || '')) : '')
+    + (inc.length ? n('', 'doc', `${inc.length} hồ sơ cần hoàn thiện`, 'Bổ sung chẩn đoán và đơn thuốc') : '')
+    || '<div class="empty">Không có mục cần chú ý.</div>';
+}
+
+/* ================= ĐIỀU HƯỚNG ================= */
+async function loadPatients() {
+  try {
+    const data = await api('/doctor/patients');
+    if (!Array.isArray(data)) throw new Error('Dữ liệu bệnh nhân không hợp lệ');
+    S.patients = data;
+  } catch (e) {
+    S.patients = [];
+    toast('Không tải được bệnh nhân: ' + e.message, true);
+  }
+  if (S.view === 'patients') renderPatients();
+}
+function renderPatients() {
+  const q = ($('patientSearch').value || '').trim().toLocaleLowerCase('vi');
+  const matches = S.patients.filter(a => ((a.name || '') + ' ' + (a.phone || '') + ' ' + (a.reason || '') + ' ' + (a.patientCode || '')).toLocaleLowerCase('vi').includes(q));
+  $('patientCount').textContent = matches.length + ' lượt khám';
+  const statusMap = {'Hoàn tất':'completed','Đã xác nhận':'confirmed','Đang khám':'in_progress','Chờ xác nhận':'waiting'};
+  $('patientRows').innerHTML = matches.length ? matches.map(a => `<tr>
+    <td><div class="patient-identity"><div class="pa">${esc(ini(a.name || '?'))}</div><div><b>${esc(a.name || 'Chưa có tên')}</b><small>${esc(a.patientCode || 'Chưa có mã bệnh nhân')} · LH-${String(a.id).padStart(6,'0')}</small><small>${esc(a.phone || '')}</small></div></div></td>
+    <td>${esc(a.reason || 'Chưa cung cấp')}</td>
+    <td>${esc((a.date || '').split('-').reverse().join('/'))} · ${esc(a.time || '')}</td>
+    <td><span class="tag ${esc(statusMap[a.status] || '')}">${esc(a.status)}</span></td>
+    <td><button class="lnk" data-patient-appointment="${esc(a.id)}">Xem chi tiết</button></td>
+  </tr>`).join('') : '<tr><td colspan="5" class="empty">Không có lượt khám phù hợp.</td></tr>';
+}
+
+function go(v) {
+  S.view = v; const ov = v === 'overview', ap = v === 'appointments';
+  $('v-overview').classList.toggle('hide', !ov); $('v-stub').classList.toggle('hide', ov || ap || ['patients','records','schedule'].includes(v)); $('v-patients').classList.toggle('hide', v !== 'patients'); $('v-records').classList.toggle('hide', v !== 'records'); $('v-schedule').classList.toggle('hide', v !== 'schedule');
+  $('cols').classList.toggle('hide', !(ov || ap)); $('side').classList.toggle('hide', !ov);
+  $('upcomingSection').classList.toggle('hide', !ov);
+  $('completedSection').classList.toggle('hide', !ov);
+  $('cols').style.gridTemplateColumns = ap ? '1fr' : '';
+  $('dateTools').classList.toggle('hide', !ap); $('seeAll').classList.toggle('hide', ap); $('allDates').classList.toggle('hide', !S.dateFilter);
+  $('crumb').textContent = ov ? 'Cổng làm việc' : NAV.find(n => n[0] === v)[1];
+  if (v === 'patients') { renderPatients(); loadPatients(); } if (v === 'records') loadRecords(); if (v === 'schedule') loadSchedule();
+  if (!ov && !ap && !['patients','records','schedule'].includes(v)) $('stubTxt').textContent = `Màn "${NAV.find(n => n[0] === v)[1]}" sẽ nối với API tương ứng (xem phần endpoint trong CONFIG).`;
+  render();
+}
+
+/* ================= MODAL ================= */
+function modal(html) { const m = document.createElement('div'); m.className = 'mask'; m.innerHTML = `<div class="modal" role="dialog">${html}</div>`; m.addEventListener('click', e => { if (e.target === m || e.target.dataset.close != null) m.remove(); }); document.body.append(m); return m; }
+async function openProfile(a) {
+  // Luôn mở cửa sổ ngay khi bấm; không chờ API trước khi hiển thị.
+  const appointmentId = a.id;
+  const data = S.patients.find(x => String(x.id) === String(appointmentId));
+  const p = a.patient && typeof a.patient === 'object' ? a.patient : {};
+  const name = data?.name || p.name || (typeof a.patient === 'string' ? a.patient : '') || 'Bệnh nhân';
+  const code = data?.patientCode || p.code || 'Chưa liên kết tài khoản';
+  const m = modal(`<h3>Hồ sơ ${esc(name)}</h3>
+    <div class="kv"><small>MÃ BỆNH NHÂN</small>${esc(code)}</div>
+    <div class="kv"><small>MÃ LỊCH HẸN</small>LH-${String(appointmentId).padStart(6,'0')}</div>
+    <div class="kv"><small>LÝ DO KHÁM</small>${esc(data?.reason || a.reason || 'Chưa ghi nhận')}</div>
+    <div id="profileDetails"><div class="kv">Đang tải thông tin sau khám...</div></div>
+    <div class="acts"><button class="btn" data-close>Đóng</button></div>`);
+  const details = m.querySelector('#profileDetails');
+  try {
+    // Tránh nút hồ sơ "không phản hồi" khi API chậm / treo.
+    const rec = await Promise.race([
+      api(`/doctor/patients/${appointmentId}/records`),
+      new Promise((_, reject) => setTimeout(() => reject(new Error('Tải hồ sơ quá lâu. Vui lòng thử lại.')), 12000))
+    ]);
+    if (!m.isConnected) return;
+    if (!Array.isArray(rec)) throw new Error('Dữ liệu hồ sơ không hợp lệ.');
+    details.innerHTML = rec.length ? rec.map(r => `<div class="kv"><small>NGÀY KHÁM</small>${esc(r.date || '')}</div>
+      <div class="kv"><small>CHẨN ĐOÁN</small>${esc(r.diagnosis || 'Chưa ghi nhận')}</div>
+      <div class="kv"><small>ĐƠN THUỐC</small><div style="white-space:pre-wrap">${esc(r.prescription || 'Chưa kê đơn')}</div></div>
+      <div class="kv"><small>GHI CHÚ</small><div style="white-space:pre-wrap">${esc(r.note || 'Chưa ghi chú')}</div></div>`).join('')
+      : '<div class="kv">Chưa có kết quả khám được lưu cho lịch hẹn này.</div>';
+  } catch (e) {
+    if (m.isConnected) details.textContent = 'Không tải được kết quả khám: ' + e.message;
+    toast('Không tải được hồ sơ: ' + e.message, true);
+  }
+}
+
+async function startExam(a, btn) {
+  if (btn) btn.disabled = true;
+  try { if (a.status !== 'in_progress') await api(`/doctor/appointments/${a.id}/start`, { method: 'POST' }); a.status = 'in_progress'; render(); }
+  catch (e) { toast(e.message, true); if (btn) btn.disabled = false; return; }
+  const m = modal(`<h3>Khám bệnh: ${esc(a.patient.name)}</h3><div class="kv"><small>LÝ DO KHÁM</small>${esc(a.reason)}</div>
+    <label>Chẩn đoán</label><textarea id="fDx"></textarea><label>Đơn thuốc</label><textarea id="fRx"></textarea><label>Ghi chú</label><textarea id="fNote"></textarea>
+    <div class="acts"><button class="btn" data-close>Để sau</button><button class="btn pri" id="fDone">Lưu và hoàn thành</button></div>`);
+  m.querySelector('#fDone').onclick = async e => {
+    const dx = m.querySelector('#fDx').value.trim(); if (!dx) return toast('Nhập chẩn đoán trước khi hoàn thành.', true);
+    e.target.disabled = true;
+    try { await api(`/doctor/appointments/${a.id}/complete`, { method: 'POST', body: { diagnosis: dx, prescription: m.querySelector('#fRx').value.trim(), note: m.querySelector('#fNote').value.trim() } });
+      m.remove(); toast('Đã hoàn thành ca khám.'); loadList(); loadUpcoming(); loadCompleted(); loadPatients(); } catch (er) { toast(er.message, true); e.target.disabled = false; }
+  };
+}
+
+/* ================= SỰ KIỆN ================= */
+document.addEventListener('click', e => {
+  const pr = e.target.closest('[data-patient-appointment]');
+  if (pr) {
+    const a = S.patients.find(x => String(x.id) === pr.dataset.patientAppointment);
+    if (a) openProfile(a);
+    else toast('Không tìm thấy lịch hẹn tương ứng. Vui lòng tải lại dữ liệu.', true);
+    return;
+  }
+  const cd = e.target.closest('[data-completed-date]');
+  if (cd) { S.date = cd.dataset.completedDate; $('dateIn').value = S.date; S.tab = 'completed'; S.dateFilter = true; go('appointments'); loadList(); return; }
+  const ud = e.target.closest('[data-upcoming-date]');
+  if (ud) { S.date = ud.dataset.upcomingDate; $('dateIn').value = S.date; S.tab = 'all'; S.dateFilter = true; go('appointments'); loadList(); return; }
+  const g = e.target.closest('[data-go]'); if (g) { e.preventDefault(); return go(g.dataset.go); }
+  const t = e.target.closest('[data-tab]'); if (t) { S.tab = t.dataset.tab; return render(); }
+  const b = e.target.closest('[data-act]'); if (!b) return;
+  // Các lịch tổng hợp bao gồm ca đã khám cũ và lịch sắp tới;
+  // S.list chỉ gồm ngày đang chọn nên không dùng riêng nó để mở hồ sơ.
+  const id = String(b.dataset.id);
+  if (b.dataset.act === 'profile') {
+    const a = overviewAppointments().find(x => String(x.id) === id)
+      || S.patients.find(x => String(x.id) === id);
+    if (a) openProfile(a);
+    else toast('Không tìm thấy lịch hẹn. Hãy tải lại danh sách.', true);
+    return;
+  }
+  const a = S.list.find(x => String(x.id) === id);
+  if (a) startExam(a, b);
+  else toast('Không tìm thấy ca khám của ngày đã chọn.', true);
+});
+
+/* ==== Hồ sơ khám bệnh và khung giờ bận ==== */
+function mc2DateString(d) { return new Date(d + 'T00:00:00').toLocaleDateString('vi-VN'); }
+async function loadRecords() {
+  const el = $('mc2RecordList');
+  el.innerHTML = '<div class="empty">Đang tải kết quả khám...</div>';
+  try {
+    const rows = await api('/doctor/patients');
+    if (!Array.isArray(rows)) throw new Error('API trả dữ liệu không hợp lệ');
+    S.patients = rows;
+    renderRecords();
+  } catch (e) {
+    el.textContent = 'Không tải được hồ sơ: ' + e.message;
+  }
+}
+function renderRecords() {
+  const search = ($('mc2RecordSearch').value || '').trim().toLocaleLowerCase('vi');
+  // Không đưa lịch chưa khám vào danh sách kết quả y tế.
+  const rows = S.patients.filter(r => (r.diagnosis || r.prescription || r.note) &&
+    [r.name,r.patientCode,r.reason,r.diagnosis,r.id].join(' ').toLocaleLowerCase('vi').includes(search));
+  $('mc2RecordCount').textContent = rows.length + ' hồ sơ';
+  $('mc2RecordList').innerHTML = rows.length ? rows.map(r => `
+    <article class="mc2-record">
+      <div class="mc2-record-header"><div><b>${esc(r.name || 'Bệnh nhân')}</b> · <span>${esc(r.patientCode || 'Chưa liên kết tài khoản')}</span>
+      <br><small>${esc(r.date || '')} · LH-${String(r.id).padStart(6,'0')}</small></div><span class="tag">Đã lưu hồ sơ</span></div>
+      <p><b>Chẩn đoán:</b> ${esc(r.diagnosis || 'Chưa có')}</p>
+      <p><b>Đơn thuốc:</b> ${esc(r.prescription || 'Chưa kê')}</p>
+      <p><b>Ghi chú:</b> ${esc(r.note || 'Chưa có')}</p>
+      <button class="btn" type="button" data-record-id="${Number(r.id)}">Xem chi tiết</button>
+    </article>`).join('') : '<div class="card empty">Không có hồ sơ phù hợp.</div>';
+}
+async function loadSchedule() {
+  const date = $('mc2ScheduleDate').value;
+  const el = $('mc2ScheduleSlots');
+  if (!date) return;
+  el.innerHTML = '';
+  $('mc2ScheduleInfo').textContent = 'Đang tải lịch ' + mc2DateString(date) + '...';
+  try {
+    const slots = await api('/doctor/schedule?date=' + encodeURIComponent(date));
+    if (!Array.isArray(slots)) throw new Error('Dữ liệu lịch không hợp lệ');
+    $('mc2ScheduleInfo').textContent = slots.length ? 'Khung giờ ngày ' + mc2DateString(date) + ' · Mỗi khung 30 phút' : 'Ngày này chưa có ca làm việc được Admin mở.';
+    el.innerHTML = slots.map(s => {
+      const status = s.booked ? 'Đã có bệnh nhân' : s.blocked ? 'Bác sĩ báo bận' : s.past ? 'Đã qua' : 'Có thể nhận lịch';
+      const locked = s.booked || s.past;
+      return `<div class="mc2-slot ${s.booked?'booked':s.blocked?'busy':''}">
+        <strong>${esc(s.start)} – ${esc(s.end)}</strong><small>${status}</small>
+        <button type="button" data-slot-time="${esc(s.start)}" data-slot-block="${s.blocked?'0':'1'}" ${locked?'disabled':''}>${s.blocked?'Mở lại khung giờ':'Báo bận / Khóa giờ'}</button>
+      </div>`;
+    }).join('');
+  } catch(e) { $('mc2ScheduleInfo').textContent = 'Không tải được lịch: ' + e.message; }
+}
+$('mc2RecordSearch').addEventListener('input', renderRecords);
+$('mc2ScheduleDate').value = localISODate();
+$('mc2ScheduleDate').min = localISODate();
+$('mc2ScheduleDate').addEventListener('change', loadSchedule);
+$('mc2ScheduleReload').addEventListener('click', loadSchedule);
+document.addEventListener('click', async (e) => {
+  const record = e.target.closest('[data-record-id]');
+  if (record) {
+    const a = S.patients.find(x => String(x.id) === record.dataset.recordId);
+    if (a) openProfile(a);
+    return;
+  }
+  const btn = e.target.closest('[data-slot-time]');
+  if (!btn) return;
+  const block = btn.dataset.slotBlock === '1';
+  const date = $('mc2ScheduleDate').value;
+  if (!confirm(block ? `Khóa giờ ${btn.dataset.slotTime} ngày ${date}? Bệnh nhân sẽ không thể đặt lịch giờ này.` : `Mở lại giờ ${btn.dataset.slotTime} ngày ${date}?`)) return;
+  btn.disabled = true;
+  try {
+    await api('/doctor/schedule/block', {method:'POST',body:{date,time:btn.dataset.slotTime,blocked:block}});
+    toast(block ? 'Đã khóa khung giờ.' : 'Đã mở lại khung giờ.');
+    await loadSchedule();
+  } catch(err) { toast(err.message,true); btn.disabled=false; }
+});
+
+$('dateIn').onchange = e => { if (!e.target.value) return; S.date = e.target.value; S.dateFilter = true; $('allDates').classList.remove('hide'); loadList(); };
+$('allDates').onclick = () => { S.dateFilter = false; $('allDates').classList.add('hide'); render(); };
+$('patientSearch').oninput = renderPatients;
+$('logout').onclick = logout;
+$('bell').onclick = () => toast('Chưa có thông báo mới.');
+init();
+</script>
+</body>
+</html>
