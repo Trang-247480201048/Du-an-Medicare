@@ -31,7 +31,8 @@
       <a class="nav-item" href="{{ url_for('schedule_page') }}"><span class="nav-icon">▦</span><span>Lịch làm việc</span></a>
       <a class="nav-item" href="{{ url_for('patients') }}"><span class="nav-icon">♙</span><span>Quản lý bệnh nhân</span></a>
       <a class="nav-item active" href="{{ url_for('specialties_page') }}"><span class="nav-icon">♡</span><span>Chuyên khoa &amp; dịch vụ</span></a>
-      <a class="nav-item" href="#accounts"><span class="nav-icon">♧</span><span>Tài khoản &amp; phân quyền</span></a>
+      {% include 'sidebar-notifications.html' %}
+
     </nav>
 
     <div class="sidebar-bottom">
@@ -152,7 +153,7 @@
               </label>
             </form>
             <div class="ck-cfg-foot">
-              <span class="price-note">Lưu ý: Các thay đổi trên trang này hiện chỉ được lưu trên trình duyệt, chưa cập nhật SQL Server.</span>
+              <span class="price-note">Dữ liệu được lưu vào SQL Server sau khi nhấn “Lưu thay đổi”.</span>
               <div class="form-actions">
                 <button class="btn btn-light" type="button" id="btnReset">Hủy thay đổi</button>
                 <button class="btn" type="submit" form="cfgForm">Lưu thay đổi</button>
