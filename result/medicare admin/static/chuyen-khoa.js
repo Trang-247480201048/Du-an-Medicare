@@ -1,60 +1,57 @@
-
 'use strict';
 
-// Dữ liệu giao diện tạm thời, chưa đồng bộ SQL Server.
-const KEY = 'medicare_ck_layout_v3';
-
-const defaults = [
-  {id:1,name:'Nội khoa',fee:250000,doctorCount:4,services:[]},
-  {id:2,name:'Ngoại khoa',fee:250000,doctorCount:4,services:[]},
-  {id:3,name:'Nhi khoa',fee:250000,doctorCount:4,services:[]},
-  {id:4,name:'Tim mạch',fee:350000,doctorCount:4,services:[]},
-  {id:5,name:'Da liễu',fee:200000,doctorCount:4,services:[]},
-  {id:6,name:'Tai - Mũi - Họng',fee:250000,doctorCount:4,services:[]}
-];
-
+// Dữ liệu được tải từ SQL Server qua API Admin.
 const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const money = n => Number(n || 0).toLocaleString('vi-VN') + ' ₫';
+const norm = s => String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+let data = [];
+let selected = null;
+let editing = null;
+let busy = false;
 
-const esc = s => String(s ?? '').replace(
-  /[&<>"']/g,
-  c => ({
-    '&':'&amp;',
-    '<':'&lt;',
-    '>':'&gt;',
-    '"':'&quot;',
-    "'":'&#39;'
-  }[c])
-);
-
-const money = n =>
-  Number(n || 0).toLocaleString('vi-VN') + ' ₫';
-
-const norm = s =>
-  String(s || '')
-    .normalize('NFD')
-    .replace(/[\u0300-\u036f]/g,'')
-    .toLowerCase();
-
-let data;
-
-try {
-  data = JSON.parse(localStorage.getItem(KEY)) ||
-    structuredClone(defaults);
-
-  if (!Array.isArray(data)) throw Error();
-} catch(e) {
-  data = JSON.parse(JSON.stringify(defaults));
+async function api(path, options = {}) {
+  const response = await fetch(path, {
+    credentials: 'same-origin',
+    headers: {'Content-Type': 'application/json'},
+    ...options
+  });
+  if (response.redirected && response.url.includes('/login')) {
+    throw Error('Phiên đăng nhập hết hạn. Vui lòng đăng nhập lại.');
+  }
+  const result = await response.json().catch(() => ({}));
+  if (!response.ok || !result.success) {
+    throw Error(result.message || 'Không thể kết nối máy chủ.');
+  }
+  return result;
 }
 
-let selected = 4;
-let editing = null;
-
-function save() {
+async function loadData() {
   try {
-    localStorage.setItem(KEY, JSON.stringify(data));
-  } catch(e) {
-    toast('Không lưu được dữ liệu trình duyệt');
+    const result = await api('/api/admin/specialties');
+    data = result.data;
+    if (!data.some(x => x.id === selected)) {
+      selected = data.find(x => x.name === 'Tim mạch')?.id ?? data[0]?.id ?? null;
+    }
+    reset(); render(); updateDate();
+  } catch (error) {
+    toast(error.message);
+    $('svcBody').innerHTML = '<tr><td colspan="5">Không thể tải dữ liệu SQL Server.</td></tr>';
   }
+}
+
+async function mutate(path, method, body) {
+  if (busy) return false;
+  busy = true;
+  try {
+    await api(path, {method, body: JSON.stringify(body)});
+    await loadData();
+    toast('Đã lưu thành công vào SQL Server');
+    return true;
+  } catch (error) {
+    toast(error.message);
+    return false;
+  } finally { busy = false; }
 }
 
 function toast(t) {
@@ -260,7 +257,7 @@ $('svcBody').addEventListener('click', e => {
 });
 
 // Lưu dịch vụ
-$('cfgForm').addEventListener('submit', e => {
+$('cfgForm').addEventListener('submit', async e => {
   e.preventDefault();
 
   const s = current();
@@ -278,40 +275,14 @@ $('cfgForm').addEventListener('submit', e => {
     return;
   }
 
-  if (editing !== null) {
-    const v = s.services.find(x => x.id === editing);
-
-    if (v) {
-      Object.assign(v, {
-        name,
-        fee,
-        duration,
-        status
-      });
-    }
-  } else {
-    const all = data.flatMap(x => x.services);
-    const id = Math.max(0, ...all.map(x => x.id)) + 1;
-
-    s.services.push({
-      id,
-      code:'DV-' + String(id).padStart(3,'0'),
-      name,
-      fee,
-      duration,
-      status
-    });
-  }
-
-  save();
-  reset();
-  render();
-
-  toast('Đã lưu dịch vụ trên trình duyệt');
+  const path = editing !== null
+    ? '/api/admin/services/' + editing
+    : '/api/admin/specialties/' + s.id + '/services';
+  await mutate(path, editing !== null ? 'PUT' : 'POST', {name, fee, duration, status});
 });
 
 // Thêm chuyên khoa
-$('btnAddSpec').addEventListener('click', () => {
+$('btnAddSpec').addEventListener('click', async () => {
   const name = prompt('Tên chuyên khoa mới:');
   if (name === null) return;
 
@@ -331,32 +302,11 @@ $('btnAddSpec').addEventListener('click', () => {
     return;
   }
 
-  const doctors = Number(prompt('Số bác sĩ:','0'));
-
-  if (!Number.isInteger(doctors) || doctors < 0) {
-    toast('Số bác sĩ không hợp lệ');
-    return;
-  }
-
-  selected = Math.max(0, ...data.map(s => s.id)) + 1;
-
-  data.push({
-    id:selected,
-    name:clean,
-    fee,
-    doctorCount:doctors,
-    services:[]
-  });
-
-  save();
-  reset();
-  render();
-
-  toast('Đã thêm chuyên khoa trên trình duyệt');
+  await mutate('/api/admin/specialties', 'POST', {name: clean, fee});
 });
 
 // Sửa chuyên khoa
-$('editSpecLink').addEventListener('click', e => {
+$('editSpecLink').addEventListener('click', async e => {
   e.preventDefault();
 
   const s = current();
@@ -383,23 +333,13 @@ $('editSpecLink').addEventListener('click', e => {
     return;
   }
 
-  s.name = clean;
-  s.fee = fee;
-
-  save();
-  render();
-
-  toast('Đã cập nhật trên trình duyệt');
+  await mutate('/api/admin/specialties/' + s.id, 'PUT', {name: clean, fee});
 });
 
 // Ngày giờ
 function updateDate() {
   const now = new Date();
 
-  if ($('topDate')) {
-    $('topDate').textContent =
-      now.toLocaleDateString('vi-VN');
-  }
 
   if ($('syncTime')) {
     $('syncTime').textContent =
@@ -416,11 +356,5 @@ $('menuBtn')?.addEventListener('click', () => {
   $('sidebar')?.classList.toggle('open');
 });
 
-// Khởi tạo
-if (!current() && data.length) {
-  selected = data[0].id;
-}
-
-reset();
-render();
-updateDate();
+// Khởi tạo dữ liệu từ SQL, không dùng localStorage.
+loadData();
