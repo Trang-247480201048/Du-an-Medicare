@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Đăng nhập Lễ tân | MediCare</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='login.css') }}">
+</head>
+<body>
+  <main class="login-layout">
+    <section class="login-visual">
+      <div class="visual-brand">
+        <div class="brand-mark">✚</div>
+        <div><div class="brand-name">MediCare</div><div class="brand-sub">HỆ THỐNG LỄ TÂN</div></div>
+      </div>
+      <div class="visual-copy">
+        <span class="eyebrow">CỔNG LỄ TÂN</span>
+        <h1>Đón tiếp tận tình.<br>Phục vụ nhanh chóng.</h1>
+        <p>Hỗ trợ tiếp nhận, đặt lịch và điều phối bệnh nhân tại quầy trên MediCare.</p>
+        <div class="visual-feature"><span>✓</span> Đặt lịch khám tại quầy</div>
+        <div class="visual-feature"><span>✓</span> Tiếp nhận và check-in bệnh nhân</div>
+        <div class="visual-feature"><span>✓</span> Theo dõi hàng đợi khám</div>
+      </div>
+      <div class="visual-footer">© 2026 MediCare · Hệ thống quản lý đặt lịch khám</div>
+      <div class="decor decor-one"></div><div class="decor decor-two"></div>
+    </section>
+
+    <section class="login-side">
+      <div class="login-card">
+        <div class="mobile-brand">
+          <div class="brand-mark">✚</div><div class="brand-name">MediCare</div>
+        </div>
+        <div class="login-icon">♙</div>
+        <h2>Đăng nhập Lễ tân</h2>
+        <p class="login-intro">Đăng nhập tài khoản Lễ tân để tiếp nhận và hỗ trợ bệnh nhân tại quầy.</p>
+
+        {% if error %}
+          <div class="alert error" role="alert">{{ error }}</div>
+        {% endif %}
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+          {% if messages %}
+            {% for category, message in messages %}
+              <div class="alert {{ category }}">{{ message }}</div>
+            {% endfor %}
+          {% endif %}
+        {% endwith %}
+
+        <form method="post" action="{{ url_for('receptionist_login', next=next_url) }}">
+          <label for="username">Tên đăng nhập</label>
+          <div class="input-wrap"><span>♙</span><input id="username" name="username" type="text" placeholder="Ví dụ: letan01" autocomplete="username" maxlength="100" required autofocus></div>
+
+          <label for="password">Mật khẩu</label>
+          <div class="input-wrap"><span>♧</span><input id="password" name="password" type="password" placeholder="Nhập mật khẩu Lễ tân" autocomplete="current-password" required><button class="show-password" type="button" id="togglePassword" aria-label="Hiện hoặc ẩn mật khẩu">Hiện</button></div>
+
+          <button class="login-button" type="submit">Đăng nhập Lễ tân <span>→</span></button>
+        </form>
+        <div class="security-note"><span>▣</span><span>Tài khoản do quản trị hệ thống cấp. Không dùng tài khoản Admin để đăng nhập khu vực này.</span></div>
+      </div>
+    </section>
+  </main>
+<script>
+  const toggle = document.getElementById('togglePassword');
+  const password = document.getElementById('password');
+  toggle.addEventListener('click', () => {
+    const show = password.type === 'password';
+    password.type = show ? 'text' : 'password';
+    toggle.textContent = show ? 'Ẩn' : 'Hiện';
+  });
+</script>
+</body>
+</html>

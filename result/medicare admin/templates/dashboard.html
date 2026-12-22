@@ -58,10 +58,8 @@
                 <span>Chuyên khoa & dịch vụ</span>
             </a>
 
-            <a class="nav-item" href="#accounts">
-                <span class="nav-icon">♧</span>
-                <span>Tài khoản & phân quyền</span>
-            </a>
+            {% include 'sidebar-notifications.html' %}
+
         </nav>
 
         <div class="sidebar-bottom">
@@ -134,7 +132,8 @@
                 </div>
             </div>
 
-            <section class="stats-grid">
+            <section class="stats-grid"
+                style="grid-template-columns:repeat(auto-fit,minmax(240px,1fr));">
 
                 <article class="stat-card">
                     <div class="stat-top">
@@ -181,6 +180,49 @@
                         Lịch hẹn không còn hiệu lực
                     </div>
                 </article>
+                <article class="stat-card">
+    <div class="stat-top">
+        <span>Hoàn tất</span>
+        <span class="stat-icon slate">✓</span>
+    </div>
+    <div class="stat-number" id="completedAppointments">0</div>
+    <div class="stat-foot positive">
+        Đã hoàn thành khám bệnh
+    </div>
+</article>
+
+<article class="stat-card">
+    <div class="stat-top">
+        <span>Không đến</span>
+        <span class="stat-icon amber">!</span>
+    </div>
+    <div class="stat-number" id="noshowAppointments">0</div>
+    <div class="stat-foot warning-text">
+        Bệnh nhân không đến khám
+    </div>
+</article>
+
+<article class="stat-card">
+    <div class="stat-top">
+        <span>Tỷ lệ hủy lịch</span>
+        <span class="stat-icon slate">%</span>
+    </div>
+    <div class="stat-number" id="cancelRate">0%</div>
+    <div class="stat-foot muted">
+        Số lịch hủy / Tổng lịch hẹn
+    </div>
+</article>
+
+<article class="stat-card">
+    <div class="stat-top">
+        <span>Tỷ lệ không đến</span>
+        <span class="stat-icon amber">%</span>
+    </div>
+    <div class="stat-number" id="noshowRate">0%</div>
+    <div class="stat-foot warning-text">
+        Số lịch không đến / Tổng lịch hẹn
+    </div>
+</article>
 
             </section>
 
@@ -197,16 +239,40 @@
                         </a>
                     </div>
 
-                    <div class="chart-legend">
-                        <span>
-                            <i class="legend-dot booked"></i>
-                            Đã xác nhận
-                        </span>
-                        <span>
-                            <i class="legend-dot completed"></i>
-                            Chờ xác nhận
-                        </span>
-                    </div>
+                   <div class="chart-legend"
+     style="display:flex;flex-wrap:wrap;gap:14px;">
+
+    <span>
+        <i class="legend-dot"
+           style="background:#b9deda;"></i>
+        Chờ xác nhận
+    </span>
+
+    <span>
+        <i class="legend-dot"
+           style="background:#078b8e;"></i>
+        Đã xác nhận
+    </span>
+
+    <span>
+        <i class="legend-dot"
+           style="background:#f0b7b7;"></i>
+        Đã hủy
+    </span>
+
+    <span>
+        <i class="legend-dot"
+           style="background:#8aa4c4;"></i>
+        Hoàn tất
+    </span>
+
+    <span>
+        <i class="legend-dot"
+           style="background:#edb477;"></i>
+        Không đến
+    </span>
+
+</div>
 
                     <div class="chart-wrap">
                         <canvas id="appointmentChart"
@@ -288,6 +354,7 @@
                         <option value="Chờ xác nhận">Chờ xác nhận</option>
                         <option value="Đã hủy">Đã hủy</option>
                         <option value="Hoàn tất">Hoàn tất</option>
+                        <option value="Không đến">Không đến</option>
                     </select>
                 </div>
 
@@ -330,7 +397,7 @@
                                 </td>
 
                                 <td>
-                                    <span class="status-pill {% if a.status == 'Chờ xác nhận' %}pending{% elif a.status == 'Đã hủy' %}cancelled{% endif %}">
+                                    <span class="status-pill {% if a.status == 'Chờ xác nhận' %}pending{% elif a.status in ['Đã hủy', 'Không đến'] %}cancelled{% endif %}">
                                         <i></i>{{ a.status }}
                                     </span>
                                 </td>
@@ -409,51 +476,84 @@
     }
 
     function updateStatistics() {
-        const rows = getAppointmentRows();
+    const rows = getAppointmentRows();
 
-        let pending = 0;
-        let confirmed = 0;
-        let cancelled = 0;
-        let completed = 0;
+    let pending = 0;
+    let confirmed = 0;
+    let cancelled = 0;
+    let completed = 0;
+    let noshow = 0;
 
-        rows.forEach(function (row) {
-            const status = row.dataset.status;
+    rows.forEach(function (row) {
+        const status = row.dataset.status.trim();
 
-            if (status === 'Chờ xác nhận') {
-                pending++;
-            } else if (status === 'Đã xác nhận') {
-                confirmed++;
-            } else if (status === 'Đã hủy') {
-                cancelled++;
-            } else if (status === 'Hoàn tất') {
-                completed++;
-            }
-        });
+        if (status === 'Chờ xác nhận') {
+            pending++;
+        } else if (status === 'Đã xác nhận') {
+            confirmed++;
+        } else if (status === 'Đã hủy') {
+            cancelled++;
+        } else if (status === 'Hoàn tất') {
+            completed++;
+        } else if (status === 'Không đến') {
+            noshow++;
+        }
+    });
 
-        document.getElementById('totalAppointments').textContent =
-            rows.length;
+    const total = rows.length;
 
-        document.getElementById('pendingAppointments').textContent =
-            pending;
+    const cancelRate = total > 0
+        ? cancelled / total * 100
+        : 0;
 
-        document.getElementById('confirmedAppointments').textContent =
-            confirmed;
+    const noshowRate = total > 0
+        ? noshow / total * 100
+        : 0;
 
-        document.getElementById('cancelledAppointments').textContent =
-            cancelled;
+    document.getElementById('totalAppointments')
+        .textContent = total;
 
-        document.getElementById('pendingCount').textContent = pending;
+    document.getElementById('pendingAppointments')
+        .textContent = pending;
 
-        document.getElementById('pendingAttention').textContent =
+    document.getElementById('confirmedAppointments')
+        .textContent = confirmed;
+
+    document.getElementById('cancelledAppointments')
+        .textContent = cancelled;
+
+    document.getElementById('completedAppointments')
+        .textContent = completed;
+
+    document.getElementById('noshowAppointments')
+        .textContent = noshow;
+
+    document.getElementById('cancelRate')
+        .textContent = cancelRate.toFixed(2)
+            .replace('.', ',') + '%';
+
+    document.getElementById('noshowRate')
+        .textContent = noshowRate.toFixed(2)
+            .replace('.', ',') + '%';
+
+    document.getElementById('pendingCount')
+        .textContent = pending;
+
+    document.getElementById('pendingAttention')
+        .textContent =
             pending + ' lịch hẹn chờ xác nhận';
 
-        return {
-            pending: pending,
-            confirmed: confirmed,
-            cancelled: cancelled,
-            completed: completed
-        };
-    }
+    return {
+        total: total,
+        pending: pending,
+        confirmed: confirmed,
+        cancelled: cancelled,
+        completed: completed,
+        noshow: noshow,
+        cancelRate: cancelRate,
+        noshowRate: noshowRate
+    };
+}
 
     function filterAppointments() {
         const keyword = searchInput.value.trim().toLowerCase();
@@ -634,7 +734,8 @@
                     'Chờ xác nhận',
                     'Đã xác nhận',
                     'Đã hủy',
-                    'Hoàn tất'
+                    'Hoàn tất',
+                    'Không đến'
                 ],
                 datasets: [
                     {
@@ -643,13 +744,15 @@
                             stats.pending,
                             stats.confirmed,
                             stats.cancelled,
-                            stats.completed
+                            stats.completed,
+                            stats.noshow
                         ],
                         backgroundColor: [
                             '#b9deda',
                             '#078b8e',
                             '#f0b7b7',
-                            '#8aa4c4'
+                            '#8aa4c4',
+                            '#edb477'
                         ],
                         borderRadius: 6,
                         maxBarThickness: 45

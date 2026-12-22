@@ -291,3 +291,93 @@ td.table-empty,td.emptyx{border-top:0}
   .profile-hero,.patient-profile{align-items:flex-start;padding:14px}
 }
 @media(prefers-reduced-motion:reduce){.sidebar,.nav-item,.toast{transition:none}}
+/* Icon Email gia lap */
+.nav-menu a[href="/email-gia-lap"] {
+    --i: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='5' width='18' height='14' rx='2'/%3E%3Cpath d='m3 7 9 6 9-6'/%3E%3C/svg%3E");
+}
+
+.nav-menu a[href="/email-gia-lap"] .nav-icon::before {
+    background: currentColor;
+    -webkit-mask: var(--i) center / contain no-repeat;
+    mask: var(--i) center / contain no-repeat;
+}
+.report-nav-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    flex-shrink: 0;
+}
+
+.report-nav-icon svg {
+    display: block;
+    width: 22px;
+    height: 22px;
+}
+/* ===== FIX ICON SIDEBAR MEDICARE ===== */
+
+.nav-menu .cancel-nav-icon {
+    --i: var(--ic-shield);
+}
+
+.nav-menu .email-nav-icon {
+    --i: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='5' width='18' height='14' rx='2'/%3E%3Cpath d='m3 6 9 7 9-7'/%3E%3C/svg%3E");
+}
+
+.nav-menu .nav-icon,
+.nav-menu .report-nav-icon {
+    width: 20px;
+    min-width: 20px;
+    flex-shrink: 0;
+}
+
+/* ===== FIX ICON THONG KE DASHBOARD ===== */
+
+.stat-card:has(#completedAppointments) {
+    --i: var(--ic-check);
+}
+
+.stat-card:has(#noshowAppointments) {
+    --i: var(--ic-alert);
+}
+
+.stat-card:has(#cancelRate) {
+    --i: var(--ic-trend);
+}
+
+.stat-card:has(#noshowRate) {
+    --i: var(--ic-trend);
+}
+
+/* ===== FIX ICON TRANG BAO CAO ===== */
+
+.report-stats .stat-card:nth-child(1) {
+    --i: var(--ic-cal);
+}
+
+.report-stats .stat-card:nth-child(2) {
+    --i: var(--ic-clock);
+}
+
+.report-stats .stat-card:nth-child(3),
+.report-stats .stat-card:nth-child(4) {
+    --i: var(--ic-check);
+}
+
+.report-stats .stat-card:nth-child(5) {
+    --i: var(--ic-x);
+}
+
+.report-stats .stat-card:nth-child(6) {
+    --i: var(--ic-alert);
+}
+
+.report-stats .stat-card:nth-child(7),
+.report-stats .stat-card:nth-child(8) {
+    --i: var(--ic-trend);
+}
+
+.report-stats .stat-card:nth-child(9) {
+    --i: var(--ic-alert);
+}

@@ -13,7 +13,7 @@
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 
     <link rel="stylesheet"
-          href="{{ url_for('static', filename='css/style.css') }}">
+        href="{{ url_for('static', filename='style.css') }}">
 
     <style>
         {% block page_css %}{% endblock %}
@@ -75,12 +75,21 @@
                 <i class="fa-solid fa-stethoscope"></i>
                 <span>Chuyên khoa & dịch vụ</span>
             </a>
+            <a href="{{ url_for('medicines_page') }}"
+                class="nav-item {% if active_page == 'medicines' %}active{% endif %}">
+                <i class="fa-solid fa-pills"></i>
+                <span>Quản lý thuốc</span>
+            </a>
 
 
             <a href="#" class="nav-item">
                 <i class="fa-solid fa-user-shield"></i>
                 <span>Tài khoản & phân quyền</span>
             </a>
+            <a href="{{ url_for('admin_cancel.index') }}" class="nav-item">
+                <i class="fa-regular fa-calendar-xmark"></i><span>Yêu cầu hủy lịch</span>{% if cancel_count %}<span class="nav-count">{{ cancel_count }}</span>{% endif %}
+            </a>
+            <a href="{{ url_for('email_gia_lap.inbox') }}" class="nav-item"><i class="fa-regular fa-envelope"></i><span>Email giả lập</span></a>
         </nav>
 
         <div class="sidebar-bottom">
@@ -122,7 +131,7 @@
 
                 <button class="icon-button" type="button"
                         title="Thông báo"
-                        onclick="showToast('Bạn đang xem thông báo hệ thống.')">
+                        onclick="location.href='/yeu-cau-huy-lich'">
                     <i class="fa-regular fa-bell"></i>
                 </button>
 
