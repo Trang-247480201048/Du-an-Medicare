@@ -1,0 +1,298 @@
+/* Chỉ định kiểu riêng của màn lịch hẹn; header lấy từ medicare-layout.css */
+.mc-appointments {
+    background: #f2f8f8;
+    color: #172d33;
+    font-family: 'Be Vietnam Pro', sans-serif;
+}
+
+.mc-appointments button:not(:where(#mcb-root *)),
+.mc-appointments select:not(:where(#mcb-root *)) {
+    font: inherit;
+}
+
+.mc-appointments button:not(:where(#mcb-root *)) {
+    cursor: pointer;
+}
+
+.mc-appointments svg:not(:where(#mcb-root *)) {
+    width: 20px;
+    height: 20px;
+    stroke-width: 1.9;
+}
+.appointment-page {max-width:1580px;margin:0 auto;padding:30px 34px 70px}
+.appointment-hero {min-height:164px;position:relative;overflow:hidden;display:flex;align-items:center;gap:22px;padding:28px 34px;background:linear-gradient(105deg,#f7fffe 5%,#e4f8f5 65%,#d2f1ed);border:1px solid #d6eeea;border-radius:22px;margin-bottom:22px}
+.hero-icon {display:grid;place-items:center;flex:none;width:72px;height:72px;border-radius:18px;background:#def5f1;color:#078d80}.hero-icon svg{width:38px;height:38px}
+.hero-copy {position:relative;z-index:1}.hero-copy h1 {font-size:30px;margin:0 0 12px;letter-spacing:-.6px}.hero-copy p {margin:0;color:#637780;line-height:1.7}
+.hero-illustration {position:absolute;right:3%;top:0;width:340px;height:100%;color:#16ab9d;opacity:.65}.hero-circle{position:absolute;width:230px;height:230px;border-radius:50%;background:#bcebe4;right:55px;top:15px;opacity:.6}.hero-calendar{position:absolute;width:105px!important;height:105px!important;right:125px;top:30px;stroke-width:1.3!important}.hero-hospital{position:absolute;width:116px!important;height:116px!important;right:0;top:28px;stroke-width:1.2!important}
+.appointment-layout{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:20px;align-items:start}.appointment-main{min-width:0}
+.appointment-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;background:#fff;border:1px solid #e1ecec;padding:12px;border-radius:17px;margin-bottom:16px;box-shadow:0 6px 18px #123d3b08}
+.appointment-tab{border:0;background:transparent;border-radius:11px;display:flex;align-items:center;justify-content:center;gap:8px;padding:14px 8px;color:#465b68;font-weight:700;font-size:13px!important;white-space:nowrap}.appointment-tab.active{background:#0f8f80;color:white}.appointment-tab:not(.active):hover{background:#e9f7f4}
+.appointment-list-panel,.aside-card{background:#fff;border:1px solid #e2ecec;border-radius:18px;box-shadow:0 8px 25px #143b3b09}
+.appointment-list-panel{padding:22px 20px 16px}.list-heading{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:18px}.list-heading h2{font-size:17px;margin:0}.list-filters{display:flex;gap:10px;flex-wrap:wrap}.select-wrap{display:flex;align-items:center;gap:7px;border:1px solid #dce8e9;border-radius:10px;padding:0 10px;height:39px;color:#0f8f80}.select-wrap svg{width:17px;height:17px;flex:none}.select-wrap svg:last-child{color:#536976;width:15px}.select-wrap select{border:0;outline:0;background:transparent;color:#465a65;max-width:175px;font-size:12px;appearance:none;cursor:pointer}
+.appointment-list{display:flex;flex-direction:column;gap:12px}.appointment-card{display:grid;grid-template-columns:92px minmax(0,1fr);gap:18px;align-items:center;padding:14px;border:1px solid #e4ecec;border-radius:14px}.date-tile{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:122px;background:#e5f7f4;border-radius:12px;color:#0c7666;gap:5px}.date-tile small{font-size:10px;font-weight:800}.date-tile strong{font-size:35px;line-height:1.1}.date-tile span{font-size:11px;color:#557b7d}
+.appointment-body{min-width:0}.appointment-top{display:flex;justify-content:space-between;align-items:start;gap:10px;flex-wrap:wrap}.appointment-top h3{margin:2px 0 8px;font-size:15px;overflow-wrap:anywhere}.appointment-specialty{font-size:12px;color:#607780;margin:0 0 10px}.appointment-meta{display:flex;flex-wrap:wrap;gap:12px 18px;color:#516979;font-size:12px}.appointment-meta span{display:flex;align-items:center;gap:6px}.appointment-meta svg{width:16px;height:16px}
+.status-pill{padding:7px 11px;border-radius:100px;background:#e9f3ff;color:#3564a8;font-weight:700;font-size:11px;white-space:nowrap}.status-pill.confirmed{background:#e5f8eb;color:#188447}.status-pill.cancelled{background:#fff0ef;color:#c04444}.status-pill.completed{background:#e7f6f2;color:#0b7a6c}.status-pill.unknown{background:#f0f2f4;color:#596977}
+.appointment-actions{display:flex;justify-content:flex-end;gap:9px;margin-top:12px}.outline-action{border:1px solid #71cbbf;background:white;color:#0a8175;border-radius:9px;padding:9px 13px;font-size:12px!important;font-weight:700}.outline-action:hover{background:#effbf8}
+.empty-state{text-align:center;padding:52px 20px;color:#607780;line-height:1.8}.empty-state svg{width:42px;height:42px;color:#0f8f80;display:block;margin:0 auto 12px}.empty-state a{color:#0b7b70;font-weight:700}.error-state{color:#bd3e3e}
+.pagination{display:flex;justify-content:space-between;align-items:center;gap:12px;border-top:1px solid #edf1f2;padding-top:16px;margin-top:18px;color:#778a92;font-size:12px}.page-buttons{display:flex;align-items:center;gap:8px}.page-buttons button,.current-page{display:grid;place-items:center;width:33px;height:33px;border:1px solid #dce7e9;background:white;border-radius:8px}.page-buttons button:disabled{opacity:.35;cursor:not-allowed}.current-page{background:#0f8f80;color:white;border-color:#0f8f80;font-weight:700}
+.appointment-aside{display:flex;flex-direction:column;gap:16px}.aside-card{padding:20px}.aside-card h2{font-size:16px;margin:0 0 15px;display:flex;align-items:center;gap:10px}.aside-card h2 svg{color:#0e9b8d}.stat-line{display:flex;align-items:center;justify-content:space-between;border-top:1px solid #edf1f2;padding:13px 0;font-size:12px}.stat-line span{display:flex;align-items:center;gap:10px}.stat-line svg{color:#0f8f80}.stat-line b{min-width:38px;text-align:center;background:#e8f7f4;color:#087b6d;padding:7px;border-radius:10px}.tips{padding:15px 16px;background:#f0faf8;border-radius:12px}.tips p{position:relative;margin:0 0 12px;padding-left:17px;color:#415766;font-size:12px;line-height:1.75}.tips p:last-child{margin-bottom:0}.tips p::before{content:'•';position:absolute;left:0;color:#0f8f80;font-size:20px;line-height:1.1}.new-appointment{display:flex;justify-content:center;align-items:center;gap:9px;padding:15px;background:#0f8f80;color:white;text-decoration:none;border-radius:12px;font-weight:700}.new-appointment:hover{background:#0b6f63}
+.appointment-modal[hidden]{display:none}.appointment-modal{position:fixed;inset:0;z-index:1000;background:#112e3499;display:flex;align-items:center;justify-content:center;padding:20px}.detail-dialog{position:relative;background:white;border-radius:18px;width:min(100%,520px);padding:30px;max-height:90vh;overflow:auto}.detail-dialog h2{margin:0 0 20px;font-size:21px}.close-detail{position:absolute;right:18px;top:18px;border:0;background:#eaf7f5;border-radius:50%;width:35px;height:35px;display:grid;place-items:center}.detail-row{display:flex;justify-content:space-between;gap:18px;border-bottom:1px solid #edf2f2;padding:12px 0;font-size:13px}.detail-row span{color:#72858c}.detail-row strong{text-align:right;overflow-wrap:anywhere}
+@media(max-width:1100px){.appointment-layout{grid-template-columns:1fr}.appointment-aside{display:grid;grid-template-columns:1fr 1fr}.new-appointment{grid-column:1/-1}}
+@media(max-width:700px){.appointment-page{padding:16px 12px 40px}.appointment-hero{padding:22px 18px;gap:13px}.hero-icon{width:54px;height:54px}.hero-icon svg{width:28px;height:28px}.hero-copy h1{font-size:22px}.hero-copy p{font-size:12px}.hero-illustration{display:none}.appointment-tabs{padding:7px;gap:2px}.appointment-tab{font-size:10px!important;gap:3px;padding:11px 3px}.appointment-tab svg{width:14px;height:14px}.appointment-list-panel{padding:16px 12px}.appointment-card{grid-template-columns:68px minmax(0,1fr);gap:10px;padding:10px}.date-tile{min-height:100px}.date-tile strong{font-size:26px}.date-tile small{font-size:9px}.appointment-aside{grid-template-columns:1fr}.list-filters{width:100%}.select-wrap{flex:1;min-width:130px}.select-wrap select{max-width:135px}}
+
+/* Yêu cầu hủy và thông báo: chỉ bổ sung CSS riêng, không đổi layout cũ. */
+.mc-appointments .cancel-action{color:#b43d3d;border-color:#e3aaaa}.mc-appointments .cancel-action:hover{background:#fff3f3}.mc-appointments .appointment-actions{flex-wrap:wrap}.cancel-hint{color:#607780;font-size:12px;line-height:1.6}.cancel-pending{color:#9a6600;background:#fff4d9;padding:7px 10px;border-radius:9px;font-size:12px}.cancel-result{font-size:12px;color:#526971;margin-top:8px;overflow-wrap:anywhere}.mc-appointments #cancelReason{box-sizing:border-box;width:100%;margin-top:8px;padding:12px;border:1px solid #d4e5e2;border-radius:10px;font:inherit;resize:vertical}.cancel-submit{background:#0f8f80;color:#fff}.cancel-submit:hover{background:#0b6f63}.mc-appointments #cancelError{color:#b43d3d;font-size:13px}.mc-appointments #patientBell{background:#fff;border:1px solid #dce8e6;color:#0f8f80}.mc-appointments #mailCount:not([hidden]){position:absolute;right:-4px;top:-4px;border-radius:12px;background:#c74646;color:white;padding:2px 6px;font-size:10px}.mc-mail-item{border:1px solid #dce8e6;border-radius:10px;padding:12px;margin:10px 0;overflow-wrap:anywhere}.mc-mail-item[open]{background:#f5fbfa}.mc-mail-item summary{cursor:pointer;font-weight:700;color:#0b6f63}.mc-mail-item p{white-space:pre-wrap;font-size:13px;line-height:1.6}.mc-mail-item small{color:#607780}.mc-mail-unread{border-left:4px solid #0f8f80}.mc-appointments button:disabled:not(:where(#mcb-root *)) {
+    opacity: .5;
+    cursor: not-allowed;
+}
+
+
+
+/* ==========================================
+   CHUC NANG DOI LICH HEN
+   ========================================== */
+
+.reschedule-action {
+    color: #0f766e;
+    border-color: #0f766e;
+    background: #f0fdfa;
+}
+
+.reschedule-action:hover {
+    color: #ffffff;
+    background: #0f766e;
+}
+
+#rescheduleForm {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 20px;
+}
+
+#rescheduleForm label {
+    font-weight: 600;
+    color: #163b40;
+}
+
+#rescheduleDate,
+#rescheduleTime {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 13px 14px;
+    border: 1px solid #cbdedb;
+    border-radius: 10px;
+    background: #ffffff;
+    font: inherit;
+    color: #163b40;
+}
+
+#rescheduleDate:focus,
+#rescheduleTime:focus {
+    outline: 2px solid #99d5cc;
+    border-color: #0f766e;
+}
+
+#rescheduleTime:disabled {
+    background: #f1f5f5;
+    color: #829493;
+}
+
+.reschedule-submit {
+    background: #0f8f80;
+    border-color: #0f8f80;
+    color: #ffffff;
+}
+
+.reschedule-submit:hover {
+    background: #0f766e;
+    color: #ffffff;
+}
+
+#rescheduleError {
+    color: #b91c1c;
+    font-size: 14px;
+}
+
+.outline-action:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+}
+
+
+/* ==========================================
+   HO SO BENH AN DIEN TU
+   ========================================== */
+
+.appointment-tabs {
+    flex-wrap: wrap;
+}
+
+.medical-record-card {
+    background: #fff;
+    border: 1px solid #dce9e6;
+    border-radius: 14px;
+    padding: 20px;
+    margin-bottom: 16px;
+}
+
+.medical-record-header {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    flex-wrap: wrap;
+}
+
+.medical-record-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+    background: #e4f4f0;
+    color: #0b8073;
+    display: grid;
+    place-items: center;
+}
+
+.medical-record-title {
+    flex: 1;
+    min-width: 140px;
+}
+
+.medical-record-title h3 {
+    font-size: 17px;
+    color: #183b38;
+    margin: 0 0 5px;
+}
+
+.medical-record-title p {
+    color: #718581;
+    font-size: 13px;
+    margin: 4px 0;
+}
+
+.medical-record-status {
+    background: #e4f4ec;
+    color: #23794f;
+    border-radius: 20px;
+    padding: 6px 12px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.medical-record-info {
+    margin: 16px 0;
+    padding: 12px 0;
+    border-top: 1px solid #edf2f1;
+    border-bottom: 1px solid #edf2f1;
+}
+
+.medical-record-info p {
+    font-size: 14px;
+    color: #425653;
+    margin: 6px 0;
+}
+
+.medical-record-details summary {
+    cursor: pointer;
+    padding: 12px;
+    border: 1px solid #cde4df;
+    border-radius: 8px;
+    color: #087b6c;
+    background: #f3faf8;
+    font-weight: 600;
+}
+
+.medical-record-details summary:hover {
+    background: #e4f4ef;
+}
+
+.medical-record-section {
+    margin-top: 14px;
+    padding: 15px;
+    background: #f6f9f8;
+    border-radius: 10px;
+}
+
+.medical-record-section h4 {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #176d63;
+    font-size: 14px;
+    margin: 0 0 10px;
+}
+
+.medical-record-section h4 svg {
+    width: 17px;
+    height: 17px;
+}
+
+.medical-record-section p {
+    color: #354744;
+    font-size: 14px;
+    line-height: 1.7;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    margin: 0;
+}
+
+.medical-empty svg {
+    width: 40px;
+    height: 40px;
+    color: #8bb7ae;
+    margin-bottom: 12px;
+}
+
+.medical-empty p {
+    margin-top: 8px;
+    color: #718581;
+}
+/* Bo cuc 4 tab lich hen - 2 cot, 2 hang */
+.appointment-tabs {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    padding: 12px;
+}
+
+.appointment-tab {
+    width: 100%;
+    min-height: 56px;
+    justify-content: center;
+    white-space: normal;
+    border: 1px solid transparent;
+    background: #f5f9f8;
+    transition: all 0.2s ease;
+}
+
+.appointment-tab:hover {
+    background: #e5f4f0;
+}
+
+.appointment-tab.active,
+.appointment-tab[aria-selected="true"] {
+    background: #108b7c;
+    color: #fff;
+    border-color: #108b7c;
+}
+
+.appointment-tab:focus:not(:focus-visible) {
+    outline: none;
+}
+
+.appointment-tab:focus-visible {
+    outline: 2px solid #087b6c;
+    outline-offset: 2px;
+}
+
+@media (max-width: 600px) {
+    .appointment-tabs {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px;
+    }
+
+    .appointment-tab {
+        padding: 12px 6px;
+        font-size: 12px !important;
+    }
+}

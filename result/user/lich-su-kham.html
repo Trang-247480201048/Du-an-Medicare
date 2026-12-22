@@ -1,455 +1,148 @@
-
 <!DOCTYPE html>
 <html lang="vi">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Lịch sử khám bệnh - MediCare</title>
-    <link rel="stylesheet" href="common.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lịch hẹn của tôi - MediCare</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="common.css">
+<link rel="stylesheet" href="medicare-layout.css">
+<link rel="stylesheet" href="lich-su-kham.css">
+<link rel="stylesheet" href="patient-notifications.css">
 
-    <style>
-        * {
-            box-sizing: border-box;
-        }
-
-        body {
-            margin: 0;
-            font-family: Arial, sans-serif;
-            background: #f5f8fc;
-            color: #263445;
-        }
-
-        .history-container {
-            width: min(1100px, 92%);
-            margin: 40px auto;
-        }
-
-        .history-heading {
-            margin-bottom: 25px;
-        }
-
-        .history-heading h1 {
-            margin: 0 0 10px;
-            color: #1677c8;
-            font-size: 30px;
-        }
-
-        .history-heading p {
-            color: #6b7785;
-            line-height: 1.6;
-        }
-
-        .history-panel {
-            padding: 25px;
-            background: #fff;
-            border-radius: 12px;
-            box-shadow: 0 3px 15px rgba(0, 0, 0, 0.06);
-        }
-
-        .history-top {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            gap: 12px;
-            flex-wrap: wrap;
-            margin-bottom: 22px;
-        }
-
-        .history-top h2 {
-            margin: 0;
-            font-size: 20px;
-        }
-
-        .history-count {
-            color: #1677c8;
-            background: #eaf5ff;
-            padding: 8px 12px;
-            border-radius: 20px;
-            font-size: 14px;
-        }
-
-        .history-table-wrap {
-            overflow-x: auto;
-        }
-
-        .history-table {
-            width: 100%;
-            border-collapse: collapse;
-            min-width: 650px;
-        }
-
-        .history-table th,
-        .history-table td {
-            padding: 15px 12px;
-            border-bottom: 1px solid #edf0f4;
-            text-align: left;
-            font-size: 14px;
-        }
-
-        .history-table th {
-            background: #f3f8fd;
-            color: #42556a;
-        }
-
-        .history-table td {
-            line-height: 1.5;
-        }
-
-        .status {
-            display: inline-block;
-            padding: 6px 10px;
-            border-radius: 20px;
-            font-size: 12px;
-            white-space: nowrap;
-            background: #fff3d6;
-            color: #956500;
-        }
-
-        .status.confirmed {
-            background: #e2f7e9;
-            color: #168447;
-        }
-
-        .status.cancelled {
-            background: #fde8e7;
-            color: #bd3e3e;
-        }
-
-        .status.completed {
-            background: #e8efff;
-            color: #315ab5;
-        }
-
-        .status.unknown {
-            background: #edf0f4;
-            color: #596777;
-        }
-
-        .empty-state {
-            padding: 45px 15px;
-            text-align: center;
-        }
-
-        .empty-icon {
-            font-size: 45px;
-            margin-bottom: 12px;
-        }
-
-        .empty-state h3 {
-            margin: 0 0 10px;
-        }
-
-        .empty-state p {
-            color: #718096;
-            line-height: 1.7;
-        }
-
-        .primary-btn,
-        .back-btn {
-            display: inline-block;
-            border: none;
-            border-radius: 7px;
-            padding: 11px 17px;
-            background: #1677c8;
-            color: white;
-            text-decoration: none;
-            cursor: pointer;
-            font-size: 14px;
-        }
-
-        .primary-btn:hover,
-        .back-btn:hover {
-            background: #0f609f;
-        }
-
-        .page-bottom {
-            margin-top: 25px;
-            display: flex;
-            gap: 10px;
-            flex-wrap: wrap;
-        }
-
-        .message {
-            padding: 18px;
-            border-radius: 8px;
-            background: #eaf5ff;
-            color: #245687;
-            line-height: 1.6;
-        }
-
-        .message.error {
-            background: #fff0ef;
-            color: #a83232;
-        }
-
-        @media (max-width: 600px) {
-            .history-container {
-                margin: 25px auto;
-            }
-
-            .history-panel {
-                padding: 16px;
-            }
-
-            .history-heading h1 {
-                font-size: 25px;
-            }
-        }
-    </style>
+<!-- Chatbot MediCare -->
+<link rel="stylesheet" href="medicare-chatbot.css">
+<script src="medicare-chatbot.js" defer></script>
+  <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js" defer></script>
 </head>
+<body class="mc-appointments">
+  <header class="mc-header">
+    <a class="mc-brand" href="trang-chu-benh-nhan.html" aria-label="MediCare - Trang chủ">
+      <span class="mc-logo-mark">+</span>
+      <span class="mc-brand-copy"><strong>MediCare</strong><small>PHÒNG KHÁM ĐA KHOA</small></span>
+    </a>
+    <nav class="mc-nav" aria-label="Điều hướng chính">
+      <a href="trang-chu-benh-nhan.html">Trang chủ</a>
+      <a href="dat-lich.html">Đặt lịch khám</a>
+      <a href="bac-si.html">Bác sĩ</a>
+      <a href="lich-su-kham.html" class="active" aria-current="page">Lịch hẹn của tôi</a>
+      <a href="ho-so.html">Hồ sơ sức khỏe</a>
+    </nav>
+    <div class="mc-header-right">
+      <button type="button" class="mc-bell" id="patientBell" title="Thông báo" aria-label="Thông báo" style="position:relative"><i data-lucide="bell"></i><span id="mailCount" hidden></span></button>
+      <div class="auth-buttons"><a class="login-btn" href="dang-nhap.html">Đăng nhập</a><a class="register-btn" href="dang-ky.html">Đăng ký</a></div>
+    </div>
+  </header>
 
-<body>
-    <main class="history-container">
-        <div class="history-heading">
-            <h1>Lịch sử khám bệnh</h1>
-            <p>Theo dõi các lịch hẹn khám bệnh của bạn trên MediCare.</p>
+  <main class="appointment-page">
+    <section class="appointment-hero">
+      <div class="hero-icon"><i data-lucide="calendar-days"></i></div>
+      <div class="hero-copy"><h1>Lịch hẹn của tôi</h1><p>Xem, theo dõi và quản lý tất cả các lịch hẹn khám bệnh của bạn.</p></div>
+      <div class="hero-illustration" aria-hidden="true">
+        <div class="hero-circle"></div><i class="hero-calendar" data-lucide="calendar-check-2"></i><i class="hero-hospital" data-lucide="hospital"></i>
+      </div>
+    </section>
+
+    <div class="appointment-layout">
+      <div class="appointment-main">
+        <div class="appointment-tabs" role="tablist" aria-label="Trạng thái lịch hẹn">
+          <button class="appointment-tab active" type="button" data-tab="upcoming" role="tab" aria-selected="true"><i data-lucide="calendar-days"></i> Sắp tới <span id="tabUpcoming">(0)</span></button>
+          <button class="appointment-tab" type="button" data-tab="completed" role="tab" aria-selected="false"><i data-lucide="circle-check"></i> Đã hoàn thành <span id="tabCompleted">(0)</span></button>
+          <button class="appointment-tab" type="button" data-tab="cancelled" role="tab" aria-selected="false"><i data-lucide="circle-x"></i> Đã hủy <span id="tabCancelled">(0)</span></button> 
+          <button class="appointment-tab"
+        type="button"
+        data-tab="records"
+        role="tab"
+        aria-selected="false">
+    <i data-lucide="file-text"></i>
+    Hồ sơ bệnh án
+    <span id="tabRecords"></span>
+</button>
         </div>
-
-        <section class="history-panel">
-            <div class="history-top">
-                <h2>Danh sách lịch hẹn</h2>
-                <span class="history-count" id="historyCount">Đang tải...</span>
+        <section class="appointment-list-panel">
+          <div class="list-heading">
+            <h2 id="listTitle">Danh sách lịch hẹn sắp tới</h2>
+            <div class="list-filters">
+              <label class="select-wrap"><i data-lucide="calendar-days"></i><select id="timeFilter" aria-label="Lọc thời gian"><option value="all">Tất cả thời gian</option><option value="month">Tháng này</option><option value="next30">30 ngày tới</option><option value="year">Năm nay</option></select><i data-lucide="chevron-down"></i></label>
+              <label class="select-wrap"><i data-lucide="stethoscope"></i><select id="specialtyFilter" aria-label="Lọc chuyên khoa"><option value="all">Tất cả chuyên khoa</option></select><i data-lucide="chevron-down"></i></label>
             </div>
-
-            <div id="historyContent">
-                <div class="message">Đang tải lịch hẹn...</div>
-            </div>
+          </div>
+          <div id="historyContent" class="appointment-list" aria-live="polite"><div class="empty-state">Đang tải lịch hẹn...</div></div>
+          <div class="pagination"><span id="pageInfo">Đang tải...</span><div class="page-buttons"><button id="prevPage" type="button" aria-label="Trang trước"><i data-lucide="chevron-left"></i></button><span id="pageNumber" class="current-page">1</span><button id="nextPage" type="button" aria-label="Trang sau"><i data-lucide="chevron-right"></i></button></div></div>
         </section>
+      </div>
+      <aside class="appointment-aside">
+        <section class="aside-card"><h2><i data-lucide="chart-no-axes-column-increasing"></i> Thống kê lịch hẹn</h2><div class="stat-line"><span><i data-lucide="calendar-days"></i> Sắp tới</span><b id="statUpcoming">0</b></div><div class="stat-line"><span><i data-lucide="circle-check"></i> Đã hoàn thành</span><b id="statCompleted">0</b></div><div class="stat-line"><span><i data-lucide="circle-x"></i> Đã hủy</span><b id="statCancelled">0</b></div></section>
+        <section class="aside-card"><h2><i data-lucide="info"></i> Lưu ý cho bạn</h2><div class="tips"><p>Vui lòng kiểm tra thông tin và thời gian trước khi đến khám.</p><p>Nên đến trước giờ hẹn khoảng <strong>15 phút</strong> để làm thủ tục.</p><p>Mang theo CCCD và giấy tờ y tế liên quan (nếu có).</p></div></section>
+        <a class="new-appointment" href="dat-lich.html"><i data-lucide="calendar-plus"></i> Đặt lịch khám mới</a>
+      </aside>
+    </div>
+  </main>
 
-        <div class="page-bottom">
-            <a class="back-btn" href="trang-chu.html">← Quay về trang chủ</a>
-            <a class="primary-btn" href="dat-lich.html">Đặt lịch khám</a>
-        </div>
-    </main>
+  <div id="appointmentModal" class="appointment-modal" hidden role="dialog" aria-modal="true" aria-labelledby="detailTitle"><div class="detail-dialog"><button type="button" id="closeDetail" class="close-detail" aria-label="Đóng"><i data-lucide="x"></i></button><h2 id="detailTitle">Chi tiết lịch hẹn</h2><div id="detailContent"></div></div></div>
+  <div id="cancelModal" class="appointment-modal" hidden role="dialog" aria-modal="true" aria-labelledby="cancelTitle"><div class="detail-dialog"><h2 id="cancelTitle">Yêu cầu hủy lịch</h2><p id="cancelBooking"></p><form id="cancelForm"><label for="cancelReason">Lý do hủy</label><textarea id="cancelReason" maxlength="1000" required rows="4"></textarea><p class="cancel-hint">Lịch vẫn có hiệu lực cho đến khi Admin duyệt hủy.</p><p id="cancelError" role="alert"></p><div class="appointment-actions"><button class="outline-action" type="button" id="cancelClose">Quay lại</button><button class="outline-action cancel-submit" type="submit">Gửi yêu cầu</button></div></form></div></div>
+  <div id="mailModal" class="appointment-modal" hidden role="dialog" aria-modal="true" aria-labelledby="mailTitle"><div class="detail-dialog"><button type="button" id="mailClose" class="close-detail" aria-label="Đóng">×</button><h2 id="mailTitle">Thông báo của tôi</h2><p class="cancel-hint">Email giả lập nội bộ MediCare, không gửi ra Gmail.</p><div id="mailList" aria-live="polite"></div></div></div>
+  
 
-    <script>
-        document.addEventListener("DOMContentLoaded", function () {
-            const content = document.getElementById("historyContent");
-            const count = document.getElementById("historyCount");
+<div id="rescheduleModal"
+     class="appointment-modal"
+     hidden
+     role="dialog"
+     aria-modal="true"
+     aria-labelledby="rescheduleTitle">
 
-            function escapeHTML(value) {
-                const element = document.createElement("span");
-                element.textContent = String(value ?? "");
-                return element.innerHTML;
-            }
+    <div class="detail-dialog">
+        <h2 id="rescheduleTitle">Đổi lịch hẹn</h2>
 
-            function formatDate(value) {
-                if (!value) return "Chưa có thông tin";
+        <p id="rescheduleBooking"></p>
 
-                const text = String(value);
+        <form id="rescheduleForm">
 
-                if (/^\d{4}-\d{2}-\d{2}$/.test(text)) {
-                    const parts = text.split("-");
-                    return parts[2] + "/" + parts[1] + "/" + parts[0];
-                }
+            <label for="rescheduleDate">
+                Ngày khám mới
+            </label>
 
-                const date = new Date(value);
-                if (Number.isNaN(date.getTime())) return text;
+            <input type="date"
+                   id="rescheduleDate"
+                   required>
 
-                return date.toLocaleDateString("vi-VN");
-            }
+            <label for="rescheduleTime">
+                Khung giờ khám mới
+            </label>
 
-            function getStatusClass(status) {
-                const normalized = String(status || "")
-                    .trim()
-                    .toLowerCase();
+            <select id="rescheduleTime" required disabled>
+                <option value="">Chọn ngày khám trước</option>
+            </select>
 
-                if (normalized === "đã xác nhận") return "confirmed";
-                if (normalized === "đã hủy") return "cancelled";
-                if (normalized === "hoàn tất") return "completed";
-                if (normalized === "chờ xác nhận") return "pending";
+            <p class="cancel-hint">
+                Mỗi lịch hẹn chỉ được đổi một lần.
+                Bác sĩ và dịch vụ khám được giữ nguyên.
+                Lịch mới sẽ chờ phòng khám xác nhận.
+            </p>
 
-                return "unknown";
-            }
+            <p id="rescheduleError" role="alert"></p>
 
-            function renderHistory(bookings) {
-                if (!Array.isArray(bookings) || bookings.length === 0) {
-                    count.textContent = "0 lịch hẹn";
+            <div class="appointment-actions">
+                <button type="button"
+                        class="outline-action"
+                        id="rescheduleClose">
+                    Quay lại
+                </button>
 
-                    content.innerHTML = `
-                        <div class="empty-state">
-                            <div class="empty-icon">📅</div>
-                            <h3>Bạn chưa có lịch hẹn</h3>
-                            <p>Các lịch khám của bạn sẽ xuất hiện tại đây.</p>
-                            <a class="primary-btn" href="dat-lich.html">
-                                Đặt lịch ngay
-                            </a>
-                        </div>
-                    `;
-                    return;
-                }
-
-                count.textContent = bookings.length + " lịch hẹn";
-
-                const rows = bookings.map(function (booking, index) {
-                    const doctor =
-                        booking.doctor ||
-                        booking.doctorName ||
-                        booking.BacSi ||
-                        "Chưa có thông tin";
-
-                    const specialty =
-                        booking.specialty ||
-                        booking.specialtyName ||
-                        booking.ChuyenKhoa ||
-                        "Chưa có thông tin";
-
-                    const date =
-                        booking.date ||
-                        booking.appointmentDate ||
-                        booking.NgayKham ||
-                        "";
-
-                    const time =
-                        booking.time ||
-                        booking.appointmentTime ||
-                        booking.GioKham ||
-                        "";
-
-                    const code =
-                        booking.code ||
-                        booking.bookingCode ||
-                        booking.Id ||
-                        ("Lịch hẹn " + (index + 1));
-
-                    const status =
-                        booking.status ||
-                        booking.TrangThai ||
-                        "Chờ xác nhận";
-
-                    return `
-                        <tr>
-                            <td>${escapeHTML(code)}</td>
-                            <td>${escapeHTML(doctor)}</td>
-                            <td>${escapeHTML(specialty)}</td>
-                            <td>
-                                ${escapeHTML(formatDate(date))}
-                                ${time ? "<br>" + escapeHTML(time) : ""}
-                            </td>
-                            <td>
-                                <span class="status ${getStatusClass(status)}">
-                                    ${escapeHTML(status)}
-                                </span>
-                            </td>
-                        </tr>
-                    `;
-                }).join("");
-
-                content.innerHTML = `
-                    <div class="history-table-wrap">
-                        <table class="history-table">
-                            <thead>
-                                <tr>
-                                    <th>Mã lịch hẹn</th>
-                                    <th>Bác sĩ</th>
-                                    <th>Chuyên khoa</th>
-                                    <th>Ngày, giờ khám</th>
-                                    <th>Trạng thái</th>
-                                </tr>
-                            </thead>
-                            <tbody>${rows}</tbody>
-                        </table>
-                    </div>
-                `;
-            }
-
-
-
-async function loadHistory() {
-    try {
-        // Xác định tài khoản đang đăng nhập từ phiên backend.
-        const authResponse = await fetch(
-            "http://127.0.0.1:5000/api/auth/me",
-            {
-                method: "GET",
-                credentials: "include",
-                cache: "no-store"
-            }
-        );
-
-        const authData = await authResponse.json();
-
-        if (
-            !authResponse.ok ||
-            authData.success !== true ||
-            !authData.user
-        ) {
-            count.textContent = "Chưa đăng nhập";
-            content.innerHTML = `
-                <div class="message error">
-                    <strong>Bạn chưa đăng nhập.</strong>
-                    <p>Vui lòng đăng nhập để xem lịch sử khám của mình.</p>
-                    <a class="primary-btn" href="dang-nhap.html">
-                        Đăng nhập
-                    </a>
-                </div>
-            `;
-            return;
-        }
-
-        // Chỉ lấy số điện thoại từ tài khoản do backend xác nhận.
-        const phone =
-            authData.user.phone ||
-            authData.user.SoDienThoai ||
-            "";
-
-        if (!phone.trim()) {
-            count.textContent = "Chưa có số điện thoại";
-            content.innerHTML = `
-                <div class="message error">
-                    Tài khoản hiện tại chưa có số điện thoại.
-                    Vui lòng cập nhật thông tin tài khoản.
-                </div>
-            `;
-            return;
-        }
-
-        // Gọi API lấy lịch khám của tài khoản hiện tại.
-        const apiUrl =
-            "http://127.0.0.1:5000/api/my-appointments?phone=" +
-            encodeURIComponent(phone.trim());
-
-        const response = await fetch(apiUrl, {
-            method: "GET",
-            headers: {
-                "Accept": "application/json"
-            },
-            credentials: "include",
-            cache: "no-store"
-        });
-
-        const data = await response.json();
-
-        if (!response.ok || data.success !== true) {
-            throw new Error(
-                data.message || "Không tải được lịch hẹn."
-            );
-        }
-
-        const bookings = Array.isArray(data.appointments)
-            ? data.appointments
-            : [];
-
-        renderHistory(bookings);
-
-    } catch (error) {
-        console.error("Lỗi tải lịch sử khám:", error);
-        count.textContent = "Chưa tải được";
-
-        content.innerHTML = `
-            <div class="message error">
-                <strong>Chưa thể tải lịch sử khám.</strong>
-                <p>${escapeHTML(error.message)}</p>
-                <p>Hãy kiểm tra backend và phiên đăng nhập.</p>
+                <button type="submit"
+                        class="outline-action reschedule-submit">
+                    Xác nhận đổi lịch
+                </button>
             </div>
-        `;
-    }
-}
 
-
-
-            loadHistory();
-        });
-    </script>
+        </form>
+    </div>
+</div>
+  <script src="patient-auth.js"></script>
+  <script src="lich-su-kham.js"></script>
+  <script src="tai-khoan.js"></script>
+  <script src="patient-notifications.js"></script>
 </body>
 </html>

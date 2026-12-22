@@ -31,7 +31,7 @@ body.mc-doctors {
     font: inherit;
 }
 
-.mc-doctors svg {
+.mc-doctors svg:not(:where(#mcb-root *)) {
     width: 21px;
     height: 21px;
     stroke-width: 1.8;

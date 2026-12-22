@@ -1,257 +1,87 @@
 <!DOCTYPE html>
 <html lang="vi">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>Trang chủ - MediCare</title>
-
-    <link rel="stylesheet" href="common.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Trang chủ - MediCare</title>
+  <link rel="stylesheet" href="common.css">
+  <link rel="stylesheet" href="trang-chu-medicare.css">
+  <link rel="stylesheet" href="medicare-chatbot.css">
+  <!-- Mặc định chỉ hiện Trang chủ khi chưa xác nhận đăng nhập -->
+  <style>
+    body:not(.mc-authenticated) .mc-nav a:not(:first-child) { display: none !important; }
+  </style>
 </head>
+<body class="medicare-public">
+  <header class="header mc-header">
+    <a class="logo mc-brand" href="trang-chu.html" aria-label="MediCare - Trang chủ">
+      <span class="mc-brand-mark" aria-hidden="true">+</span>
+      <span class="mc-brand-text"><strong>MediCare</strong><small>PHÒNG KHÁM ĐA KHOA</small></span>
+    </a>
+    <nav class="mc-nav" aria-label="Điều hướng chính">
+      <a href="dat-lich.html">Đặt lịch khám</a>
+      <a href="bac-si.html">Bác sĩ</a>
+      <a href="#chuyen-khoa">Chuyên khoa</a>
+      <a href="#quy-trinh">Hướng dẫn</a>
+    </nav>
+    <div class="auth-buttons">
+      <a href="dang-nhap.html" class="login-btn">Đăng nhập</a>
+      <a href="dang-ky.html" class="register-btn">Đăng ký</a>
+    </div>
+  </header>
 
-<body>
-
-    <!-- HEADER -->
-    <header class="header">
-
-        <div class="logo">
-            <span>+</span> MediCare
+  <main class="container mc-container">
+    <section class="hero mc-hero" aria-labelledby="hero-title">
+      <div class="mc-hero-copy">
+        <div class="mc-eyebrow"><span class="mc-pulse"></span> PHÒNG KHÁM ĐA KHOA MEDICARE</div>
+        <h1 id="hero-title">Chăm sóc sức khỏe <span>chủ động, dễ dàng hơn</span></h1>
+        <p>Đặt lịch khám, tìm bác sĩ, theo dõi lịch hẹn và quản lý hồ sơ sức khỏe trực tuyến mọi lúc, mọi nơi.</p>
+        <div class="hero-actions">
+          <a href="dat-lich.html" class="btn btn-primary mc-btn-primary"><span aria-hidden="true">▦</span> Đặt lịch khám ngay</a>
+          <a href="bac-si.html" class="btn btn-secondary mc-btn-secondary">Tìm bác sĩ <span aria-hidden="true">→</span></a>
         </div>
-
-        <nav>
-            <a href="trang-chu.html" class="active">Trang chủ</a>
-            <a href="dat-lich.html">Đặt lịch khám</a>
-            <a href="bac-si.html">Bác sĩ</a>
-            <a href="ho-so.html">Hồ sơ</a>
-        </nav>
-
-        <div class="auth-buttons">
-            <a href="dang-nhap.html" class="login-btn">
-                Đăng nhập
-            </a>
-
-            <a href="dang-ky.html" class="register-btn">
-                Đăng ký
-            </a>
-        </div>
-
-    </header>
-
-
-    <main class="container">
-
-        <!-- HERO -->
-        <section class="hero" style="margin-top: 40px;">
-
-            <div>
-
-                <h1>
-                    Đặt lịch khám bệnh
-                    nhanh chóng và tiện lợi
-                </h1>
-
-                <p>
-                    MediCare hỗ trợ người bệnh tìm kiếm bác sĩ,
-                    lựa chọn chuyên khoa và đặt lịch khám phù hợp
-                    một cách thuận tiện.
-                </p>
-
-                <div class="hero-actions">
-
-                    <a href="dat-lich.html" class="btn btn-primary">
-                        Đặt lịch khám
-                    </a>
-
-                    <a href="bac-si.html" class="btn btn-secondary">
-                        Xem bác sĩ
-                    </a>
-
-                </div>
-
-            </div>
-
-            <div class="card">
-
-                <h2 class="section-title">
-                    MediCare
-                </h2>
-
-                <p>
-                    Hệ thống hỗ trợ đăng ký khám bệnh,
-                    giúp người bệnh chủ động lựa chọn
-                    chuyên khoa, bác sĩ và thời gian khám.
-                </p>
-
-            </div>
-
-        </section>
-
-
-        <!-- CHUYÊN KHOA -->
-        <section class="home-section">
-
-            <h2 class="section-title">
-                Chuyên khoa nổi bật
-            </h2>
-
-            <p class="section-description">
-                Lựa chọn chuyên khoa phù hợp với nhu cầu khám bệnh.
-            </p>
-
-            <div class="grid grid-3">
-
-                <div class="card-small specialty-card">
-                    <h3 class="section-title">Tim mạch</h3>
-                    <p>Khám và điều trị các bệnh lý về tim mạch.</p>
-                </div>
-
-                <div class="card-small specialty-card">
-                    <h3 class="section-title">Nội khoa</h3>
-                    <p>Chẩn đoán và điều trị các bệnh nội khoa.</p>
-                </div>
-
-                <div class="card-small specialty-card">
-                    <h3 class="section-title">Ngoại khoa</h3>
-                    <p>Điều trị các bệnh cần can thiệp ngoại khoa.</p>
-                </div>
-
-                <div class="card-small specialty-card">
-                    <h3 class="section-title">Nhi khoa</h3>
-                    <p>Khám và điều trị các bệnh cho trẻ em.</p>
-                </div>
-
-                <div class="card-small specialty-card">
-                    <h3 class="section-title">Da liễu</h3>
-                    <p>Khám và điều trị các bệnh về da.</p>
-                </div>
-
-                <div class="card-small specialty-card">
-                    <h3 class="section-title">Tai - Mũi - Họng</h3>
-                    <p>Khám và điều trị các bệnh tai, mũi và họng.</p>
-                </div>
-
-            </div>
-
-        </section>
-
-
-        <!-- QUY TRÌNH -->
-        <section class="home-section">
-
-            <h2 class="section-title">
-                Quy trình đặt lịch
-            </h2>
-
-            <p class="section-description">
-                Thực hiện đặt lịch khám với các bước đơn giản.
-            </p>
-
-            <div class="grid grid-4">
-
-                <div class="card-small feature-card">
-                    <div class="feature-icon">1</div>
-
-                    <h3>Chọn chuyên khoa</h3>
-
-                    <p>
-                        Lựa chọn chuyên khoa phù hợp.
-                    </p>
-                </div>
-
-                <div class="card-small feature-card">
-                    <div class="feature-icon">2</div>
-
-                    <h3>Chọn bác sĩ</h3>
-
-                    <p>
-                        Xem và lựa chọn bác sĩ.
-                    </p>
-                </div>
-
-                <div class="card-small feature-card">
-                    <div class="feature-icon">3</div>
-
-                    <h3>Chọn thời gian</h3>
-
-                    <p>
-                        Chọn ngày và khung giờ còn trống.
-                    </p>
-                </div>
-
-                <div class="card-small feature-card">
-                    <div class="feature-icon">4</div>
-
-                    <h3>Xác nhận</h3>
-
-                    <p>
-                        Kiểm tra thông tin và xác nhận lịch.
-                    </p>
-                </div>
-
-            </div>
-
-        </section>
-
-
-        <!-- CTA -->
-        <section class="home-section">
-
-            <div class="card" style="text-align:center;">
-
-                <h2 class="section-title">
-                    Sẵn sàng đặt lịch khám?
-                </h2>
-
-                <p class="section-description">
-                    Hãy lựa chọn bác sĩ và thời gian khám phù hợp với bạn.
-                </p>
-
-                <a href="dat-lich.html" class="btn btn-primary">
-                    Đặt lịch khám ngay
-                </a>
-
-            </div>
-
-        </section>
-
-    </main>
-
-
-    <!-- FOOTER -->
-    <footer class="footer">
-
-        <div class="footer-content">
-
-            <div>
-                <h3>MediCare</h3>
-
-                <p>
-                    Hệ thống quản lý đăng ký khám bệnh,
-                    hỗ trợ người bệnh đặt lịch khám thuận tiện.
-                </p>
-            </div>
-
-            <div>
-                <h3>Liên kết</h3>
-
-                <a href="trang-chu.html">Trang chủ</a>
-                <a href="dat-lich.html">Đặt lịch khám</a>
-                <a href="bac-si.html">Bác sĩ</a>
-                <a href="ho-so.html">Hồ sơ</a>
-            </div>
-
-            <div>
-                <h3>Tài khoản</h3>
-
-                <a href="dang-nhap.html">Đăng nhập</a>
-                <a href="dang-ky.html">Đăng ký</a>
-            </div>
-
-        </div>
-
-    </footer>
-<!-- KẾT NỐI JAVASCRIPT TRANG CHỦ -->
-    <script src="trang-chu.js"></script>
+        <div class="mc-hero-note"><span aria-hidden="true">✓</span> Quy trình đặt lịch đơn giản <span class="mc-separator">•</span> 6 chuyên khoa</div>
+      </div>
+      <div class="mc-hero-art" aria-hidden="true">
+        <img class="mc-hero-photo" src="medicare-bac-si.png" alt="Bác sĩ MediCare">
+    </div>
+    </section>
+
+    <section class="mc-benefits" aria-label="Lợi ích của MediCare">
+      <div class="mc-benefit"><span class="mc-benefit-icon">▦</span><div><strong>Đặt lịch thuận tiện</strong><small>Chọn ngày và giờ khám phù hợp</small></div></div>
+      <div class="mc-benefit"><span class="mc-benefit-icon">♧</span><div><strong>Đa dạng chuyên khoa</strong><small>6 chuyên khoa phục vụ nhu cầu khám</small></div></div>
+      <div class="mc-benefit"><span class="mc-benefit-icon">♡</span><div><strong>Quản lý hồ sơ</strong><small>Theo dõi thông tin khám bệnh</small></div></div>
+      <div class="mc-benefit"><span class="mc-benefit-icon">☏</span><div><strong>Hỗ trợ tận tâm</strong><small>Hướng dẫn và hỗ trợ đặt lịch</small></div></div>
+    </section>
+
+    <section class="home-section mc-section" id="chuyen-khoa">
+      <div class="mc-section-heading"><div><span class="mc-kicker">DỊCH VỤ KHÁM BỆNH</span><h2 class="section-title">Chuyên khoa nổi bật</h2><p class="section-description">Lựa chọn chuyên khoa phù hợp với nhu cầu chăm sóc sức khỏe của bạn.</p></div><a class="mc-text-link" href="dat-lich.html">Đặt lịch khám <span>→</span></a></div>
+      <div class="grid grid-3 mc-specialty-grid">
+        <div class="card-small specialty-card"><span class="mc-specialty-icon">♡</span><h3 class="section-title">Tim mạch</h3><p>Khám và điều trị các bệnh lý về tim mạch.</p><span class="mc-card-arrow">→</span></div>
+        <div class="card-small specialty-card"><span class="mc-specialty-icon">♧</span><h3 class="section-title">Nội khoa</h3><p>Chẩn đoán và điều trị các bệnh nội khoa.</p><span class="mc-card-arrow">→</span></div>
+        <div class="card-small specialty-card"><span class="mc-specialty-icon">✚</span><h3 class="section-title">Ngoại khoa</h3><p>Điều trị các bệnh cần can thiệp ngoại khoa.</p><span class="mc-card-arrow">→</span></div>
+        <div class="card-small specialty-card"><span class="mc-specialty-icon">☼</span><h3 class="section-title">Nhi khoa</h3><p>Khám và điều trị các bệnh cho trẻ em.</p><span class="mc-card-arrow">→</span></div>
+        <div class="card-small specialty-card"><span class="mc-specialty-icon">❋</span><h3 class="section-title">Da liễu</h3><p>Khám và điều trị các bệnh về da.</p><span class="mc-card-arrow">→</span></div>
+        <div class="card-small specialty-card"><span class="mc-specialty-icon">◉</span><h3 class="section-title">Tai - Mũi - Họng</h3><p>Khám và điều trị các bệnh tai, mũi và họng.</p><span class="mc-card-arrow">→</span></div>
+      </div>
+    </section>
+
+    <section class="home-section mc-section" id="quy-trinh">
+      <div class="mc-section-heading"><div><span class="mc-kicker">BẮT ĐẦU THẬT DỄ DÀNG</span><h2 class="section-title">Quy trình đặt lịch</h2><p class="section-description">Bốn bước đơn giản để đăng ký lịch khám phù hợp.</p></div></div>
+      <div class="grid grid-4 mc-steps">
+        <div class="card-small feature-card"><div class="feature-icon">01</div><h3>Chọn chuyên khoa</h3><p>Lựa chọn chuyên khoa phù hợp với nhu cầu khám.</p></div>
+        <div class="card-small feature-card"><div class="feature-icon">02</div><h3>Chọn bác sĩ</h3><p>Tìm hiểu và lựa chọn bác sĩ bạn mong muốn.</p></div>
+        <div class="card-small feature-card"><div class="feature-icon">03</div><h3>Chọn thời gian</h3><p>Chọn ngày và khung giờ khám còn trống.</p></div>
+        <div class="card-small feature-card"><div class="feature-icon">04</div><h3>Xác nhận</h3><p>Kiểm tra thông tin và gửi yêu cầu đặt lịch.</p></div>
+      </div>
+    </section>
+
+    <section class="home-section mc-cta"><div><span class="mc-kicker">MEDICARE LUÔN ĐỒNG HÀNH</span><h2 class="section-title">Sẵn sàng chăm sóc sức khỏe của bạn?</h2><p>Chọn bác sĩ và thời gian khám phù hợp ngay hôm nay.</p></div><a href="dat-lich.html" class="btn btn-primary mc-btn-primary">Đặt lịch khám ngay <span>→</span></a></section>
+  </main>
+
+  <footer class="footer mc-footer"><div class="footer-content mc-footer-content"><div><div class="mc-footer-brand">✚ <strong>MediCare</strong></div><p>Hệ thống hỗ trợ đăng ký khám bệnh, giúp người bệnh chủ động lựa chọn bác sĩ và thời gian phù hợp.</p></div><div><h3>Khám phá</h3><a href="trang-chu.html">Trang chủ</a><a href="dat-lich.html">Đặt lịch khám</a><a href="bac-si.html">Bác sĩ</a></div><div><h3>Hỗ trợ</h3><a href="#chuyen-khoa">Chuyên khoa</a><a href="#quy-trinh">Hướng dẫn đặt lịch</a><a href="ho-so.html">Hồ sơ</a></div><div><h3>Tài khoản</h3><a href="dang-nhap.html">Đăng nhập</a><a href="dang-ky.html">Đăng ký</a></div></div><div class="mc-copyright">© 2026 MediCare · Chăm sóc sức khỏe cùng bạn</div></footer>
+  <script src="patient-auth.js"></script>
+  <script src="trang-chu.js"></script>
+  <script src="medicare-chatbot.js" defer></script>
 </body>
 </html>

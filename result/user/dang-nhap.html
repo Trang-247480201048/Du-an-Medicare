@@ -1,151 +1,41 @@
 <!DOCTYPE html>
-<html lang="vi">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Đăng nhập - MediCare</title>
-
-    <link rel="stylesheet" href="common.css">
-    <link rel="stylesheet" href="dang-nhap.css">
-</head>
-
-<body>
-
-<header class="header">
-
-    <div class="logo">
-        <span>+</span> MediCare
-    </div>
-
-    <nav>
-        <a href="trang-chu.html">Trang chủ</a>
-        <a href="dat-lich.html">Đặt lịch khám</a>
-        <a href="bac-si.html">Bác sĩ</a>
-        <a href="ho-so.html">Hồ sơ</a>
-    </nav>
-
-    <div class="auth-buttons">
-        <a href="dang-nhap.html" class="login-btn active-auth">
-            Đăng nhập
-        </a>
-
-        <a href="dang-ky.html" class="register-btn">
-            Đăng ký
-        </a>
-    </div>
-
-</header>
-
-
-<main class="login-container">
-
-    <div class="login-card">
-
-        <div class="login-title">
-            <h1>Đăng nhập</h1>
-            <p>Đăng nhập để sử dụng hệ thống MediCare</p>
-        </div>
-
-        <form id="loginForm">
-
-            <div class="form-group">
-                <label for="username">
+<html lang="vi"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Đăng nhập - MediCare</title><link rel="stylesheet" href="common.css"><link rel="stylesheet" href="dang-nhap.css"></head>
+<body class="mc-auth-page mc-login">
+<main class="mc-auth-shell"><div class="mc-auth-layout">
+<section class="mc-auth-showcase" aria-label="Giới thiệu MediCare">
+<a href="trang-chu.html" class="mc-auth-logo"><span class="mc-auth-logo-mark">+</span><span><strong>MediCare</strong><small>PHÒNG KHÁM ĐA KHOA</small></span></a>
+<div class="mc-showcase-copy"><h1>Quản lý sức khỏe<br>chủ động cùng<br><span>MediCare</span></h1><p>Đặt lịch khám, theo dõi lịch hẹn và lưu trữ hồ sơ sức khỏe thuận tiện, an toàn.</p>
+<div class="mc-showcase-benefits"><div class="mc-showcase-benefit"><span>▦</span><div><strong>Đặt lịch nhanh chóng</strong><small>Chọn bác sĩ, thời gian phù hợp</small></div></div><div class="mc-showcase-benefit"><span>✚</span><div><strong>Quản lý hồ sơ sức khỏe</strong><small>Theo dõi lịch sử khám bệnh</small></div></div><div class="mc-showcase-benefit"><span>♧</span><div><strong>Theo dõi lịch hẹn</strong><small>Chủ động kiểm tra lịch khám</small></div></div></div></div>
+<img class="mc-showcase-photo" src="medicare-bac-si.png" alt="Đội ngũ bác sĩ MediCare"><div class="mc-showcase-bottom"></div></section>
+<section class="mc-auth-right"><nav class="mc-auth-switch" aria-label="Chuyển giữa đăng nhập và đăng ký"><a href="dang-nhap.html" class="active">Đăng nhập</a><a href="dang-ky.html" class="">Đăng ký</a></nav><div class="login-title"><h1>Đăng nhập</h1><p>Chào mừng bạn trở lại với MediCare!</p></div>
+<form id="loginForm">
+<div class="form-group">
+<label for="username">
                     Số điện thoại hoặc Email
                 </label>
-
-                <input
-                    type="text"
-                    id="username"
-                    placeholder="Nhập số điện thoại hoặc email"
-                >
-
-                <small class="error-message" id="usernameError"></small>
-            </div>
-
-
-            <div class="form-group">
-                <label for="password">
+<input id="username" placeholder="Nhập số điện thoại hoặc email" type="text"/>
+<small class="error-message" id="usernameError"></small>
+</div>
+<div class="form-group">
+<label for="password">
                     Mật khẩu
                 </label>
-
-                <input
-                    type="password"
-                    id="password"
-                    placeholder="Nhập mật khẩu"
-                >
-
-                <small class="error-message" id="passwordError"></small>
-            </div>
-
-
-            <div class="login-options">
-
-                <label class="remember">
-                    <input type="checkbox" id="remember">
-                    <span>Ghi nhớ đăng nhập</span>
-                </label>
-
-                <a href="#" id="forgotPassword">
+<input id="password" placeholder="Nhập mật khẩu" type="password"/>
+<small class="error-message" id="passwordError"></small>
+</div>
+<div class="login-options">
+<label class="remember">
+<input id="remember" type="checkbox"/>
+<span>Ghi nhớ đăng nhập</span>
+</label>
+<a href="#" id="forgotPassword">
                     Quên mật khẩu?
                 </a>
-
-            </div>
-
-
-            <button type="submit" class="login-submit">
+</div>
+<button class="login-submit" type="submit">
                 Đăng nhập
             </button>
-
-            <div id="loginMessage" class="login-message"></div>
-
-        </form>
-
-
-        <div class="register-link">
-            Chưa có tài khoản?
-            <a href="dang-ky.html">Đăng ký ngay</a>
-        </div>
-
-    </div>
-
-</main>
-
-
-<footer class="footer">
-
-    <div class="footer-content">
-
-        <div>
-            <h3>MediCare</h3>
-            <p>
-                Hệ thống đặt lịch khám bệnh trực tuyến
-                nhanh chóng và tiện lợi.
-            </p>
-        </div>
-
-        <div>
-            <h3>Liên kết</h3>
-            <a href="trang-chu.html">Trang chủ</a>
-            <a href="dat-lich.html">Đặt lịch khám</a>
-            <a href="bac-si.html">Bác sĩ</a>
-        </div>
-
-        <div>
-            <h3>Hỗ trợ</h3>
-            <p>Hotline: 1900 0000</p>
-            <p>Email: support@medicare.vn</p>
-        </div>
-
-    </div>
-
-    <div class="footer-bottom">
-        © 2026 MediCare - Hệ thống quản lý đăng ký khám bệnh
-    </div>
-
-</footer>
-
-
-<script src="dang-nhap.js"></script>
-
-</body>
-</html>
+<div class="login-message" id="loginMessage"></div>
+</form>
+<div class="register-link">Chưa có tài khoản? <a href="dang-ky.html">Đăng ký ngay</a></div><div class="mc-auth-back"><a href="trang-chu.html">← Quay về trang chủ</a></div><p class="mc-auth-note">MediCare · Đồng hành cùng sức khỏe của bạn</p>
+</section></div></main><script src="dang-nhap.js"></script></body></html>

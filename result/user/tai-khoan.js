@@ -1,43 +1,33 @@
 
-document.addEventListener("DOMContentLoaded", function () {
+document.addEventListener('DOMContentLoaded', async function () {
     const authButtons = document.querySelector(".auth-buttons");
 
     if (!authButtons) return;
 
     // Lấy thông tin người dùng đã đăng nhập.
-    function getPatient() {
-        if (localStorage.getItem("medicareLoggedIn") !== "true") {
-            return null;
-        }
+    async function getPatient() {
+    try {
+        const user = await PatientAuth.check();
 
-        const keys = ["medicareUser", "medicareLogin"];
+        if (!user) return null;
 
-        for (const key of keys) {
-            try {
-                const data = JSON.parse(
-                    localStorage.getItem(key) || "null"
-                );
+        return {
+            name: String(
+                user.fullname ||
+                user.full_name ||
+                user.fullName ||
+                user.ho_ten ||
+                user.hoTen ||
+                user.name ||
+                'Bệnh nhân'
+            ).trim() || 'Bệnh nhân'
+        };
 
-                if (!data) continue;
-
-                const user = data.user || data;
-                const name =
-                    user.fullname ||
-                    user.full_name ||
-                    user.fullName ||
-                    user.name ||
-                    "";
-
-                if (String(name).trim()) {
-                    return { name: String(name).trim() };
-                }
-            } catch (error) {
-                console.warn("Không đọc được thông tin:", key);
-            }
-        }
-
+    } catch (error) {
+        console.error("Lỗi xác thực tài khoản:", error);
         return null;
     }
+}
 
     // Tạo chữ viết tắt: Nguyễn Nhật Linh -> NL.
     function getInitials(name) {
@@ -60,8 +50,8 @@ document.addEventListener("DOMContentLoaded", function () {
         return span.innerHTML;
     }
 
-    function renderAccount() {
-        const patient = getPatient();
+    async function renderAccount() {
+        const patient = await getPatient();
 
         // Chưa đăng nhập.
         if (!patient) {
@@ -129,28 +119,36 @@ document.addEventListener("DOMContentLoaded", function () {
             }
         });
 
-        // Đăng xuất.
-        logout.addEventListener("click", function () {
+        // Đăng xuất qua bộ xác thực chung
+        logout.addEventListener("click", async function () {
             if (!confirm("Bạn có chắc chắn muốn đăng xuất?")) {
                 return;
             }
 
-            [
-                "medicareLoggedIn",
-                "medicareUser",
-                "medicareLogin",
-                "medicareUserInfo",
-                "medicarePatient",
-                "currentUser",
-                "user"
-            ].forEach(function (key) {
-                localStorage.removeItem(key);
-            });
+            logout.disabled = true;
 
-            // Giữ lại dữ liệu lịch sử khám.
-            window.location.href = "trang-chu.html";
+            try {
+                try {
+                    sessionStorage.removeItem(
+                        'medicareChatSessionV1'
+                    );
+                } catch (_) {}
+
+                window.dispatchEvent(
+                    new Event('medicare:chat-clear')
+                );
+
+            await PatientAuth.logout();
+
+            } catch (error) {
+                console.error("Lỗi đăng xuất:", error);
+                alert("Không thể đăng xuất. Vui lòng thử lại.");
+
+            } finally {
+                logout.disabled = false;
+            }
         });
     }
 
-    renderAccount();
+    await renderAccount();
 });

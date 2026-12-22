@@ -10,6 +10,31 @@
 
     <link rel="stylesheet" href="common.css">
     <link rel="stylesheet" href="dang-ky.css">
+
+    <style>
+      /* Lịch ngày sinh MediCare - chỉ áp dụng cho ô birthday */
+      .mc-birth-wrap{position:relative;width:100%;min-width:0}
+      .mc-birth-trigger{width:100%;min-height:52px;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:0 15px;border:1px solid #d8e4e7;border-radius:12px;background:#fff;color:#263b43;font:inherit;text-align:left;cursor:pointer}
+      .mc-birth-trigger:focus-visible{outline:2px solid #0f8f80;outline-offset:2px}
+      .mc-birth-trigger svg{flex:none;color:#0b8074}
+      .mc-birth-calendar{position:absolute;right:0;top:calc(100% + 8px);z-index:2000;width:310px;max-width:min(92vw,350px);padding:13px;background:#fff;border:1px solid #dce7e7;border-radius:14px;box-shadow:0 14px 42px rgba(14,73,70,.18);color:#203b43}
+      .mc-birth-calendar[hidden]{display:none!important}
+      .mc-birth-bar{display:flex;align-items:center;justify-content:space-between;gap:5px;margin-bottom:10px}
+      .mc-birth-bar>button{border:0;background:#f0f8f7;border-radius:8px;width:30px;height:32px;color:#0e786e;font-size:24px;cursor:pointer}
+      .mc-birth-month-year{display:flex;gap:4px;min-width:0}
+      .mc-birth-month-year select{border:1px solid #d5e7e5;border-radius:8px;background:white;color:#183e3c;font:inherit;font-weight:600;font-size:13px;padding:5px 2px;max-width:108px;cursor:pointer}
+      #birthYear{max-width:86px}
+      .mc-birth-weekdays,.mc-birth-days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));text-align:center;gap:3px}
+      .mc-birth-weekdays{font-size:12px;color:#788c93;margin-bottom:8px;font-weight:600}
+      .mc-birth-days button{height:35px;border:0;background:transparent;border-radius:8px;font:inherit;font-size:13px;color:#253d42;cursor:pointer}
+      .mc-birth-days button:hover:not(:disabled){background:#d9f4ee}
+      .mc-birth-days button[aria-pressed="true"]{background:#0f8f80;color:white;font-weight:700}
+      .mc-birth-days button:disabled{color:#c9d4d5;cursor:not-allowed}
+      .mc-birth-days .mc-birth-empty{height:35px}
+      .mc-birth-footer{display:flex;justify-content:space-between;margin-top:9px;border-top:1px solid #ecf2f2;padding-top:9px}
+      .mc-birth-footer button{border:0;background:transparent;color:#0b8074;cursor:pointer;font:inherit;font-size:12px;font-weight:600}
+      @media(max-width:430px){.mc-birth-calendar{right:0;width:290px}}
+    </style>
 </head>
 
 <body class="mc-auth-page mc-register">
@@ -152,10 +177,27 @@
                             Ngày sinh
                         </label>
 
-                        <input
-                            type="date"
-                            id="birthday"
-                        >
+                        <div class="mc-birth-wrap" id="birthPickerWrap">
+                            <input type="hidden" id="birthday" name="birthday">
+                            <button type="button" id="birthTrigger" class="mc-birth-trigger"
+                                aria-haspopup="dialog" aria-expanded="false" aria-controls="birthCalendar">
+                                <span id="birthDisplay">dd/mm/yyyy</span>
+                                <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4M17 3v4M3 10h18"/></svg>
+                            </button>
+                            <div id="birthCalendar" class="mc-birth-calendar" role="dialog" aria-label="Chọn ngày sinh" hidden>
+                                <div class="mc-birth-bar">
+                                    <button type="button" id="birthPrev" aria-label="Tháng trước">‹</button>
+                                    <div class="mc-birth-month-year">
+                                        <select id="birthMonth" aria-label="Chọn tháng"></select>
+                                        <select id="birthYear" aria-label="Chọn năm sinh"></select>
+                                    </div>
+                                    <button type="button" id="birthNext" aria-label="Tháng sau">›</button>
+                                </div>
+                                <div class="mc-birth-weekdays" aria-hidden="true"><span>CN</span><span>T2</span><span>T3</span><span>T4</span><span>T5</span><span>T6</span><span>T7</span></div>
+                                <div id="birthDays" class="mc-birth-days"></div>
+                                <div class="mc-birth-footer"><button type="button" id="birthToday">Hôm nay</button><button type="button" id="birthClear">Xóa ngày</button></div>
+                            </div>
+                        </div>
 
                         <small id="birthdayError"></small>
 
