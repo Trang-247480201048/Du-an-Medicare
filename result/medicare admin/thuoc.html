@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MediCare | Quản lý thuốc</title>
+
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='thuoc.css') }}">
+</head>
+
+<body class="dashboard-page medicine-body">
+
+<div class="app-shell">
+
+  <!-- ===== Sidebar (giống Tổng quan) ===== -->
+  <aside class="sidebar" id="sidebar">
+    <a class="brand" href="{{ url_for('dashboard') }}">
+      <div class="brand-mark">✚</div>
+      <div>
+        <div class="brand-name">MediCare</div>
+        <div class="brand-sub">HỆ THỐNG QUẢN TRỊ</div>
+      </div>
+    </a>
+
+    <div class="nav-label">KHÔNG GIAN LÀM VIỆC</div>
+
+    <nav class="nav-menu">
+      <a class="nav-item" href="{{ url_for('dashboard') }}">
+        <span class="nav-icon">▦</span>
+        <span>Tổng quan</span>
+      </a>
+
+      <a class="nav-item" href="{{ url_for('appointments_page') }}">
+        <span class="nav-icon">▣</span>
+        <span>Quản lý lịch hẹn</span>
+        <span class="nav-count" id="pendingCount">{{ pending_count if pending_count is not none else '—' }}</span>
+      </a>
+
+      <a class="nav-item" href="{{ url_for('doctors_page') }}">
+        <span class="nav-icon">♧</span>
+        <span>Quản lý bác sĩ</span>
+      </a>
+
+      <a class="nav-item" href="{{ url_for('schedule_page') }}">
+        <span class="nav-icon">▦</span>
+        <span>Lịch làm việc</span>
+      </a>
+
+      <a class="nav-item" href="{{ url_for('patients') }}">
+        <span class="nav-icon">♙</span>
+        <span>Quản lý bệnh nhân</span>
+      </a>
+
+      <a class="nav-item" href="{{ url_for('specialties_page') }}">
+        <span class="nav-icon">♡</span>
+        <span>Chuyên khoa &amp; dịch vụ</span>
+      </a>
+
+
+      {% include 'sidebar-notifications.html' %}
+    </nav>
+
+    <div class="sidebar-bottom">
+      <div class="support-icon">☏</div>
+      <strong>Cần hỗ trợ vận hành?</strong>
+      <p>Đội ngũ MediCare luôn sẵn sàng hỗ trợ bạn.</p>
+      <a href="mailto:support@medicare.local">Trung tâm trợ giúp ↗</a>
+    </div>
+
+    <div class="system-status">
+      <span class="status-dot"></span>
+      Hệ thống hoạt động ổn định
+    </div>
+  </aside>
+
+  <!-- ===== Main ===== -->
+  <main class="main-area">
+
+    <header class="topbar">
+      <button class="mobile-menu" id="menuBtn" type="button" aria-label="Mở menu">☰</button>
+
+      <div class="breadcrumbs">
+        Quản trị <span>/</span> <strong>Quản lý thuốc</strong>
+      </div>
+
+      <div class="topbar-right">
+        <span class="top-date" id="topDate">Hôm nay, {{ today }}</span>
+
+        <button class="icon-button" type="button" title="Thông báo">
+          ♧<i class="notification-dot"></i>
+        </button>
+
+        <div class="profile-avatar">AD</div>
+
+        <div class="profile-text">
+          <strong>{{ admin_username }}</strong>
+          <small>Quản trị viên</small>
+        </div>
+
+        <form class="logout-form" method="post" action="{{ url_for('logout') }}">
+          <button class="logout-button" type="submit">↪ Đăng xuất</button>
+        </form>
+      </div>
+    </header>
+
+    <!-- Vùng nội dung có padding chuẩn như Tổng quan -->
+    <section class="content medicine-page">
+
+      <div class="page-heading">
+        <div>
+          <h1>Quản lý thuốc</h1>
+          <p>Quản lý danh mục thuốc và phạm vi sử dụng.</p>
+        </div>
+      </div>
+
+      <!-- Thẻ thống kê: cùng kiểu stat-card của Tổng quan -->
+      <section class="stats-grid">
+
+        <article class="stat-card med-total">
+          <div class="stat-top">
+            <span>Tổng số thuốc</span>
+            <span class="stat-icon teal" aria-hidden="true"></span>
+          </div>
+          <div class="stat-number" id="totalMedicines">—</div>
+          <div class="stat-foot muted">Tổng số thuốc trong danh mục</div>
+        </article>
+
+        <article class="stat-card med-active">
+          <div class="stat-top">
+            <span>Đang hoạt động</span>
+            <span class="stat-icon teal" aria-hidden="true"></span>
+          </div>
+          <div class="stat-number" id="activeMedicines">—</div>
+          <div class="stat-foot positive">Thuốc đang được sử dụng</div>
+        </article>
+
+        <article class="stat-card med-inactive">
+          <div class="stat-top">
+            <span>Ngừng hoạt động</span>
+            <span class="stat-icon slate" aria-hidden="true"></span>
+          </div>
+          <div class="stat-number" id="inactiveMedicines">—</div>
+          <div class="stat-foot muted">Thuốc không còn sử dụng</div>
+        </article>
+
+        <article class="stat-card med-unpriced">
+          <div class="stat-top">
+            <span>Chưa có đơn giá</span>
+            <span class="stat-icon amber" aria-hidden="true"></span>
+          </div>
+          <div class="stat-number" id="unpricedMedicines">—</div>
+          <div class="stat-foot warning-text">Cần bổ sung đơn giá</div>
+        </article>
+
+      </section>
+
+      <!-- Danh mục thuốc: cùng kiểu panel + table-tools + table-scroll -->
+      <section class="panel">
+
+        <div class="panel-heading">
+    <div>
+        <h2>Danh mục thuốc</h2>
+        <p>Tìm kiếm và lọc thuốc theo chuyên khoa, trạng thái</p>
+    </div>
+
+    <button type="button"
+            class="medicine-add-btn"
+            id="addMedicineBtn">
+        + Thêm thuốc
+    </button>
+</div>
+
+        <div class="table-tools">
+          <input type="search"
+                 id="medicineSearch"
+                 placeholder="Tìm tên, mã thuốc, hoạt chất..."
+                 aria-label="Tìm thuốc">
+
+          <select id="specialtyFilter" aria-label="Lọc chuyên khoa">
+            <option value="">Tất cả chuyên khoa</option>
+          </select>
+
+          <select id="statusFilter" aria-label="Lọc trạng thái">
+            <option value="">Tất cả trạng thái</option>
+            <option value="1">Đang hoạt động</option>
+            <option value="0">Ngừng hoạt động</option>
+          </select>
+        </div>
+
+        <div class="table-scroll">
+          <table id="medicineTable">
+            <thead>
+              <tr>
+                <th>MÃ THUỐC</th>
+                <th>TÊN THUỐC / HOẠT CHẤT</th>
+                <th>ĐƠN VỊ</th>
+                <th>ĐƠN GIÁ</th>
+                <th>CHUYÊN KHOA</th>
+                <th>TRẠNG THÁI</th>
+                <th>THAO TÁC</th>
+              </tr>
+            </thead>
+
+            <tbody id="medicineBody">
+              <tr>
+                <td colspan="7" class="table-empty">Đang tải dữ liệu...</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <p id="medicineCount"></p>
+
+      </section>
+
+      <footer class="footer">
+        <span>© 2026 MediCare · Nền tảng quản lý đặt lịch khám</span>
+        <span>Dữ liệu hiển thị theo danh mục thuốc</span>
+      </footer>
+
+    </section>
+  </main>
+</div>
+<script>
+  document.getElementById('topDate').textContent =
+    'Hôm nay, ' + new Intl.DateTimeFormat('vi-VN', {
+      weekday: 'long',
+      day: '2-digit',
+      month: '2-digit',
+      year: 'numeric',
+      timeZone: 'Asia/Ho_Chi_Minh'
+    }).format(new Date());
+</script>
+
+<!-- FORM THÊM / SỬA THUỐC -->
+
+<dialog id="medicineModal" class="medicine-modal">
+
+    <form id="medicineForm">
+
+        <div class="medicine-modal-header">
+            <h2 id="medicineModalTitle">Thêm thuốc mới</h2>
+
+            <button type="button"
+                    id="closeMedicineModal"
+                    class="medicine-close-btn">
+                &times;
+            </button>
+        </div>
+
+        <input type="hidden" id="medicineId">
+
+        <input type="hidden"
+               id="medicineCsrf"
+               value="{{ medicine_csrf }}">
+
+        <div class="medicine-form-grid">
+
+            <div class="medicine-field">
+                <label for="medicineCode">Mã thuốc *</label>
+                <input id="medicineCode" maxlength="30" required>
+            </div>
+
+            <div class="medicine-field">
+                <label for="medicineName">Tên thuốc *</label>
+                <input id="medicineName" maxlength="255" required>
+            </div>
+
+            <div class="medicine-field">
+                <label for="medicineIngredient">Hoạt chất</label>
+                <input id="medicineIngredient" maxlength="255">
+            </div>
+
+            <div class="medicine-field">
+                <label for="medicineStrength">Hàm lượng</label>
+                <input id="medicineStrength" maxlength="100">
+            </div>
+
+            <div class="medicine-field">
+                <label for="medicineUnit">Đơn vị tính *</label>
+                <input id="medicineUnit"
+                       placeholder="Viên, hộp, chai..." maxlength="50"
+                       required>
+            </div>
+
+            <div class="medicine-field">
+                <label for="medicinePrice">Đơn giá (VNĐ)</label>
+                <input type="number"
+                       id="medicinePrice"
+                       min="0"
+                       step="1"
+                       value="0"
+                       required>
+            </div>
+
+            <div class="medicine-field medicine-full">
+                <label>Chuyên khoa sử dụng</label>
+                <div id="medicineSpecialties"
+                     class="medicine-checkbox-list">
+                </div>
+            </div>
+
+            <div class="medicine-field medicine-full">
+                <label>Dịch vụ sử dụng</label>
+                <div id="medicineServices"
+                     class="medicine-checkbox-list">
+                </div>
+            </div>
+
+            <div class="medicine-field medicine-full">
+                <label for="medicineDescription">Mô tả</label>
+                <textarea id="medicineDescription"
+                          rows="3"></textarea>
+            </div>
+
+            <div class="medicine-field medicine-full">
+                <label for="medicineActive">Trạng thái</label>
+
+                <select id="medicineActive">
+                    <option value="0">Ngừng hoạt động</option>
+                    <option value="1">Đang hoạt động</option>
+                </select>
+            </div>
+
+        </div>
+
+        <div id="medicineFormError"
+             role="alert"
+             class="medicine-form-error"></div>
+
+        <div class="medicine-modal-footer">
+
+            <button type="button"
+                    id="cancelMedicineBtn"
+                    class="medicine-cancel-btn">
+                Hủy
+            </button>
+
+            <button type="submit"
+                    class="medicine-add-btn"
+                    id="saveMedicineBtn">
+                Lưu thuốc
+            </button>
+
+        </div>
+
+    </form>
+
+</dialog>
+
+<script src="{{ url_for('static', filename='thuoc.js') }}"></script>
+
+</body>
+</html>

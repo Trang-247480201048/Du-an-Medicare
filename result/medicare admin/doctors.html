@@ -1,0 +1,992 @@
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MediCare | Quản lý bác sĩ</title>
+
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="app-shell">
+
+<!-- =====================================
+     SIDEBAR
+===================================== -->
+
+<aside class="sidebar" id="sidebar">
+
+    <div class="brand">
+        <div class="brand-mark">✚</div>
+        <div>
+            <div class="brand-name">MediCare</div>
+            <div class="brand-sub">HỆ THỐNG QUẢN TRỊ</div>
+        </div>
+    </div>
+
+    <div class="nav-label">KHÔNG GIAN LÀM VIỆC</div>
+
+    <nav class="nav-menu">
+
+        <a class="nav-item" href="{{ url_for('dashboard') }}">
+            <span class="nav-icon">▦</span>
+            <span>Tổng quan</span>
+        </a>
+
+        <a class="nav-item" href="{{ url_for('appointments_page') }}">
+            <span class="nav-icon">▣</span>
+            <span>Quản lý lịch hẹn</span>
+            <span class="nav-count" id="pendingCount">
+                {{ pending_count|default(0) }}
+            </span>
+        </a>
+
+        <a class="nav-item active" href="{{ url_for('doctors_page') }}">
+            <span class="nav-icon">♧</span>
+            <span>Quản lý bác sĩ</span>
+        </a>
+
+        <a class="nav-item" href="{{ url_for('schedule_page') }}">
+            <span class="nav-icon">▦</span>
+            <span>Lịch làm việc</span>
+        </a>
+
+        <a class="nav-item" href="{{ url_for('patients') }}">
+            <span class="nav-icon">♙</span>
+            <span>Quản lý bệnh nhân</span>
+        </a>
+
+        <a class="nav-item" href="{{ url_for('specialties_page') }}">
+            <span class="nav-icon">♡</span>
+            <span>Chuyên khoa &amp; dịch vụ</span>
+        </a>
+
+        
+        {% include 'sidebar-notifications.html' %}
+
+    </nav>
+
+    <div class="sidebar-bottom">
+        <div class="support-icon">☏</div>
+        <strong>Cần hỗ trợ vận hành?</strong>
+        <p>Đội ngũ MediCare luôn sẵn sàng hỗ trợ bạn.</p>
+        <a href="mailto:support@medicare.local">
+            Trung tâm trợ giúp ↗
+        </a>
+    </div>
+
+    <div class="system-status">
+        <span class="status-dot"></span>
+        Hệ thống hoạt động ổn định
+    </div>
+
+</aside>
+
+<!-- =====================================
+     MAIN CONTENT
+===================================== -->
+
+<main class="main-area">
+
+    <!-- TOPBAR -->
+
+ <!-- TOPBAR -->
+<header class="topbar">
+    <button class="mobile-menu" id="mobileMenu" type="button"
+            aria-label="Mở menu">☰</button>
+
+    <div class="breadcrumbs">
+        Quản trị <span>/</span> <strong>Quản lý bác sĩ</strong>
+    </div>
+
+    <div class="topbar-right">
+        <span class="top-date">Hôm nay, {{ today }}</span>
+
+        <button class="icon-button" type="button"
+                title="Thông báo" id="notificationBtn">
+            ♧<i class="notification-dot"></i>
+        </button>
+
+        <div class="profile-avatar">AD</div>
+
+        <div class="profile-text">
+            <strong>{{ admin_username }}</strong>
+            <small>Quản trị viên</small>
+        </div>
+
+        <form class="logout-form" method="post"
+              action="{{ url_for('logout') }}">
+            <button class="logout-button" type="submit">
+                ↪ Đăng xuất
+            </button>
+        </form>
+    </div>
+</header>
+
+    <!-- PAGE CONTENT -->
+
+    <section class="content">
+
+        <!-- TIÊU ĐỀ -->
+
+        <div class="page-header">
+
+            <div>
+                <h1>Quản lý bác sĩ</h1>
+                <p class="subtitle">
+                    Quản lý hồ sơ chuyên môn, trạng thái và năng lực tiếp nhận.
+                </p>
+            </div>
+
+            <button class="btn"
+                    type="button"
+                    id="showDoctorForm">
+                ＋ Thêm bác sĩ
+            </button>
+
+        </div>
+
+        <!-- THỐNG KÊ -->
+
+        <div class="stats-grid">
+
+            <article class="stat-card">
+                <span>Tổng số bác sĩ</span>
+                <strong>{{ total_doctors }}</strong>
+                <small>Thuộc nhiều chuyên khoa</small>
+            </article>
+
+            <article class="stat-card">
+                <span>Đang làm việc</span>
+                <strong>{{ active_doctors }}</strong>
+                <small>Đang tiếp nhận bệnh nhân</small>
+            </article>
+
+            <article class="stat-card">
+                <span>Ngoài ca</span>
+                <strong>{{ off_shift_doctors }}</strong>
+                <small>Theo lịch làm việc</small>
+            </article>
+
+            <article class="stat-card">
+                <span>Tạm ngưng</span>
+                <strong>{{ suspended_doctors }}</strong>
+                <small>Cần kiểm tra trước khi đặt</small>
+            </article>
+
+        </div>
+
+        <!-- THÔNG BÁO -->
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% for category, message in messages %}
+                <div class="flash {% if category == 'error' %}error{% endif %}">
+                    {{ message }}
+                </div>
+            {% endfor %}
+        {% endwith %}
+
+        <!-- DANH SÁCH BÁC SĨ -->
+
+        <div class="panel">
+
+            <form class="tools"
+                  method="get"
+                  action="{{ url_for('doctors_page') }}">
+
+                <input
+                    type="search"
+                    name="keyword"
+                    value="{{ keyword }}"
+                    placeholder="Tìm bác sĩ hoặc mã bác sĩ..."
+                    aria-label="Tìm bác sĩ">
+
+                <select name="specialty" aria-label="Lọc chuyên khoa">
+                    <option value="">Tất cả chuyên khoa</option>
+
+                    {% for specialty in specialties %}
+                        <option value="{{ specialty }}"
+                            {% if selected_specialty == specialty %}selected{% endif %}>
+                            {{ specialty }}
+                        </option>
+                    {% endfor %}
+                </select>
+
+                <select name="status" aria-label="Lọc trạng thái">
+                    <option value="">Tất cả trạng thái</option>
+
+                    <option value="Đang làm việc"
+                        {% if selected_status == 'Đang làm việc' %}selected{% endif %}>
+                        Đang làm việc
+                    </option>
+
+                    <option value="Ngoài ca"
+                        {% if selected_status == 'Ngoài ca' %}selected{% endif %}>
+                        Ngoài ca
+                    </option>
+
+                    <option value="Tạm ngưng"
+                        {% if selected_status == 'Tạm ngưng' %}selected{% endif %}>
+                        Tạm ngưng
+                    </option>
+                </select>
+
+                <button class="btn" type="submit">
+                    Tìm kiếm
+                </button>
+
+                <a class="btn btn-light"
+                   href="{{ url_for('doctors_page') }}">
+                    Xóa lọc
+                </a>
+
+            </form>
+
+            <!-- TABLE -->
+
+            <div class="table-wrap">
+
+                <table class="doctors-table" id="doctorsTable">
+
+                    <thead>
+                        <tr>
+                            <th>BÁC SĨ</th>
+                            <th>CHUYÊN KHOA</th>
+                            <th>KINH NGHIỆM</th>
+                            <th>TRẠNG THÁI</th>
+                            <th>LỊCH HÔM NAY</th>
+                            <th>THAO TÁC</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        {% for d in doctors %}
+
+                        <tr>
+
+                            <td>
+                                <strong>{{ d.name }}</strong>
+                                <small>{{ d.title or 'Bác sĩ' }} · {{ d.code }}</small>
+                            </td>
+
+                            <td>{{ d.specialty }}</td>
+
+                            <td>Thông tin trong hồ sơ</td>
+
+                            <td>
+                                <span class="status-pill
+                                    {% if d.status == 'Tạm ngưng' %}off
+                                    {% elif d.status == 'Ngoài ca' %}pending
+                                    {% endif %}">
+                                    ● {{ d.status }}
+                                </span>
+                            </td>
+
+                            <td>{{ d.today_booked or 0 }} lịch</td>
+
+                            <td>
+                                <button
+                                    class="btn btn-light doctor-detail-button"
+                                    type="button"
+                                    data-doctor-id="{{ d.id }}">
+                                    Chi tiết
+                                </button>
+                            </td>
+
+                        </tr>
+
+                        {% else %}
+
+                        <tr>
+                            <td colspan="6"
+                                style="text-align:center;padding:25px">
+                                Không tìm thấy bác sĩ phù hợp.
+                            </td>
+                        </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+            <!-- PHÂN TRANG -->
+
+            <div class="pagination">
+
+                {% if page > 1 %}
+                    <a href="{{ url_for('doctors_page', page=page-1, keyword=keyword, specialty=selected_specialty, status=selected_status) }}">
+                        ‹ Trước
+                    </a>
+                {% else %}
+                    <span class="disabled">‹ Trước</span>
+                {% endif %}
+
+                {% for p in range(1, total_pages + 1) %}
+
+                    {% if p == page %}
+                        <span class="current">{{ p }}</span>
+                    {% else %}
+                        <a href="{{ url_for('doctors_page', page=p, keyword=keyword, specialty=selected_specialty, status=selected_status) }}">
+                            {{ p }}
+                        </a>
+                    {% endif %}
+
+                {% endfor %}
+
+                {% if page < total_pages %}
+                    <a href="{{ url_for('doctors_page', page=page+1, keyword=keyword, specialty=selected_specialty, status=selected_status) }}">
+                        Sau ›
+                    </a>
+                {% else %}
+                    <span class="disabled">Sau ›</span>
+                {% endif %}
+
+            </div>
+
+            <p class="pagination-info">
+                Trang {{ page }}/{{ total_pages }} ·
+                Hiển thị {{ doctors|length }} bác sĩ trong tổng số
+                {{ filtered_total }} bác sĩ phù hợp
+            </p>
+
+        </div>
+
+        <!-- FORM THÊM BÁC SĨ -->
+
+        <div class="panel" id="doctorForm" hidden>
+
+            <h2 class="panel-title">Thêm hồ sơ bác sĩ</h2>
+
+            <form method="post" action="{{ url_for('doctors_page') }}">
+
+                <div class="form-grid">
+
+                    <label>
+                        Họ và tên *
+                        <input
+                            name="name"
+                            required
+                            placeholder="Nguyễn Văn A">
+                    </label>
+
+                    <label>
+                        Chuyên khoa *
+                        <select name="specialty_id" required>
+                            <option value="">Chọn chuyên khoa</option>
+
+                            {% for specialty in specialty_options %}
+                                <option value="{{ specialty.id }}">
+                                    {{ specialty.name }}
+                                </option>
+                            {% endfor %}
+
+                        </select>
+                    </label>
+
+                    <label>
+                        Phòng khám
+                        <select name="room_id">
+                            <option value="">Chưa phân phòng</option>
+                            {% for room in room_options %}
+                            <option value="{{ room.id }}">{{ room.code }} — {{ room.name }}</option>
+                            {% endfor %}
+                        </select>
+                        <input type="hidden" name="doctor_room_csrf" value="{{ doctor_room_csrf }}">
+                    </label>
+
+                </div>
+
+                <div class="form-actions">
+
+                    <button class="btn" type="submit">
+                        Lưu bác sĩ
+                    </button>
+
+                    <button class="btn btn-light"
+                            type="button"
+                            id="closeDoctorForm">
+                        Đóng
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+
+        <!-- FOOTER -->
+
+        <footer class="footer">
+            © 2026 MediCare · Nền tảng quản lý đặt lịch khám
+            <span style="float:right">
+                Dữ liệu từ cơ sở dữ liệu
+            </span>
+        </footer>
+
+    </section>
+
+</main>
+</div>
+
+<!-- =====================================
+     HỘP HỒ SƠ CHI TIẾT
+===================================== -->
+
+<div class="profile-overlay" id="profileOverlay" hidden>
+
+    <section class="profile-modal"
+             role="dialog"
+             aria-modal="true"
+             aria-labelledby="profileTitle">
+
+        <header class="profile-top">
+
+            <div>
+                <h2 id="profileTitle">Hồ sơ bác sĩ</h2>
+                <p>Thông tin hồ sơ chuyên môn</p>
+            </div>
+
+            <button class="profile-close"
+                    type="button"
+                    id="closeProfile">
+                ✕ Đóng
+            </button>
+
+        </header>
+
+        <div class="profile-body" id="profileContent">
+            <div class="profile-loading">
+                Đang tải hồ sơ bác sĩ...
+            </div>
+        </div>
+
+        <div class="profile-footer">
+            <button class="btn btn-light"
+                    type="button"
+                    id="closeProfileBottom">
+                Đóng hồ sơ
+            </button>
+        </div>
+
+    </section>
+
+</div>
+
+<!-- =====================================
+     JAVASCRIPT
+===================================== -->
+
+<script>
+
+/* =====================================
+   1. MENU TRÊN ĐIỆN THOẠI
+===================================== */
+
+const sidebar = document.getElementById('sidebar');
+const mobileMenu = document.getElementById('mobileMenu');
+
+function updateMobileMenu() {
+    if (window.innerWidth <= 850) {
+        mobileMenu.style.display = 'inline-block';
+    } else {
+        mobileMenu.style.display = 'none';
+        sidebar.classList.remove('open');
+    }
+}
+
+mobileMenu.addEventListener('click', function() {
+    sidebar.classList.toggle('open');
+});
+
+document.addEventListener('click', function(event) {
+    if (
+        window.innerWidth <= 850 &&
+        !sidebar.contains(event.target) &&
+        !mobileMenu.contains(event.target)
+    ) {
+        sidebar.classList.remove('open');
+    }
+});
+
+window.addEventListener('resize', updateMobileMenu);
+updateMobileMenu();
+
+
+/* =====================================
+   2. FORM THÊM BÁC SĨ
+===================================== */
+
+const doctorForm = document.getElementById('doctorForm');
+
+document.getElementById('showDoctorForm').addEventListener('click', function() {
+    doctorForm.hidden = false;
+    doctorForm.scrollIntoView({
+        behavior: 'smooth',
+        block: 'start'
+    });
+});
+
+document.getElementById('closeDoctorForm').addEventListener('click', function() {
+    doctorForm.hidden = true;
+});
+
+
+/* =====================================
+   3. ĐÓNG HỒ SƠ CHI TIẾT
+===================================== */
+
+const profileOverlay = document.getElementById('profileOverlay');
+const profileContent = document.getElementById('profileContent');
+
+function closeDoctorProfile() {
+    profileOverlay.hidden = true;
+    document.body.style.overflow = '';
+}
+
+document.getElementById('closeProfile').addEventListener(
+    'click',
+    closeDoctorProfile
+);
+
+document.getElementById('closeProfileBottom').addEventListener(
+    'click',
+    closeDoctorProfile
+);
+
+profileOverlay.addEventListener('click', function(event) {
+    if (event.target === profileOverlay) {
+        closeDoctorProfile();
+    }
+});
+
+document.addEventListener('keydown', function(event) {
+    if (event.key === 'Escape' && !profileOverlay.hidden) {
+        closeDoctorProfile();
+    }
+});
+
+
+/* =====================================
+   4. HÀM TẠO PHẦN TỬ AN TOÀN
+===================================== */
+
+function addTextElement(parent, tag, className, text) {
+    const element = document.createElement(tag);
+
+    if (className) {
+        element.className = className;
+    }
+
+    element.textContent = text ?? '';
+    parent.appendChild(element);
+
+    return element;
+}
+
+function makeProfileCard(title) {
+    const card = document.createElement('section');
+    card.className = 'profile-card';
+
+    addTextElement(card, 'h3', '', title);
+
+    return card;
+}
+
+function addProfileLine(parent, label, value) {
+    const p = document.createElement('p');
+
+    const strong = document.createElement('strong');
+    strong.textContent = label + ': ';
+
+    p.appendChild(strong);
+    p.appendChild(document.createTextNode(value || 'Chưa cập nhật'));
+
+    parent.appendChild(p);
+}
+
+
+/* =====================================
+   5. HIỂN THỊ HỒ SƠ BÁC SĨ
+===================================== */
+
+function renderDoctorProfile(doctor) {
+
+    profileContent.replaceChildren();
+
+    function valueOr(value, fallback = 'Chưa cập nhật') {
+        return value !== null &&
+               value !== undefined &&
+               value !== ''
+            ? String(value)
+            : fallback;
+    }
+
+    /* THÔNG TIN ĐẦU HỒ SƠ */
+
+    const hero = document.createElement('div');
+    hero.className = 'profile-hero';
+
+    const avatar = document.createElement('div');
+    avatar.className = 'profile-avatar';
+    avatar.textContent = 'BS';
+
+    hero.appendChild(avatar);
+
+    const identity = document.createElement('div');
+    identity.style.minWidth = '0';
+
+    addTextElement(
+        identity,
+        'div',
+        'profile-name',
+        valueOr(doctor.name)
+    );
+
+    addTextElement(
+        identity,
+        'div',
+        'profile-meta',
+        valueOr(doctor.title, 'Bác sĩ') + ' · ' +
+        valueOr(doctor.code)
+    );
+
+    addTextElement(
+        identity,
+        'div',
+        'profile-meta',
+        valueOr(doctor.specialty) + ' · Phòng khám ' +
+        valueOr(doctor.room)
+    );
+
+    const status = document.createElement('span');
+
+    status.className = 'status-pill' +
+        (doctor.status === 'Tạm ngưng' ? ' off' : '');
+
+    status.textContent = valueOr(doctor.status);
+
+    identity.appendChild(status);
+    hero.appendChild(identity);
+    profileContent.appendChild(hero);
+
+
+    /* CÁC CHỈ SỐ */
+
+    const stats = document.createElement('div');
+    stats.className = 'profile-stat';
+
+    const experience =
+        doctor.experience !== null &&
+        doctor.experience !== undefined &&
+        doctor.experience !== ''
+            ? String(doctor.experience).replace(/\s*năm$/i, '') + ' năm'
+            : 'Chưa cập nhật';
+
+    [
+        ['Kinh nghiệm', experience],
+        ['Mã bác sĩ', valueOr(doctor.code)],
+        ['Trạng thái', valueOr(doctor.status)]
+    ].forEach(function(item) {
+
+        const box = document.createElement('div');
+
+        addTextElement(box, 'span', '', item[0]);
+        addTextElement(box, 'strong', '', item[1]);
+
+        stats.appendChild(box);
+    });
+
+    profileContent.appendChild(stats);
+
+
+    /* THÔNG TIN CHUNG VÀ CHUYÊN MÔN */
+
+    const grid = document.createElement('div');
+    grid.className = 'profile-grid';
+
+    const general = makeProfileCard('Thông tin chung');
+
+    addProfileLine(general, 'Họ và tên', doctor.name);
+    addProfileLine(general, 'Mã bác sĩ', doctor.code);
+    addProfileLine(general, 'Chuyên khoa', doctor.specialty);
+    addProfileLine(general, 'Phòng khám', doctor.room);
+    const roomSelect = document.createElement('select');
+    roomSelect.style.cssText = 'width:100%;padding:10px;margin:8px 0;border:1px solid #dce7e7;border-radius:8px';
+    roomSelect.setAttribute('aria-label', 'Phòng khám mới');
+    roomSelect.add(new Option('Chọn phòng khám', ''));
+    document.querySelectorAll('select[name="room_id"] option').forEach(option => {
+        if (option.value) roomSelect.add(new Option(option.textContent, option.value));
+    });
+    roomSelect.value = String(doctor.room_id ?? '');
+    const roomSave = document.createElement('button');
+    roomSave.type = 'button';
+    roomSave.className = 'btn';
+    roomSave.textContent = 'Cập nhật phòng khám';
+    const roomStatus = document.createElement('p');
+    roomStatus.setAttribute('role', 'status');
+    roomSave.addEventListener('click', async () => {
+        if (!roomSelect.value) { roomStatus.textContent = 'Vui lòng chọn phòng.'; return; }
+        if (!confirm('Xác nhận cập nhật phòng khám?')) return;
+        roomSave.disabled = true;
+        try {
+            const response = await fetch(`/api/doctors/${doctor.id}/room`, {
+                method: 'POST', credentials: 'same-origin',
+                headers: {'Content-Type': 'application/json', 'X-Doctor-Room-CSRF': document.querySelector('[name="doctor_room_csrf"]').value},
+                body: JSON.stringify({room_id: Number(roomSelect.value)})
+            });
+            if (response.redirected) throw new Error('Phiên đăng nhập đã hết hạn.');
+            const result = await response.json();
+            if (!response.ok || !result.success) throw new Error(result.message || 'Không thể lưu.');
+            location.reload();
+        } catch (error) { roomStatus.textContent = error.message; }
+        finally { roomSave.disabled = false; }
+    });
+    general.append(roomSelect, roomSave, roomStatus);
+    addProfileLine(general, 'Email', doctor.email);
+    addProfileLine(general, 'Điện thoại', doctor.phone);
+
+    grid.appendChild(general);
+
+    const professional = makeProfileCard('Thông tin chuyên môn');
+
+    addProfileLine(professional, 'Trình độ', doctor.education);
+    addProfileLine(professional, 'Bằng cấp', doctor.degree);
+    addProfileLine(professional, 'Lĩnh vực phụ trách', doctor.focus);
+    addProfileLine(professional, 'Đơn vị công tác', doctor.workplace);
+    addProfileLine(professional, 'Chi phí khám', doctor.fee);
+
+    grid.appendChild(professional);
+
+    profileContent.appendChild(grid);
+
+
+    /* GIỚI THIỆU */
+
+    if (doctor.intro) {
+        const intro = makeProfileCard('Giới thiệu bác sĩ');
+
+        addTextElement(intro, 'p', '', doctor.intro);
+
+        profileContent.appendChild(intro);
+    }
+
+
+    /* LỊCH KHÁM HÔM NAY */
+
+    const appointmentCard = makeProfileCard('Lịch khám hôm nay');
+
+    const appointments = Array.isArray(doctor.today_appointments)
+        ? doctor.today_appointments
+        : [];
+
+    if (appointments.length === 0) {
+
+        addTextElement(
+            appointmentCard,
+            'p',
+            '',
+            'Chưa có lịch khám hôm nay.'
+        );
+
+    } else {
+
+        const tableWrap = document.createElement('div');
+        tableWrap.style.overflowX = 'auto';
+
+        const table = document.createElement('table');
+        table.className = 'profile-table';
+
+        const thead = document.createElement('thead');
+        const headerRow = document.createElement('tr');
+
+        [
+            'Giờ khám',
+            'Bệnh nhân',
+            'Lý do khám',
+            'Trạng thái'
+        ].forEach(function(text) {
+            addTextElement(headerRow, 'th', '', text);
+        });
+
+        thead.appendChild(headerRow);
+        table.appendChild(thead);
+
+        const tbody = document.createElement('tbody');
+
+        appointments.forEach(function(item) {
+
+            const row = document.createElement('tr');
+
+            addTextElement(
+                row,
+                'td',
+                '',
+                valueOr(item.time, 'Chưa có giờ')
+            );
+
+            addTextElement(
+                row,
+                'td',
+                '',
+                valueOr(item.patient_name)
+            );
+
+            addTextElement(
+                row,
+                'td',
+                '',
+                valueOr(item.reason)
+            );
+
+            addTextElement(
+                row,
+                'td',
+                '',
+                valueOr(item.status)
+            );
+
+            tbody.appendChild(row);
+        });
+
+        table.appendChild(tbody);
+        tableWrap.appendChild(table);
+        appointmentCard.appendChild(tableWrap);
+    }
+
+    profileContent.appendChild(appointmentCard);
+
+
+    /* LỊCH LÀM VIỆC HÔM NAY */
+
+    const scheduleCard = makeProfileCard('Lịch làm việc hôm nay');
+
+    const shifts = Array.isArray(doctor.today_shifts)
+        ? doctor.today_shifts
+        : [];
+
+    if (shifts.length === 0) {
+
+        addTextElement(
+            scheduleCard,
+            'p',
+            '',
+            'Bác sĩ không có ca làm việc được phân công hôm nay.'
+        );
+
+    } else {
+
+        shifts.forEach(function(shift) {
+
+            const p = document.createElement('p');
+
+            const time = document.createElement('strong');
+
+            time.textContent =
+                valueOr(shift.start) + ' – ' +
+                valueOr(shift.end);
+
+            p.appendChild(time);
+
+            p.appendChild(document.createTextNode(
+                ' · ' + valueOr(shift.status)
+            ));
+
+            if (shift.note) {
+                p.appendChild(document.createTextNode(
+                    ' · ' + shift.note
+                ));
+            }
+
+            scheduleCard.appendChild(p);
+        });
+    }
+
+    profileContent.appendChild(scheduleCard);
+}
+
+
+/* =====================================
+   6. GỌI API LẤY HỒ SƠ BÁC SĨ
+===================================== */
+
+async function openDoctorProfile(doctorId) {
+
+    profileOverlay.hidden = false;
+    document.body.style.overflow = 'hidden';
+
+    profileContent.replaceChildren();
+
+    addTextElement(
+        profileContent,
+        'div',
+        'profile-loading',
+        'Đang tải hồ sơ bác sĩ...'
+    );
+
+    try {
+
+        const response = await fetch(
+            '/api/doctors/' + encodeURIComponent(doctorId) + '/profile',
+            {
+                method: 'GET',
+                headers: {
+                    'Accept': 'application/json'
+                },
+                credentials: 'same-origin'
+            }
+        );
+
+        const result = await response.json();
+
+        if (!response.ok || !result.success) {
+            throw new Error(
+                result.message || 'Không thể tải hồ sơ bác sĩ.'
+            );
+        }
+
+        renderDoctorProfile(result.doctor);
+
+    } catch (error) {
+
+        profileContent.replaceChildren();
+
+        addTextElement(
+            profileContent,
+            'div',
+            'profile-error',
+            error.message || 'Đã xảy ra lỗi khi tải hồ sơ.'
+        );
+    }
+}
+
+
+/* =====================================
+   7. NÚT CHI TIẾT BÁC SĨ
+===================================== */
+
+document.querySelectorAll('.doctor-detail-button').forEach(function(button) {
+
+    button.addEventListener('click', function() {
+
+        const doctorId = button.dataset.doctorId;
+
+        if (!doctorId) {
+            alert('Không xác định được mã bác sĩ.');
+            return;
+        }
+
+        openDoctorProfile(doctorId);
+    });
+
+});
+</script>
+
+</body>
+</html>
