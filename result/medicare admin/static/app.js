@@ -2,7 +2,7 @@
 // MEDICARE - JAVASCRIPT DÙNG CHUNG CHO CÁC TRANG ADMIN
 // =====================================================
 
-const API_URL = "http://127.0.0.1:5000/api";
+const API_URL = "/api";
 
 // =====================================================
 // 1. HÀM HIỂN THỊ THÔNG BÁO
@@ -124,22 +124,37 @@ async function loadPatients() {
     `;
 
     try {
-        const response = await fetch(`${API_URL}/benh-nhan`);
+        const response = await fetch(`${API_URL}/patients`, {
+        credentials: "same-origin",
+        headers: { Accept: "application/json" }
+    });
 
         if (!response.ok) {
-            throw new Error("Không thể lấy danh sách bệnh nhân.");
-        }
+        throw new Error("Không thể lấy danh sách bệnh nhân.");
+    }
 
         const result = await response.json();
 
-        if (result.status !== "success") {
-            throw new Error(result.message || "Lỗi dữ liệu bệnh nhân.");
-        }
+        if (result.success !== true) {
+        throw new Error(result.message || "Lỗi dữ liệu bệnh nhân.");
+    }
 
-        patientData = Array.isArray(result.data) ? result.data : [];
+    patientData = (
+        Array.isArray(result.patients) ? result.patients : []
+    ).map(patient => ({
+        ma_benh_nhan: patient.id,
+        ho_ten: patient.name,
+        so_dien_thoai: patient.phone,
+        tuoi: patient.age,
+        ngay_sinh: patient.dob,
+        email: patient.email,
+        lan_kham_gan_nhat: patient.last_visit,
+        so_luot_kham: patient.visits,
+        trang_thai: patient.status
+    }));
 
-        renderPatients();
-        updatePatientStatistics();
+renderPatients();
+updatePatientStatistics();
 
     } catch (error) {
         console.error("Lỗi tải bệnh nhân:", error);
@@ -503,12 +518,6 @@ if (exportBtn) {
         showToast("Đã xuất danh sách bệnh nhân.");
     });
 }
-
-// Nút "Thêm bệnh nhân" (chưa nối chức năng)
-document.getElementById("addPatientBtn")
-    ?.addEventListener("click", () => {
-        alert("Chức năng thêm bệnh nhân sẽ được bổ sung sau.");
-    });
 
 // =====================================================
 // 10. CÁC CHỨC NĂNG DÙNG Ở TRANG KHÁC
