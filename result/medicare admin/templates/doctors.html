@@ -64,10 +64,8 @@
             <span>Chuyên khoa &amp; dịch vụ</span>
         </a>
 
-        <a class="nav-item" href="#accounts">
-            <span class="nav-icon">♧</span>
-            <span>Tài khoản &amp; phân quyền</span>
-        </a>
+        
+        {% include 'sidebar-notifications.html' %}
 
     </nav>
 
@@ -394,7 +392,13 @@
 
                     <label>
                         Phòng khám
-                        <input name="room" placeholder="Ví dụ: 101">
+                        <select name="room_id">
+                            <option value="">Chưa phân phòng</option>
+                            {% for room in room_options %}
+                            <option value="{{ room.id }}">{{ room.code }} — {{ room.name }}</option>
+                            {% endfor %}
+                        </select>
+                        <input type="hidden" name="doctor_room_csrf" value="{{ doctor_room_csrf }}">
                     </label>
 
                 </div>
@@ -713,6 +717,38 @@ function renderDoctorProfile(doctor) {
     addProfileLine(general, 'Mã bác sĩ', doctor.code);
     addProfileLine(general, 'Chuyên khoa', doctor.specialty);
     addProfileLine(general, 'Phòng khám', doctor.room);
+    const roomSelect = document.createElement('select');
+    roomSelect.style.cssText = 'width:100%;padding:10px;margin:8px 0;border:1px solid #dce7e7;border-radius:8px';
+    roomSelect.setAttribute('aria-label', 'Phòng khám mới');
+    roomSelect.add(new Option('Chọn phòng khám', ''));
+    document.querySelectorAll('select[name="room_id"] option').forEach(option => {
+        if (option.value) roomSelect.add(new Option(option.textContent, option.value));
+    });
+    roomSelect.value = String(doctor.room_id ?? '');
+    const roomSave = document.createElement('button');
+    roomSave.type = 'button';
+    roomSave.className = 'btn';
+    roomSave.textContent = 'Cập nhật phòng khám';
+    const roomStatus = document.createElement('p');
+    roomStatus.setAttribute('role', 'status');
+    roomSave.addEventListener('click', async () => {
+        if (!roomSelect.value) { roomStatus.textContent = 'Vui lòng chọn phòng.'; return; }
+        if (!confirm('Xác nhận cập nhật phòng khám?')) return;
+        roomSave.disabled = true;
+        try {
+            const response = await fetch(`/api/doctors/${doctor.id}/room`, {
+                method: 'POST', credentials: 'same-origin',
+                headers: {'Content-Type': 'application/json', 'X-Doctor-Room-CSRF': document.querySelector('[name="doctor_room_csrf"]').value},
+                body: JSON.stringify({room_id: Number(roomSelect.value)})
+            });
+            if (response.redirected) throw new Error('Phiên đăng nhập đã hết hạn.');
+            const result = await response.json();
+            if (!response.ok || !result.success) throw new Error(result.message || 'Không thể lưu.');
+            location.reload();
+        } catch (error) { roomStatus.textContent = error.message; }
+        finally { roomSave.disabled = false; }
+    });
+    general.append(roomSelect, roomSave, roomStatus);
     addProfileLine(general, 'Email', doctor.email);
     addProfileLine(general, 'Điện thoại', doctor.phone);
 
