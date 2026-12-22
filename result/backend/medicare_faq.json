@@ -1,0 +1,110 @@
+{
+  "faqs": [
+    {
+      "id": 1,
+      "category": "Đặt lịch",
+      "question": "Làm thế nào để đặt lịch khám?",
+      "aliases": [
+        "Cách đặt lịch khám",
+        "Hướng dẫn tôi đặt lịch",
+        "Đặt lịch khám gồm mấy bước",
+        "Tôi muốn đăng ký khám bệnh"
+      ],
+      "answer": "Để đặt lịch tại MediCare: (1) đăng ký hoặc đăng nhập tài khoản; (2) chọn chuyên khoa; (3) chọn dịch vụ và xem phí tương ứng; (4) chọn bác sĩ được phân công cho dịch vụ đó; (5) chọn ngày, giờ còn trống; (6) nhập thông tin người đi khám và xác nhận. Bạn có thể xem thông tin bác sĩ trước khi chọn dịch vụ.",
+      "action": {
+        "label": "Đặt lịch khám ngay",
+        "url": "dat-lich.html"
+      }
+    },
+    {
+      "id": 2,
+      "category": "Chuyên khoa",
+      "question": "MediCare có những chuyên khoa nào?",
+      "aliases": [
+        "Danh sách chuyên khoa",
+        "Phòng khám có những khoa gì",
+        "MediCare khám những khoa nào"
+      ],
+      "answer": "MediCare có 6 chuyên khoa: Nội khoa, Ngoại khoa, Nhi khoa, Tim mạch, Da liễu và Tai - Mũi - Họng.",
+      "action": {
+        "label": "Xem bác sĩ",
+        "url": "bac-si.html"
+      }
+    },
+    {
+      "id": 3,
+      "category": "Phí khám",
+      "question": "Phí khám các chuyên khoa là bao nhiêu?",
+      "aliases": [
+        "Bảng giá khám bệnh",
+        "Giá khám tại MediCare",
+        "Khám bệnh hết bao nhiêu tiền"
+      ],
+      "answer": "MediCare tính phí theo từng dịch vụ đã chọn, không còn áp dụng một mức giá chung cho tất cả dịch vụ trong chuyên khoa. Hãy cho mình biết tên dịch vụ bạn muốn khám; bảng giá chính thức được cập nhật ở trang đặt lịch từ SQL Server.",
+      "action": {
+        "label": "Xem bảng giá khi đặt lịch",
+        "url": "dat-lich.html"
+      }
+    },
+    {
+      "id": 4,
+      "category": "Hủy lịch",
+      "question": "Tôi muốn hủy lịch khám thì làm thế nào?",
+      "aliases": [
+        "Hủy lịch khám",
+        "Bệnh nhân hủy lịch",
+        "Yêu cầu hủy lịch"
+      ],
+      "answer": "MediCare đang xây dựng chức năng yêu cầu hủy lịch: bệnh nhân cung cấp lý do, Admin xét duyệt và thông báo kết quả. Nếu màn Lịch hẹn của tôi chưa có nút yêu cầu hủy, bạn cần liên hệ phòng khám để được hỗ trợ; chatbot chưa thể tự hủy lịch.",
+      "action": null
+    },
+    {
+      "id": 5,
+      "category": "Đặt lịch",
+      "question": "Tôi cần đăng nhập để đặt lịch không?",
+      "aliases": [
+        "Chưa có tài khoản đặt lịch được không",
+        "Đặt lịch có cần tài khoản không"
+      ],
+      "answer": "Để đặt lịch trực tuyến, bạn cần đăng ký hoặc đăng nhập tài khoản MediCare. Sau đó chọn chuyên khoa, dịch vụ, bác sĩ và thời gian phù hợp. Nếu chưa có tài khoản, hãy chọn Đăng ký trên website."
+    },
+    {
+      "id": 6,
+      "category": "Dịch vụ",
+      "question": "Mỗi chuyên khoa có dịch vụ riêng không?",
+      "aliases": [
+        "Dịch vụ theo chuyên khoa",
+        "Có chọn dịch vụ khám không"
+      ],
+      "answer": "Có. MediCare có các dịch vụ riêng cho từng chuyên khoa. Bạn chọn chuyên khoa, sau đó chọn dịch vụ đang hoạt động; giá tiền phụ thuộc vào dịch vụ được chọn. Danh sách bác sĩ chỉ gồm những người được phân công thực hiện dịch vụ đó.",
+      "action": {
+        "label": "Đặt lịch theo dịch vụ",
+        "url": "dat-lich.html"
+      }
+    },
+    {
+      "id": 7,
+      "category": "Bác sĩ",
+      "question": "Làm sao biết bác sĩ phụ trách dịch vụ nào?",
+      "aliases": [
+        "Xem dịch vụ của bác sĩ",
+        "Bác sĩ này khám gì"
+      ],
+      "answer": "Bạn mở mục Bác sĩ, nhấn Xem thông tin vào bác sĩ quan tâm. Hệ thống sẽ hiển thị dịch vụ bác sĩ đang phụ trách và giá của từng dịch vụ theo dữ liệu phòng khám.",
+      "action": {
+        "label": "Xem bác sĩ",
+        "url": "bac-si.html"
+      }
+    },
+    {
+      "id": 8,
+      "category": "Tư vấn",
+      "question": "Chatbot có chẩn đoán bệnh cho tôi không?",
+      "aliases": [
+        "Bot có kê đơn không",
+        "Chatbot tư vấn sức khỏe thế nào"
+      ],
+      "answer": "Mình có thể hỏi thêm các triệu chứng để hướng dẫn tìm chuyên khoa hoặc dịch vụ phù hợp, nhưng không thể thay bác sĩ chẩn đoán hay kê đơn. Nếu có dấu hiệu nguy hiểm như khó thở nặng, đau ngực dữ dội hoặc bất tỉnh, hãy gọi 115 hoặc đến cơ sở cấp cứu gần nhất ngay."
+    }
+  ]
+}
