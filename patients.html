@@ -1,0 +1,1038 @@
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MediCare | Quản lý bệnh nhân</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+<style>
+.patient-create-modal {
+    width: min(650px, calc(100% - 32px));
+    max-height: 90vh;
+    margin: auto;
+    padding: 0;
+    border: none;
+    border-radius: 20px;
+    background: #fff;
+    color: #183b38;
+    box-shadow: 0 20px 70px rgba(0, 0, 0, .18);
+    overflow-y: auto;
+}
+
+.patient-create-modal::backdrop {
+    background: rgba(15, 35, 33, .48);
+    backdrop-filter: blur(3px);
+}
+
+.patient-modal-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 24px;
+    border-bottom: 1px solid #e5eeec;
+}
+
+.patient-modal-heading {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.patient-modal-icon {
+    width: 48px;
+    height: 48px;
+    display: grid;
+    place-items: center;
+    background: #e1f3ef;
+    color: #108b7c;
+    border-radius: 12px;
+}
+
+.patient-modal-header h2 {
+    margin: 0 0 5px;
+    font-size: 22px;
+    color: #173b37;
+}
+
+.patient-modal-header p {
+    margin: 0;
+    font-size: 13px;
+    color: #788b88;
+}
+
+.patient-modal-close {
+    background: transparent;
+    border: none;
+    color: #718581;
+    font-size: 28px;
+    cursor: pointer;
+}
+
+.patient-modal-body {
+    padding: 24px;
+}
+
+.patient-form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.patient-form-field {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.patient-form-field label {
+    font-size: 14px;
+    font-weight: 600;
+    color: #304b47;
+}
+
+.patient-form-field label span {
+    color: #dc5252;
+}
+
+.patient-full-width {
+    grid-column: 1 / -1;
+}
+
+.patient-form-field input,
+.patient-form-field select,
+.patient-form-field textarea {
+    box-sizing: border-box;
+    width: 100%;
+    min-width: 0;
+    padding: 12px 14px;
+    border: 1px solid #dbe5e2;
+    border-radius: 9px;
+    background: #fff;
+    color: #304b47;
+    font: inherit;
+    font-size: 14px;
+    outline: none;
+}
+
+.patient-form-field input:focus,
+.patient-form-field select:focus,
+.patient-form-field textarea:focus {
+    border-color: #108b7c;
+    box-shadow: 0 0 0 3px rgba(16, 139, 124, .1);
+}
+
+.patient-form-field textarea {
+    resize: vertical;
+}
+
+.patient-form-note {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 20px;
+    padding: 14px;
+    background: #edf7f4;
+    color: #087b6c;
+    border-radius: 10px;
+    font-size: 13px;
+}
+
+.patient-form-note svg {
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
+}
+
+.patient-form-message {
+    margin-top: 15px;
+    padding: 12px;
+    border-radius: 8px;
+    background: #fff0f0;
+    color: #b42318;
+    font-size: 14px;
+}
+
+.patient-modal-footer {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    padding: 18px 24px;
+    border-top: 1px solid #e5eeec;
+}
+
+.patient-btn-cancel,
+.patient-btn-submit {
+    padding: 12px 20px;
+    border-radius: 9px;
+    font: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.patient-btn-cancel {
+    background: #fff;
+    color: #536966;
+    border: 1px solid #dbe5e2;
+}
+
+.patient-btn-submit {
+    background: #108b7c;
+    color: #fff;
+    border: 1px solid #108b7c;
+}
+
+.patient-btn-submit:hover {
+    background: #08776b;
+}
+
+.patient-btn-submit:disabled {
+    opacity: .6;
+    cursor: not-allowed;
+}
+
+@media (max-width: 550px) {
+    .patient-form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .patient-modal-header,
+    .patient-modal-body {
+        padding: 18px;
+    }
+}
+/* Fix header va icon popup them benh nhan */
+
+#addPatientModal .patient-modal-header {
+    background: #ffffff !important;
+    border-bottom: 1px solid #e5eeec;
+}
+
+#addPatientModal .patient-modal-icon {
+    width: 48px;
+    height: 48px;
+    flex-shrink: 0;
+    display: flex !important;
+    align-items: center;
+    justify-content: center;
+    background: #e1f3ef !important;
+    color: #108b7c !important;
+    border-radius: 12px;
+}
+
+#addPatientModal .patient-modal-icon svg {
+    display: block !important;
+    width: 26px;
+    height: 26px;
+    stroke: #108b7c !important;
+}
+
+#addPatientModal .patient-modal-header h2 {
+    color: #173b37 !important;
+}
+
+#addPatientModal .patient-modal-header p {
+    color: #788b88 !important;
+}
+
+#addPatientModal .patient-modal-close {
+    background: #f3f7f6 !important;
+    color: #536966 !important;
+    border: none !important;
+    width: 36px;
+    height: 36px;
+    border-radius: 9px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+#addPatientModal .patient-modal-close:hover {
+    background: #e1eeeb !important;
+}
+/* Fix nut dong popup */
+#addPatientModal #closeAddPatientModal {
+    width: 44px !important;
+    height: 44px !important;
+    min-width: 44px !important;
+    padding: 0 !important;
+    flex-shrink: 0;
+
+    display: flex !important;
+    align-items: center;
+    justify-content: center;
+
+    background: #f1f5f4 !important;
+    color: #536966 !important;
+    border: none !important;
+    border-radius: 12px !important;
+
+    cursor: pointer !important;
+    pointer-events: auto !important;
+    position: relative !important;
+    z-index: 10;
+}
+
+#addPatientModal #closeAddPatientModal svg {
+    width: 24px !important;
+    height: 24px !important;
+    display: block !important;
+    stroke: currentColor !important;
+    pointer-events: none;
+}
+
+#addPatientModal #closeAddPatientModal:hover {
+    background: #fee2e2 !important;
+    color: #dc2626 !important;
+}
+</style>
+
+</head>
+
+<body class="dashboard-page">
+
+<div class="app-shell">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+
+        <a class="brand" href="{{ url_for('dashboard') }}">
+            <div class="brand-mark">✚</div>
+            <div>
+                <div class="brand-name">MediCare</div>
+                <div class="brand-sub">HỆ THỐNG QUẢN TRỊ</div>
+            </div>
+        </a>
+
+        <div class="nav-label">KHÔNG GIAN LÀM VIỆC</div>
+
+        <nav class="nav-menu">
+
+            <a class="nav-item {% if request.endpoint == 'dashboard' %}active{% endif %}"
+               href="{{ url_for('dashboard') }}">
+                <span class="nav-icon">▦</span>
+                <span>Tổng quan</span>
+            </a>
+
+            <a class="nav-item {% if request.endpoint == 'appointments_page' %}active{% endif %}"
+               href="{{ url_for('appointments_page') }}">
+                <span class="nav-icon">▣</span>
+                <span>Quản lý lịch hẹn</span>
+                <span class="nav-count" id="pendingCount">
+                    {{ pending_count if pending_count is not none else '—' }}
+                </span>
+            </a>
+
+            <a class="nav-item {% if request.endpoint == 'doctors_page' %}active{% endif %}"
+               href="{{ url_for('doctors_page') }}">
+                <span class="nav-icon">♧</span>
+                <span>Quản lý bác sĩ</span>
+            </a>
+
+            <a class="nav-item {% if request.endpoint == 'schedule_page' %}active{% endif %}"
+               href="{{ url_for('schedule_page') }}">
+                <span class="nav-icon">▦</span>
+                <span>Lịch làm việc</span>
+            </a>
+
+            <a class="nav-item {% if request.endpoint == 'patients' %}active{% endif %}"
+               href="{{ url_for('patients') }}">
+                <span class="nav-icon">♙</span>
+                <span>Quản lý bệnh nhân</span>
+            </a>
+
+            <a class="nav-item" href="{{ url_for('specialties_page') }}">
+                <span class="nav-icon">♡</span>
+                <span>Chuyên khoa & dịch vụ</span>
+            </a>
+
+            
+        {% include 'sidebar-notifications.html' %}
+
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="support-icon">☏</div>
+            <strong>Cần hỗ trợ vận hành?</strong>
+            <p>Đội ngũ MediCare luôn sẵn sàng hỗ trợ bạn.</p>
+            <a href="mailto:support@medicare.local">
+                Trung tâm trợ giúp ↗
+            </a>
+        </div>
+
+        <div class="system-status">
+            <span class="status-dot"></span>
+            Hệ thống hoạt động ổn định
+        </div>
+
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-area">
+
+        <!-- TOPBAR -->
+        <header class="topbar">
+
+            <button class="mobile-menu" id="mobileMenu"
+                    type="button" aria-label="Mở menu">
+                ☰
+            </button>
+
+            <div class="breadcrumbs">
+                Quản trị <span>/</span>
+                <strong>Quản lý bệnh nhân</strong>
+            </div>
+
+            <div class="topbar-right">
+
+                <span class="top-date" id="topDate"></span>
+
+                <button class="icon-button" id="notificationBtn"
+                        type="button" title="Thông báo">
+                    ♧
+                    <i class="notification-dot"></i>
+                </button>
+
+                <div class="profile-avatar">AD</div>
+
+                <div class="profile-text">
+                    <strong>admin</strong>
+                    <small>MediCare Admin</small>
+                </div>
+
+                <form class="logout-form" method="post"
+                      action="{{ url_for('logout') }}">
+                    <button class="logout-button" type="submit">
+                        ↪ Đăng xuất
+                    </button>
+                </form>
+
+            </div>
+        </header>
+
+        <!-- PAGE CONTENT -->
+        <section class="content">
+
+            <div class="page-heading">
+                <div>
+                    <h1>Quản lý bệnh nhân</h1>
+                    <p>
+                        Tra cứu hồ sơ hành chính và lịch sử đặt khám trong một nơi.
+                    </p>
+                </div>
+
+                <div class="heading-actions">
+                    <button class="btn" id="exportBtn" type="button">
+                        ⇩ Xuất danh sách
+                    </button>
+
+                    <button class="btn btn-primary" type="button"
+                            id="addPatientBtn">
+                        + Thêm bệnh nhân
+                    </button>
+                </div>
+            </div>
+
+            <!-- STATISTICS -->
+            <section class="stats-grid">
+
+                <article class="stat-card">
+                    <div class="stat-top">
+                        <span>Tổng số bệnh nhân</span>
+                        <span class="stat-icon teal">♙</span>
+                    </div>
+                    <div class="stat-number" id="statTotal">Đang tải...</div>
+                    <div class="stat-foot muted">
+                        Hồ sơ đã lưu trữ
+                    </div>
+                </article>
+
+                <article class="stat-card">
+                    <div class="stat-top">
+                        <span>Mới trong tháng</span>
+                        <span class="stat-icon teal">↗</span>
+                    </div>
+                    <div class="stat-number" id="statNewMonth">—</div>
+                    <div class="stat-foot muted">
+                        Chưa có dữ liệu ngày tạo hồ sơ
+                    </div>
+                </article>
+
+                <article class="stat-card">
+                    <div class="stat-top">
+                        <span>Cuộc hẹn hôm nay</span>
+                        <span class="stat-icon amber">▦</span>
+                    </div>
+                    <div class="stat-number" id="statToday">Đang tải...</div>
+                    <div class="stat-foot warning-text">
+                        Theo dữ liệu lịch hẹn
+                    </div>
+                </article>
+
+                <article class="stat-card">
+                    <div class="stat-top">
+                        <span>Hồ sơ cần bổ sung</span>
+                        <span class="stat-icon amber">!</span>
+                    </div>
+                    <div class="stat-number" id="statNeedUpdate">—</div>
+                    <div class="stat-foot muted">
+                        Chưa có quy tắc xác định hồ sơ thiếu
+                    </div>
+                </article>
+
+            </section>
+
+            <!-- PATIENT LIST -->
+            <section class="panel appointments-panel">
+
+                <div class="panel-heading appointment-heading">
+                    <div>
+                        <h2>Danh sách bệnh nhân</h2>
+                        <p id="patientSummary">
+                            Đang tải danh sách bệnh nhân...
+                        </p>
+                    </div>
+                </div>
+
+                <!-- SEARCH AND FILTER -->
+                <div class="table-tools">
+
+                    <input
+                        type="text"
+                        id="searchInput"
+                        placeholder="Tìm tên, mã bệnh nhân, SĐT..."
+                        aria-label="Tìm kiếm bệnh nhân"
+                    >
+
+                    <select id="statusFilter" aria-label="Lọc trạng thái">
+                        <option value="">Tất cả trạng thái</option>
+                        <option value="Đang hoạt động">Đang hoạt động</option>
+                        <option value="Đã khóa">Đã khóa</option>
+                    </select>
+
+                </div>
+
+                <!-- TABLE -->
+                <div class="table-scroll">
+
+                    <table id="appointmentTable">
+
+                        <thead>
+                            <tr>
+                                <th>BỆNH NHÂN</th>
+                                <th>SỐ ĐIỆN THOẠI</th>
+                                <th>LẦN KHÁM GẦN NHẤT</th>
+                                <th>SỐ LƯỢT KHÁM</th>
+                                <th>TRẠNG THÁI</th>
+                                <th>THAO TÁC</th>
+                            </tr>
+                        </thead>
+
+                        <!-- JavaScript sẽ tự động đưa dữ liệu API vào đây -->
+                        <tbody id="patientTableBody">
+                            <tr>
+                                <td colspan="6" class="table-empty">
+                                    Đang tải dữ liệu bệnh nhân...
+                                </td>
+                            </tr>
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+                <div id="emptyState" class="table-empty" hidden>
+                    Không tìm thấy bệnh nhân phù hợp.
+                </div>
+
+                <footer class="footer">
+                    <span id="patientFooter">Đang tải dữ liệu...</span>
+                    <span>Hệ thống MediCare v2.4</span>
+                </footer>
+
+            </section>
+
+            <footer class="footer">
+                <span>© 2026 MediCare · Nền tảng quản lý đặt lịch khám</span>
+                <span>Dữ liệu hiển thị theo danh sách bệnh nhân</span>
+            </footer>
+
+        </section>
+    </main>
+</div>
+
+<!-- TOAST -->
+<!-- HỘP THOẠI CHI TIẾT BỆNH NHÂN -->
+<div id="patientModal" class="patient-modal" hidden>
+    <div class="patient-modal-content">
+
+        <!-- HEADER -->
+        <div class="patient-modal-header">
+            <div>
+                <h2>Hồ sơ bệnh nhân</h2>
+                <p>Thông tin cá nhân và lịch sử đặt khám</p>
+            </div>
+
+            <button type="button" id="closePatientModal">
+                ✕ Đóng
+            </button>
+        </div>
+
+        <!-- BODY -->
+        <div class="patient-modal-body">
+
+            <!-- THÔNG TIN TỔNG QUAN -->
+            <div class="patient-profile">
+                <div class="patient-avatar" id="detailAvatar">BN</div>
+
+                <div>
+                    <h2 id="detailName">Tên bệnh nhân</h2>
+                    <p id="detailCode">Mã bệnh nhân</p>
+                    <p id="detailPhone">Số điện thoại</p>
+                    <span id="detailStatus" class="status-pill">
+                        Đang hoạt động
+                    </span>
+                </div>
+            </div>
+
+            <!-- THỐNG KÊ -->
+            <div class="patient-detail-stats">
+                <div class="detail-stat">
+                    <span>Số lượt đặt khám</span>
+                    <strong id="detailVisits">0</strong>
+                </div>
+
+                <div class="detail-stat">
+                    <span>Lần khám gần nhất</span>
+                    <strong id="detailLastVisit">-</strong>
+                </div>
+
+                <div class="detail-stat">
+                    <span>Tuổi</span>
+                    <strong id="detailAge">-</strong>
+                </div>
+            </div>
+
+            <!-- THÔNG TIN CHI TIẾT -->
+            <div class="patient-detail-grid">
+
+                <div class="detail-card">
+                    <h3>Thông tin chung</h3>
+
+                    <p><strong>Họ và tên:</strong>
+                        <span id="detailFullName">-</span>
+                    </p>
+
+                    <p><strong>Mã bệnh nhân:</strong>
+                        <span id="detailFullCode">-</span>
+                    </p>
+
+                    <p><strong>Số điện thoại:</strong>
+                        <span id="detailFullPhone">-</span>
+                    </p>
+
+                    <p><strong>Email:</strong>
+                        <span id="detailEmail">-</span>
+                    </p>
+
+                    <p><strong>Ngày sinh:</strong>
+                        <span id="detailBirthday">-</span>
+                    </p>
+                </div>
+
+                <div class="detail-card">
+                    <h3>Thông tin hồ sơ</h3>
+
+                    <p><strong>Trạng thái:</strong>
+                        <span id="detailFullStatus">-</span>
+                    </p>
+
+                    <p><strong>Số lượt đặt khám:</strong>
+                        <span id="detailFullVisits">0</span>
+                    </p>
+
+                    <p><strong>Lần khám gần nhất:</strong>
+                        <span id="detailFullLastVisit">-</span>
+                    </p>
+
+                    <p><strong>Độ tuổi:</strong>
+                        <span id="detailFullAge">-</span>
+                    </p>
+                </div>
+
+            </div>
+
+            <!-- LỊCH SỬ -->
+            <div class="detail-card patient-history">
+                <h3>Lịch sử đặt khám</h3>
+                <p id="detailHistoryNote">
+                    Thông tin lịch sử đặt khám được tổng hợp từ hệ thống.
+                </p>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<!-- TOAST -->
+<div id="toast" class="toast" role="status"></div>
+<!-- JAVASCRIPT QUẢN LÝ BỆNH NHÂN -->
+<script src="{{ url_for('static', filename='app.js') }}"></script>
+
+<script>
+    // Mở/đóng sidebar trên màn hình nhỏ
+    const mobileMenu = document.getElementById('mobileMenu');
+    const sidebar = document.getElementById('sidebar');
+
+    if (mobileMenu && sidebar) {
+        mobileMenu.addEventListener('click', function () {
+            sidebar.classList.toggle('open');
+        });
+    }
+</script>
+
+<!-- POPUP THEM BENH NHAN -->
+<dialog id="addPatientModal" class="patient-create-modal">
+
+    <form id="addPatientForm">
+
+        <div class="patient-modal-header">
+            <div class="patient-modal-heading">
+                <div class="patient-modal-icon">
+    <svg xmlns="http://www.w3.org/2000/svg"
+         width="26"
+         height="26"
+         viewBox="0 0 24 24"
+         fill="none"
+         stroke="currentColor"
+         stroke-width="2"
+         stroke-linecap="round"
+         stroke-linejoin="round">
+        <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/>
+        <circle cx="9" cy="7" r="4"/>
+        <line x1="19" y1="8" x2="19" y2="14"/>
+        <line x1="16" y1="11" x2="22" y2="11"/>
+    </svg>
+</div>
+
+                <div>
+                    <h2>Thêm bệnh nhân</h2>
+                    <p>Tạo hồ sơ bệnh nhân mới trong hệ thống</p>
+                </div>
+            </div>
+
+            <button type="button"
+        id="closeAddPatientModal"
+        class="patient-modal-close"
+        aria-label="Đóng cửa sổ"
+        title="Đóng">
+
+    <svg xmlns="http://www.w3.org/2000/svg"
+         width="24"
+         height="24"
+         viewBox="0 0 24 24"
+         fill="none"
+         stroke="currentColor"
+         stroke-width="2.5"
+         stroke-linecap="round">
+        <path d="M18 6L6 18"/>
+        <path d="M6 6L18 18"/>
+    </svg>
+
+</button>
+        </div>
+
+        <div class="patient-modal-body">
+
+            <div class="patient-form-grid">
+
+                <div class="patient-form-field">
+                    <label for="newPatientName">
+                        Họ và tên <span>*</span>
+                    </label>
+
+                    <input type="text"
+                           id="newPatientName"
+                           name="name"
+                           maxlength="150"
+                           placeholder="Nhập họ và tên"
+                           required>
+                </div>
+
+                <div class="patient-form-field">
+                    <label for="newPatientPhone">
+                        Số điện thoại <span>*</span>
+                    </label>
+
+                    <input type="tel"
+                           id="newPatientPhone"
+                           name="phone"
+                           maxlength="20"
+                           placeholder="Nhập số điện thoại"
+                           required>
+                </div>
+
+                <div class="patient-form-field">
+                    <label for="newPatientDob">Ngày sinh</label>
+
+                    <input type="date"
+                           id="newPatientDob"
+                           name="dob">
+                </div>
+
+                <div class="patient-form-field">
+                    <label for="newPatientGender">Giới tính</label>
+
+                    <select id="newPatientGender" name="gender">
+                        <option value="">Chọn giới tính</option>
+                        <option value="Nam">Nam</option>
+                        <option value="Nữ">Nữ</option>
+                        <option value="Khác">Khác</option>
+                    </select>
+                </div>
+
+                <div class="patient-form-field patient-full-width">
+                    <label for="newPatientAddress">Địa chỉ</label>
+
+                    <input type="text"
+                           id="newPatientAddress"
+                           name="address"
+                           maxlength="500"
+                           placeholder="Nhập địa chỉ bệnh nhân">
+                </div>
+
+                <div class="patient-form-field patient-full-width">
+                    <label for="newPatientHistory">Tiền sử bệnh</label>
+
+                    <textarea id="newPatientHistory"
+                              name="history"
+                              rows="3"
+                              maxlength="5000"
+                              placeholder="Nhập tiền sử bệnh nếu có..."></textarea>
+                </div>
+
+            </div>
+
+            <div class="patient-form-note">
+                <svg xmlns="http://www.w3.org/2000/svg"
+     width="18"
+     height="18"
+     viewBox="0 0 24 24"
+     fill="none"
+     stroke="currentColor"
+     stroke-width="2"
+     stroke-linecap="round">
+    <circle cx="12" cy="12" r="10"/>
+    <path d="M12 11v5"/>
+    <path d="M12 8h.01"/>
+</svg>
+                <span>
+                    Mã bệnh nhân được tạo tự động.
+                    Không yêu cầu tài khoản đăng nhập.
+                </span>
+            </div>
+
+            <div id="addPatientMessage"
+                 class="patient-form-message"
+                 role="alert"
+                 hidden>
+            </div>
+
+        </div>
+
+        <div class="patient-modal-footer">
+
+            <button type="button"
+                    id="cancelPatientModal"
+                    class="patient-btn-cancel">
+                Hủy bỏ
+            </button>
+
+            <button type="submit"
+                    id="submitPatientBtn"
+                    class="patient-btn-submit">
+                + Thêm bệnh nhân
+            </button>
+
+        </div>
+
+    </form>
+
+</dialog>
+
+<script>
+(function () {
+    const openBtn = document.getElementById('addPatientBtn');
+    const modal = document.getElementById('addPatientModal');
+    const form = document.getElementById('addPatientForm');
+    const closeBtn = document.getElementById('closeAddPatientModal');
+    const cancelBtn = document.getElementById('cancelPatientModal');
+    const submitBtn = document.getElementById('submitPatientBtn');
+    const message = document.getElementById('addPatientMessage');
+    const dobInput = document.getElementById('newPatientDob');
+
+    if (!openBtn || !modal || !form) return;
+
+    let submitting = false;
+
+    // Mo popup
+    openBtn.addEventListener('click', function () {
+        if (submitting || modal.open) return;
+
+        form.reset();
+        message.hidden = true;
+        message.textContent = '';
+
+        const today = new Date();
+
+        dobInput.max = [
+            today.getFullYear(),
+            String(today.getMonth() + 1).padStart(2, '0'),
+            String(today.getDate()).padStart(2, '0')
+        ].join('-');
+
+        modal.showModal();
+
+        window.lucide?.createIcons();
+
+        document.getElementById('newPatientName').focus();
+    });
+
+    // Dong popup
+    function closeModal() {
+        if (submitting) return;
+
+        modal.close();
+        form.reset();
+        message.hidden = true;
+    }
+
+    closeBtn.addEventListener('click', function (event) {
+    event.preventDefault();
+    event.stopPropagation();
+    closeModal();
+});
+    cancelBtn.addEventListener('click', closeModal);
+
+    // Dong khi bam ra ngoai popup
+    modal.addEventListener('click', function (event) {
+        if (event.target === modal) {
+            closeModal();
+        }
+    });
+
+    // Khong dong popup trong luc dang luu
+    modal.addEventListener('cancel', function (event) {
+        if (submitting) {
+            event.preventDefault();
+        }
+    });
+
+    // Hien thi loi
+    function showError(text) {
+        message.textContent = text;
+        message.hidden = false;
+    }
+
+    // Gui du lieu den backend
+    form.addEventListener('submit', async function (event) {
+        event.preventDefault();
+
+        if (submitting) return;
+
+        message.hidden = true;
+
+        const payload = Object.fromEntries(
+            new FormData(form).entries()
+        );
+
+        Object.keys(payload).forEach(function (key) {
+            payload[key] = payload[key].trim();
+        });
+
+        if (!payload.name || !payload.phone) {
+            showError('Vui lòng nhập họ tên và số điện thoại.');
+            return;
+        }
+
+        submitting = true;
+        submitBtn.disabled = true;
+        closeBtn.disabled = true;
+        cancelBtn.disabled = true;
+
+        submitBtn.textContent = 'Đang lưu...';
+
+        try {
+            const response = await fetch('/api/patients/profile', {
+                method: 'POST',
+                credentials: 'same-origin',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify(payload)
+            });
+
+            const data = await response.json();
+
+            if (response.status === 401 ||
+                response.status === 403) {
+
+                showError(
+                    'Phiên đăng nhập không hợp lệ hoặc bạn không có quyền.'
+                );
+
+                return;
+            }
+
+            if (!response.ok || !data.success) {
+                showError(
+                    data.message || 'Không thể thêm bệnh nhân.'
+                );
+
+                return;
+            }
+
+            modal.close();
+
+            alert(
+                'Thêm bệnh nhân thành công!\n' +
+                'Mã bệnh nhân: ' + data.patient.id
+            );
+
+            // Tai lai danh sach tu SQL Server
+            window.location.reload();
+
+        } catch (error) {
+            console.error('Lỗi thêm bệnh nhân:', error);
+
+            showError(
+                'Không xác nhận được kết quả lưu. ' +
+                'Vui lòng kiểm tra danh sách trước khi thử lại.'
+            );
+
+        } finally {
+            submitting = false;
+            submitBtn.disabled = false;
+            closeBtn.disabled = false;
+            cancelBtn.disabled = false;
+
+            submitBtn.textContent = '+ Thêm bệnh nhân';
+        }
+    });
+})();
+</script>
+<script>
+  document.getElementById('topDate').textContent =
+    new Intl.DateTimeFormat('vi-VN', {
+      weekday: 'long',
+      day: '2-digit',
+      month: '2-digit',
+      year: 'numeric',
+      timeZone: 'Asia/Ho_Chi_Minh'
+    }).format(new Date());
+</script>
+</body>
+</html>
