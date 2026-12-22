@@ -1,392 +1,91 @@
 <!DOCTYPE html>
 <html lang="vi">
 <head>
-
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>Hồ sơ bệnh nhân - MediCare</title>
-
-    <link rel="stylesheet" href="common.css">
-    <link rel="stylesheet" href="ho-so.css">
-
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hồ sơ sức khỏe - MediCare</title>
+<link rel="stylesheet" href="common.css">
+<link rel="stylesheet" href="medicare-layout.css">
+<link rel="stylesheet" href="ho-so.css">
+<link rel="stylesheet" href="medicare-chatbot.css">
+<script src="medicare-chatbot.js" defer></script>
+<link rel="stylesheet" href="patient-notifications.css">
+<script src="https://unpkg.com/lucide@latest"></script>
 </head>
-
-<body>
-
-<header class="header">
-
-    <div class="logo">
-        <span>+</span> MediCare
-    </div>
-
-    <nav>
-
-        <a href="trang-chu.html">
-            Trang chủ
-        </a>
-
-        <a href="dat-lich.html">
-            Đặt lịch khám
-        </a>
-
-        <a href="bac-si.html">
-            Bác sĩ
-        </a>
-
-        <a href="ho-so.html" class="active">
-            Hồ sơ
-        </a>
-
-    </nav>
-
-    <div class="auth-buttons">
-
-        <a
-            href="#"
-            class="login-btn"
-            id="logoutBtn"
-        >
-            Đăng xuất
-        </a>
-
-    </div>
-
+<body class="health-page">
+<header class="mc-header">
+  <a class="mc-brand" href="trang-chu-benh-nhan.html"><span class="mc-logo-mark">+</span><span class="mc-brand-copy"><strong>MediCare</strong><small>PHÒNG KHÁM ĐA KHOA</small></span></a>
+  <nav class="mc-nav" aria-label="Điều hướng chính">
+    <a href="trang-chu-benh-nhan.html">Trang chủ</a><a href="dat-lich.html">Đặt lịch khám</a><a href="bac-si.html">Bác sĩ</a><a href="lich-su-kham.html">Lịch hẹn của tôi</a><a class="active" href="ho-so.html">Hồ sơ sức khỏe</a>
+  </nav>
+  <div class="mc-header-right"><button class="mc-bell" type="button" title="Thông báo" aria-label="Thông báo"><i data-lucide="bell"></i></button><div class="auth-buttons" id="headerAccount"><div class="mc-account"><span class="mc-account-avatar" id="headerAvatar">?</span><span class="mc-account-name" id="headerName">Bệnh nhân</span><i data-lucide="chevron-down"></i></div></div></div>
 </header>
+<main class="health-wrap">
+  <section class="health-hero"><div class="hero-icon"><i data-lucide="folder-heart"></i></div><div><span class="eyebrow">CHĂM SÓC SỨC KHỎE CÙNG MEDICARE</span><h1>Hồ sơ sức khỏe</h1><p>Quản lý thông tin cá nhân, lịch sử khám bệnh và đơn thuốc của bạn.</p></div><div class="hero-art" aria-hidden="true"><i data-lucide="clipboard-list"></i><i data-lucide="shield-plus"></i></div></section>
+  <section class="health-card personal-card">
+    <div class="section-heading"><h2><i data-lucide="user-round"></i> Thông tin cá nhân</h2><button class="primary-button" id="editProfileBtn" type="button"><i data-lucide="pencil"></i> Chỉnh sửa hồ sơ</button></div>
+    <div class="personal-layout"><div class="identity"><div class="large-avatar" id="avatar">?</div><h3 id="displayName">Đang tải...</h3><span class="patient-pill"><i data-lucide="user-round"></i> Bệnh nhân</span></div>
+    <div class="personal-details">
+      <div class="detail-item"><i data-lucide="user-round"></i><div><small>Họ và tên</small><strong id="viewName">Chưa cập nhật</strong></div></div>
+      <div class="detail-item"><i data-lucide="calendar-days"></i><div><small>Ngày sinh</small><strong id="viewBirthday">Chưa cập nhật</strong></div></div>
+      <div class="detail-item"><i data-lucide="users-round"></i><div><small>Giới tính</small><strong id="viewGender">Chưa cập nhật</strong></div></div>
+      <div class="detail-item"><i data-lucide="phone"></i><div><small>Số điện thoại</small><strong id="viewPhone">Chưa cập nhật</strong></div></div>
+      <div class="detail-item"><i data-lucide="mail"></i><div><small>Email</small><strong id="viewEmail">Chưa cập nhật</strong></div></div>
+      <div class="detail-item"><i data-lucide="map-pin"></i><div><small>Địa chỉ</small><strong id="viewAddress">Chưa cập nhật</strong></div></div>
+      <div class="detail-item"><i data-lucide="notebook-tabs"></i><div><small>Tiền sử bệnh</small><strong id="viewMedicalHistory">Chưa cập nhật</strong></div></div>
+    </div></div>
+    <div id="profileMessage" class="profile-message" role="status"></div>
+  </section>
+<div class="bottom-grid">
 
-
-<main class="profile-container">
-
-    <div class="profile-title">
-
-        <h1>Hồ sơ bệnh nhân</h1>
-
-        <p>
-            Quản lý tài khoản và thông tin cá nhân
-        </p>
-
-    </div>
-
-
-    <!-- THÔNG TIN TÀI KHOẢN -->
-
-    <section class="profile-section">
-
-        <h2>Thông tin tài khoản</h2>
-
-        <p class="section-description">
-            Quản lý thông tin đăng nhập của bạn.
-        </p>
-
-        <div class="card account-card">
-
-            <div class="profile-header">
-
-                <div class="avatar" id="avatar">
-                    ?
-                </div>
-
-                <div>
-
-                    <h3 id="displayName">
-                        Chưa cập nhật
-                    </h3>
-
-                    <span class="status-badge">
-                        Tài khoản bệnh nhân
-                    </span>
-
-                </div>
-
-            </div>
-
-
-            <hr>
-
-
-            <div class="form-row">
-
-                <div class="form-group">
-
-                    <label>
-                        Tên đăng nhập
-                    </label>
-
-                    <input
-                        type="text"
-                        id="username"
-                        placeholder="Tên đăng nhập"
-                        readonly
-                    >
-
-                </div>
-
-
-                <div class="form-group">
-
-                    <label>
-                        Email
-                    </label>
-
-                    <input
-                        type="email"
-                        id="accountEmail"
-                        placeholder="Chưa cập nhật"
-                    >
-
-                </div>
-
-            </div>
-
-
-            <div class="form-row">
-
-                <div class="form-group">
-
-                    <label>
-                        Mật khẩu
-                    </label>
-
-                    <input
-                        type="password"
-                        id="accountPassword"
-                        placeholder="Nhập mật khẩu mới nếu muốn thay đổi"
-                    >
-
-                </div>
-
-
-                <div class="form-group">
-
-                    <label>
-                        Số điện thoại
-                    </label>
-
-                    <input
-                        type="tel"
-                        id="accountPhone"
-                        placeholder="Chưa cập nhật"
-                    >
-
-                </div>
-
-            </div>
-
-
-            <button
-                class="btn btn-primary"
-                id="updateAccountBtn"
-            >
-                Cập nhật tài khoản
-            </button>
-
-
-            <div
-                id="accountMessage"
-                class="profile-message"
-            ></div>
-
+    <section class="health-card history-card">
+        <div class="section-heading">
+            <h2>
+                <i data-lucide="history"></i>
+                Lịch sử khám bệnh
+            </h2>
+            <a href="lich-su-kham.html">
+                Xem tất cả
+                <i data-lucide="arrow-right"></i>
+            </a>
         </div>
 
+        <div id="medicalHistoryList" class="history-list">
+            <p class="muted">Đang tải lịch sử khám bệnh...</p>
+        </div>
     </section>
 
-
-    <!-- HỒ SƠ BỆNH NHÂN -->
-
-    <section class="profile-section">
-
-        <h2>Thông tin bệnh nhân</h2>
-
-        <p class="section-description">
-            Cập nhật thông tin cá nhân để sử dụng khi đặt lịch khám.
-        </p>
-
-
-        <div class="card">
-
-            <div class="form-row">
-
-                <div class="form-group">
-
-                    <label for="patientName">
-                        Họ và tên
-                    </label>
-
-                    <input
-                        type="text"
-                        id="patientName"
-                        placeholder="Nhập họ và tên"
-                    >
-
-                </div>
-
-
-                <div class="form-group">
-
-                    <label for="patientBirthday">
-                        Ngày sinh
-                    </label>
-
-                    <input
-                        type="date"
-                        id="patientBirthday"
-                    >
-
-                </div>
-
-            </div>
-
-
-            <div class="form-row">
-
-                <div class="form-group">
-
-                    <label for="gender">
-                        Giới tính
-                    </label>
-
-                    <select id="gender">
-
-                        <option value="">
-                            Chọn giới tính
-                        </option>
-
-                        <option value="Nam">
-                            Nam
-                        </option>
-
-                        <option value="Nữ">
-                            Nữ
-                        </option>
-
-                        <option value="Khác">
-                            Khác
-                        </option>
-
-                    </select>
-
-                </div>
-
-
-                <div class="form-group">
-
-                    <label for="patientPhone">
-                        Số điện thoại
-                    </label>
-
-                    <input
-                        type="tel"
-                        id="patientPhone"
-                        placeholder="Nhập số điện thoại"
-                    >
-
-                </div>
-
-            </div>
-
-
-            <div class="form-group">
-
-                <label for="address">
-                    Địa chỉ
-                </label>
-
-                <input
-                    type="text"
-                    id="address"
-                    placeholder="Nhập địa chỉ"
-                >
-
-            </div>
-
-
-            <div class="form-group">
-
-                <label for="medicalHistory">
-                    Tiền sử bệnh
-                </label>
-
-                <textarea
-                    id="medicalHistory"
-                    rows="4"
-                    placeholder="Nhập thông tin tiền sử bệnh nếu có..."
-                ></textarea>
-
-            </div>
-
-
-            <button
-                class="btn btn-primary"
-                id="updateProfileBtn"
-            >
-                Cập nhật hồ sơ
-            </button>
-
-
-            <div
-                id="profileMessage"
-                class="profile-message"
-            ></div>
-
+    <section class="health-card prescription-card">
+        <div class="section-heading">
+            <h2>
+                <i data-lucide="pill"></i>
+                Đơn thuốc
+            </h2>
         </div>
 
+        <div id="prescriptionList" class="prescription-list">
+            <p class="muted">Đang tải đơn thuốc...</p>
+        </div>
     </section>
 
+</div>  
+  </div>
+  <section id="editPanel" class="health-card edit-panel" hidden>
+    <div class="section-heading"><h2><i data-lucide="pencil"></i> Chỉnh sửa hồ sơ</h2><button type="button" class="text-button" id="closeEditBtn">Đóng <i data-lucide="x"></i></button></div>
+    <p class="note">Thông tin hồ sơ được lưu trực tiếp vào hệ thống MediCare và đồng bộ với tài khoản của bạn.</p>
+    <div class="edit-grid">
+      <label>Họ và tên<input id="patientName" type="text" autocomplete="name"></label>
+      <label>Ngày sinh<input id="patientBirthday" type="date"></label>
+      <label>Giới tính<select id="gender"><option value="">Chọn giới tính</option><option>Nam</option><option>Nữ</option><option>Khác</option></select></label>
+      <label>Số điện thoại<input id="patientPhone" type="tel" readonly></label>
+      <label class="full-width">Địa chỉ<input id="address" type="text"></label>
+      <label class="full-width">Tiền sử bệnh<textarea id="medicalHistory" rows="3" placeholder="Nhập tiền sử bệnh (nếu có)"></textarea></label>
+    </div><button type="button" id="updateProfileBtn" class="primary-button">Lưu hồ sơ</button><div id="profileEditMessage" class="profile-message" role="status"></div>
+    <div class="account-section"><h3>Thông tin tài khoản</h3><div class="edit-grid"><label>Tên đăng nhập<input id="username" readonly></label><label>Email<input id="accountEmail" type="email" readonly></label><label>Số điện thoại tài khoản<input id="accountPhone" type="tel" readonly></label><label>Mật khẩu mới<input id="accountPassword" type="password" placeholder="Chưa hỗ trợ thay đổi qua giao diện này" disabled></label></div><button type="button" id="updateAccountBtn" class="secondary-button" disabled>Chưa hỗ trợ cập nhật tài khoản</button><div id="accountMessage" class="profile-message" role="status"></div></div>
+  </section>
+  <div class="logout-row"><a href="#" id="logoutBtn">Đăng xuất tài khoản <i data-lucide="log-out"></i></a></div>
 </main>
-
-
-<footer class="footer">
-
-    <div class="footer-content">
-
-        <div>
-
-            <h3>MediCare</h3>
-
-            <p>
-                Hệ thống đặt lịch khám bệnh trực tuyến
-                nhanh chóng và tiện lợi.
-            </p>
-
-        </div>
-
-
-        <div>
-
-            <h3>Liên kết</h3>
-
-            <a href="trang-chu.html">
-                Trang chủ
-            </a>
-
-            <a href="dat-lich.html">
-                Đặt lịch khám
-            </a>
-
-            <a href="bac-si.html">
-                Bác sĩ
-            </a>
-
-        </div>
-
-
-        <div>
-
-            <h3>Hỗ trợ</h3>
-
-            <p>Hotline: 1900 0000</p>
-
-            <p>Email: support@medicare.vn</p>
-
-        </div>
-
-    </div>
-
-</footer>
-
-
+<script src="patient-auth.js"></script>
 <script src="ho-so.js"></script>
 <script src="tai-khoan.js"></script>
-
-</body>
-</html>
+<script src="patient-notifications.js"></script>
+</body></html>

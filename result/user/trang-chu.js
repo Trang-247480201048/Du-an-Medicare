@@ -1,197 +1,146 @@
-document.addEventListener("DOMContentLoaded", function () {
 
-    /* =========================
-       1. NÚT ĐẶT LỊCH KHÁM
-    ========================= */
+'use strict';
 
-    const bookingButtons = document.querySelectorAll(
-        ".hero-actions a, .booking-btn, .specialty-card a"
-    );
+document.addEventListener('DOMContentLoaded', async function () {
 
-    bookingButtons.forEach(function (button) {
-        const text = button.textContent.trim().toLowerCase();
+    // ==========================================
+    // 1. CẤU HÌNH
+    // ==========================================
 
-        if (text.includes("đặt lịch") || text.includes("khám ngay")) {
-            button.addEventListener("click", function (event) {
-                const href = button.getAttribute("href");
+    const HOME_URL = 'trang-chu.html';
+    const REGISTER_URL = 'dang-ky.html';
+    const LOGIN_URL = 'dang-nhap.html';
+    const BOOKING_URL = 'dat-lich.html';
+    const DOCTOR_URL = 'bac-si.html';
 
-                if (!href || href === "#") {
-                    event.preventDefault();
-                    window.location.href = "dat-lich.html";
-                }
-            });
-        }
-    });
+    const ACCOUNT_KEYS = [
+        'medicareUser',
+        'medicareLogin',
+        'medicareUserInfo',
+        'medicarePatient',
+        'currentUser',
+        'user'
+    ];
 
+    const authButtons =
+        document.querySelector('.auth-buttons');
 
-    /* =========================
-       2. NÚT XEM BÁC SĨ
-    ========================= */
+    const navigation =
+        document.querySelector('.mc-nav');
 
-    const doctorButtons = document.querySelectorAll(
-        ".hero-actions a, .doctor-btn"
-    );
+    // ==========================================
+    // 2. KIỂM TRA ĐĂNG NHẬP
+    // ==========================================
+let verifiedUser = null;
 
-    doctorButtons.forEach(function (button) {
-        const text = button.textContent.trim().toLowerCase();
+function isLoggedIn() {
+    return verifiedUser !== null;
+}
 
-        if (text.includes("bác sĩ")) {
-            button.addEventListener("click", function (event) {
-                const href = button.getAttribute("href");
+function getPatientAccount() {
+    if (!verifiedUser) return null;
 
-                if (!href || href === "#") {
-                    event.preventDefault();
-                    window.location.href = "bac-si.html";
-                }
-            });
-        }
-    });
+    return {
+        name: String(
+            verifiedUser.fullname ||
+            verifiedUser.full_name ||
+            verifiedUser.fullName ||
+            verifiedUser.hoTen ||
+            verifiedUser.name ||
+            'Bệnh nhân'
+        ).trim() || 'Bệnh nhân',
 
+        phone: verifiedUser.phone || ''
+    };
+}
 
-    /* =========================
-       3. CHỌN CHUYÊN KHOA
-    ========================= */
-
-    const specialtyCards = document.querySelectorAll(".specialty-card");
-
-    specialtyCards.forEach(function (card) {
-        card.style.cursor = "pointer";
-
-        card.addEventListener("click", function (event) {
-
-            // Nếu người dùng nhấn vào liên kết bên trong thẻ,
-            // không xử lý chuyển trang hai lần.
-            if (event.target.closest("a")) {
-                return;
-            }
-
-            const title = card.querySelector(
-                "h3, h2, .specialty-name"
-            );
-
-            if (title) {
-                localStorage.setItem(
-                    "selectedSpecialty",
-                    title.textContent.trim()
-                );
-            }
-
-            window.location.href = "dat-lich.html";
-        });
-    });
-
-
-    /* =========================
-       4. LẤY THÔNG TIN BỆNH NHÂN
-    ========================= */
-
-    const authButtons = document.querySelector(".auth-buttons");
-
-    function getPatientAccount() {
-
-        if (localStorage.getItem("medicareLoggedIn") !== "true") {
-            return null;
-        }
-
-        // Các khóa lưu thông tin tài khoản.
-        const possibleKeys = [
-            "medicareUser",
-            "medicareLogin",
-            "medicareUserInfo",
-            "medicarePatient",
-            "currentUser",
-            "user"
-        ];
-
-        for (const key of possibleKeys) {
-
-            const savedData = localStorage.getItem(key);
-
-            if (!savedData) {
-                continue;
-            }
-
-            try {
-                const parsed = JSON.parse(savedData);
-
-                if (!parsed || typeof parsed !== "object") {
-                    continue;
-                }
-
-                // Một số hệ thống lưu thông tin trong thuộc tính user.
-                const userData =
-                    parsed.user && typeof parsed.user === "object"
-                        ? parsed.user
-                        : parsed;
-
-                const name =
-                    userData.fullname ||
-                    userData.full_name ||
-                    userData.fullName ||
-                    userData.ho_ten ||
-                    userData.hoTen ||
-                    userData.name ||
-                    "";
-
-                const phone =
-                    userData.phone ||
-                    userData.so_dien_thoai ||
-                    userData.soDienThoai ||
-                    "";
-
-                if (String(name).trim()) {
-                    return {
-                        name: String(name).trim(),
-                        phone: String(phone).trim()
-                    };
-                }
-
-            } catch (error) {
-                // Bỏ qua dữ liệu không đúng định dạng JSON.
-            }
-        }
-
-        return null;
-    }
-
-
-    /* =========================
-       5. TẠO CHỮ VIẾT TẮT AVATAR
-    ========================= */
-
-    function getInitials(name) {
-
-        const words = name.trim().split(/\s+/);
-
-        if (words.length === 1) {
-            return words[0].substring(0, 2).toUpperCase();
-        }
-
-        // Ví dụ: Nguyễn Nhật Linh -> NL.
-        return (
-            words[0].charAt(0) +
-            words[words.length - 1].charAt(0)
-        ).toUpperCase();
-    }
-
-
-    /* =========================
-       6. TRÁNH CHÈN HTML TỪ DỮ LIỆU NGƯỜI DÙNG
-    ========================= */
+    // ==========================================
+    // 3. HÀM HỖ TRỢ
+    // ==========================================
 
     function escapeHTML(value) {
 
-        const element = document.createElement("span");
+        const element =
+            document.createElement('span');
 
         element.textContent = String(value);
 
         return element.innerHTML;
     }
 
+    function getInitials(name) {
 
-    /* =========================
-       7. HIỂN THỊ TÀI KHOẢN TRÊN HEADER
-    ========================= */
+        const words = name.trim().split(/\s+/);
+
+        if (words.length === 1) {
+            return words[0]
+                .substring(0, 2)
+                .toUpperCase();
+        }
+
+        return (
+            words[0].charAt(0) +
+            words[words.length - 1].charAt(0)
+        ).toUpperCase();
+    }
+
+    function goToProtectedPage(url) {
+
+        if (!isLoggedIn()) {
+            window.location.href = REGISTER_URL;
+            return;
+        }
+
+        window.location.href = url;
+    }
+
+    // ==========================================
+    // 4. HIỂN THỊ MENU THEO ĐĂNG NHẬP
+    // ==========================================
+
+
+function renderNavigation() {
+
+    if (!navigation) {
+        return;
+    }
+
+    if (!isLoggedIn()) {
+        // Chưa đăng nhập: Ẩn toàn bộ menu.
+        navigation.style.display = 'none';
+        return;
+    }
+
+    // Đã đăng nhập: Hiển thị menu đầy đủ.
+    navigation.innerHTML = `
+        <a href="${HOME_URL}" class="active">
+            Trang chủ
+        </a>
+
+        <a href="${BOOKING_URL}">
+            Đặt lịch khám
+        </a>
+
+        <a href="${DOCTOR_URL}">
+            Bác sĩ
+        </a>
+
+        <a href="lich-su-kham.html">
+            Lịch hẹn của tôi
+        </a>
+
+        <a href="ho-so.html">
+            Hồ sơ sức khỏe
+        </a>
+    `;
+
+    navigation.style.removeProperty('display');
+}
+
+
+    // ==========================================
+    // 5. HIỂN THỊ TÀI KHOẢN
+    // ==========================================
 
     function renderAccount() {
 
@@ -199,17 +148,16 @@ document.addEventListener("DOMContentLoaded", function () {
             return;
         }
 
-        const patient = getPatientAccount();
-
-        // Trường hợp chưa đăng nhập hoặc chưa có tên.
-        if (!patient) {
+        if (!isLoggedIn()) {
 
             authButtons.innerHTML = `
-                <a href="dang-nhap.html" class="login-btn">
+                <a href="${LOGIN_URL}"
+                   class="login-btn">
                     Đăng nhập
                 </a>
 
-                <a href="dang-ky.html" class="register-btn">
+                <a href="${REGISTER_URL}"
+                   class="register-btn">
                     Đăng ký
                 </a>
             `;
@@ -217,11 +165,19 @@ document.addEventListener("DOMContentLoaded", function () {
             return;
         }
 
-        const initials = getInitials(patient.name);
+        const patient = getPatientAccount();
 
-        // ĐÃ SỬA: Thêm dấu đóng backtick (`) và dấu ngoặc nhọn kết thúc chuỗi HTML ở đây
+        const displayName = patient
+            ? patient.name
+            : 'Bệnh nhân';
+
+        const initials = patient
+            ? getInitials(patient.name)
+            : 'BN';
+
         authButtons.innerHTML = `
-            <div class="patient-account" id="patientAccount">
+            <div class="patient-account"
+                 id="patientAccount">
 
                 <button
                     type="button"
@@ -230,13 +186,15 @@ document.addEventListener("DOMContentLoaded", function () {
                     aria-expanded="false"
                     aria-controls="patientDropdown"
                 >
+
                     <span class="patient-avatar">
                         ${escapeHTML(initials)}
                     </span>
 
                     <span class="patient-account-info">
+
                         <span class="patient-account-name">
-                            ${escapeHTML(patient.name)}
+                            ${escapeHTML(displayName)}
                         </span>
 
                     </span>
@@ -247,6 +205,7 @@ document.addEventListener("DOMContentLoaded", function () {
                     class="patient-dropdown hidden"
                     id="patientDropdown"
                 >
+
                     <a href="ho-so.html">
                         Thông tin hồ sơ
                     </a>
@@ -255,96 +214,256 @@ document.addEventListener("DOMContentLoaded", function () {
                         Lịch sử khám bệnh
                     </a>
 
-                    <button type="button" id="patientLogout">
+                    <button
+                        type="button"
+                        id="patientLogout">
                         Đăng xuất
                     </button>
+
                 </div>
 
             </div>
-        `; 
+        `;
+
+        setupAccountDropdown();
+    }
+
+    // ==========================================
+    // 6. MENU TÀI KHOẢN
+    // ==========================================
+
+    function setupAccountDropdown() {
 
         const toggle = document.getElementById(
-            "patientAccountToggle"
+            'patientAccountToggle'
         );
 
         const dropdown = document.getElementById(
-            "patientDropdown"
+            'patientDropdown'
         );
 
         const account = document.getElementById(
-            "patientAccount"
+            'patientAccount'
         );
 
         const logoutButton = document.getElementById(
-            "patientLogout"
+            'patientLogout'
         );
 
+        if (!toggle || !dropdown) {
+            return;
+        }
 
-        // Mở hoặc đóng menu tài khoản.
-        toggle.addEventListener("click", function () {
+        toggle.addEventListener('click', function () {
 
-            const isOpen = !dropdown.classList.contains("hidden");
+            const isOpen =
+                !dropdown.classList.contains('hidden');
 
-            dropdown.classList.toggle("hidden", isOpen);
+            dropdown.classList.toggle(
+                'hidden',
+                isOpen
+            );
 
             toggle.setAttribute(
-                "aria-expanded",
+                'aria-expanded',
                 String(!isOpen)
             );
         });
 
+        document.addEventListener('click', function (event) {
 
-        // Nhấn ra ngoài thì đóng menu.
-        document.addEventListener("click", function (event) {
+            if (
+                account &&
+                !account.contains(event.target)
+            ) {
 
-            if (account && !account.contains(event.target)) {
+                dropdown.classList.add('hidden');
 
-                dropdown.classList.add("hidden");
-
-                toggle.setAttribute("aria-expanded", "false");
+                toggle.setAttribute(
+                    'aria-expanded',
+                    'false'
+                );
             }
         });
+        if (logoutButton) {
+            logoutButton.addEventListener('click', async function () {
+                if (!confirm('Bạn có chắc chắn muốn đăng xuất?')) {
+                    return;
+                }
 
+            logoutButton.disabled = true;
 
-        /* =========================
-           8. ĐĂNG XUẤT
-        ========================= */
-
-        logoutButton.addEventListener("click", function () {
-
-            const confirmed = confirm(
-                "Bạn có chắc chắn muốn đăng xuất?"
-            );
-
-            if (!confirmed) {
-                return;
+            try {
+                await PatientAuth.logout();
+            } catch (error) {
+                console.error('Lỗi đăng xuất:', error);
+                alert('Không thể đăng xuất. Vui lòng thử lại.');
+            } finally {
+                logoutButton.disabled = false;
             }
+        });
+    }
+}
 
-            // Xóa trạng thái đăng nhập.
-            localStorage.removeItem("medicareLoggedIn");
+    // ==========================================
+    // 7. XỬ LÝ NÚT ĐẶT LỊCH / TÌM BÁC SĨ
+    // ==========================================
 
-            // Xóa các khóa thông tin tài khoản.
-            [
-                "medicareUser",
-                "medicareLogin",
-                "medicareUserInfo",
-                "medicarePatient",
-                "currentUser",
-                "user"
-            ].forEach(function (key) {
-                localStorage.removeItem(key);
-            });
+    function setupProtectedLinks() {
 
-            // Không xóa lịch sử đặt khám hoặc lịch mới nhất.
-            window.location.href = "trang-chu.html";
+        // Các liên kết tới chức năng cần đăng nhập.
+        const protectedPages = [
+            'dat-lich.html',
+            'bac-si.html',
+            'ho-so.html',
+            'lich-su-kham.html'
+        ];
+
+        document.querySelectorAll('a[href]').forEach(
+            function (link) {
+
+                const href = link.getAttribute('href');
+
+                if (!href) {
+                    return;
+                }
+
+                const page = href
+                    .split('?')[0]
+                    .split('#')[0]
+                    .split('/')
+                    .pop()
+                    .toLowerCase();
+
+                if (!protectedPages.includes(page)) {
+                    return;
+                }
+
+                link.addEventListener(
+                    'click',
+                    function (event) {
+
+                        if (!isLoggedIn()) {
+
+                            event.preventDefault();
+
+                            window.location.href =
+                                REGISTER_URL;
+                        }
+                    }
+                );
+            }
+        );
+    }
+
+    // ==========================================
+    // 8. XỬ LÝ CHỌN CHUYÊN KHOA
+    // ==========================================
+
+    function setupSpecialtyCards() {
+
+        const cards = document.querySelectorAll(
+            '.specialty-card'
+        );
+
+        cards.forEach(function (card) {
+
+            card.style.cursor = 'pointer';
+
+            card.addEventListener(
+                'click',
+                function (event) {
+
+                    // Tránh xử lý hai lần nếu có link.
+                    if (event.target.closest('a')) {
+                        return;
+                    }
+
+                    if (!isLoggedIn()) {
+
+                        // Chưa đăng nhập:
+                        // Không chuyển sang trang đặt lịch.
+                        window.location.href =
+                            REGISTER_URL;
+
+                        return;
+                    }
+
+                    const title = card.querySelector(
+                        'h3, h2, .specialty-name'
+                    );
+
+                    if (title) {
+
+                        localStorage.setItem(
+                            'selectedSpecialty',
+                            title.textContent.trim()
+                        );
+                    }
+
+                    goToProtectedPage(BOOKING_URL);
+                }
+            );
         });
     }
 
+    // ==========================================
+    // 9. NÚT ĐẶT LỊCH KHÔNG CÓ LINK
+    // ==========================================
 
-    /* =========================
-       9. KHỞI TẠO
-    ========================= */
+    function setupBookingButtons() {
 
-    renderAccount();
+        const buttons = document.querySelectorAll(
+            '.booking-btn, .doctor-btn'
+        );
+
+        buttons.forEach(function (button) {
+
+            button.addEventListener(
+                'click',
+                function (event) {
+
+                    // Link có href hợp lệ đã được
+                    // xử lý tại setupProtectedLinks().
+                    if (
+                        button.tagName === 'A' &&
+                        button.getAttribute('href') &&
+                        button.getAttribute('href') !== '#'
+                    ) {
+                        return;
+                    }
+
+                    event.preventDefault();
+
+                    if (
+                        button.classList.contains(
+                            'doctor-btn'
+                        )
+                    ) {
+                        goToProtectedPage(DOCTOR_URL);
+                    } else {
+                        goToProtectedPage(BOOKING_URL);
+                    }
+                }
+            );
+        });
+    }
+
+    // ==========================================
+    // 10. KHỞI TẠO
+    // ==========================================
+
+try {
+    verifiedUser = await PatientAuth.check();
+} catch (error) {
+    console.error('Lỗi kiểm tra đăng nhập:', error);
+    verifiedUser = null;
+}
+
+renderNavigation();
+renderAccount();
+setupProtectedLinks();
+setupSpecialtyCards();
+setupBookingButtons();
 
 });

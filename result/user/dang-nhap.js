@@ -1,6 +1,7 @@
 
 document.addEventListener("DOMContentLoaded", function () {
-    const API_BASE = "http://127.0.0.1:5000/api";
+
+    const API_BASE = "/api";
 
     const loginForm = document.getElementById("loginForm");
     const usernameInput = document.getElementById("username");
@@ -112,18 +113,21 @@ document.addEventListener("DOMContentLoaded", function () {
             try {
                 result = await response.json();
             } catch (error) {
-                throw new Error("Backend không trả về JSON hợp lệ.");
+                throw new Error(
+                    "Backend không trả về JSON hợp lệ."
+                );
             }
 
             if (!response.ok || !result.success) {
                 showMessage(
-                    result.message || "Đăng nhập không thành công.",
+                    result.message ||
+                    "Đăng nhập không thành công.",
                     "error"
                 );
                 return;
             }
 
-            // Lấy thông tin do backend trả về.
+            // Lấy thông tin do backend trả về
             const user = result.user || {};
 
             const patient = {
@@ -136,21 +140,20 @@ document.addEventListener("DOMContentLoaded", function () {
                 username: username
             };
 
-            /*
-             * Đồng bộ khóa đăng nhập cho trang chủ và các trang khác.
-             * Không thay đổi API hoặc dữ liệu trong SQL Server.
-             */
+            // Giữ nguyên các khóa đăng nhập
             localStorage.setItem("medicareLoggedIn", "true");
+
             localStorage.setItem(
                 "medicareUser",
                 JSON.stringify(patient)
             );
+
             localStorage.setItem(
                 "medicareLogin",
                 JSON.stringify(patient)
             );
 
-            // Chỉ dùng để điền lại tên đăng nhập khi người dùng chọn ghi nhớ.
+            // Ghi nhớ tên đăng nhập nếu được chọn
             if (rememberCheckbox && rememberCheckbox.checked) {
                 localStorage.setItem(
                     "medicareRememberedLogin",
@@ -159,7 +162,9 @@ document.addEventListener("DOMContentLoaded", function () {
                     })
                 );
             } else {
-                localStorage.removeItem("medicareRememberedLogin");
+                localStorage.removeItem(
+                    "medicareRememberedLogin"
+                );
             }
 
             showMessage(
@@ -167,8 +172,9 @@ document.addEventListener("DOMContentLoaded", function () {
                 "success"
             );
 
+            // CHỈ ĐỔI TRANG ĐÍCH SAU ĐĂNG NHẬP
             setTimeout(function () {
-                window.location.href = "trang-chu.html";
+            window.location.href = "trang-chu-benh-nhan.html";
             }, 800);
 
         } catch (error) {
@@ -179,8 +185,11 @@ document.addEventListener("DOMContentLoaded", function () {
                 "Không thể kết nối backend. Hãy kiểm tra Flask và kết nối mạng.",
                 "error"
             );
+
         } finally {
-            if (submitButton) submitButton.disabled = false;
+            if (submitButton) {
+                submitButton.disabled = false;
+            }
         }
     });
 
@@ -195,34 +204,41 @@ document.addEventListener("DOMContentLoaded", function () {
     });
 
     if (forgotPassword) {
-        forgotPassword.addEventListener("click", function (event) {
-            event.preventDefault();
-            clearErrors();
+        forgotPassword.addEventListener(
+            "click",
+            function (event) {
+                event.preventDefault();
+                clearErrors();
 
-            const username = usernameInput.value.trim();
+                const username = usernameInput.value.trim();
 
-            if (!username) {
+                if (!username) {
+                    showMessage(
+                        "Vui lòng nhập email hoặc số điện thoại trước.",
+                        "error"
+                    );
+                    usernameInput.focus();
+                    return;
+                }
+
+                if (
+                    !isValidEmail(username) &&
+                    !isValidPhone(username)
+                ) {
+                    showMessage(
+                        "Email hoặc số điện thoại chưa đúng định dạng.",
+                        "error"
+                    );
+                    usernameInput.focus();
+                    return;
+                }
+
                 showMessage(
-                    "Vui lòng nhập email hoặc số điện thoại trước.",
+                    "Chức năng khôi phục mật khẩu chưa được triển khai.",
                     "error"
                 );
-                usernameInput.focus();
-                return;
             }
-
-            if (!isValidEmail(username) && !isValidPhone(username)) {
-                showMessage(
-                    "Email hoặc số điện thoại chưa đúng định dạng.",
-                    "error"
-                );
-                usernameInput.focus();
-                return;
-            }
-
-            showMessage(
-                "Chức năng khôi phục mật khẩu chưa được triển khai.",
-                "error"
-            );
-        });
+        );
     }
+
 });

@@ -1,0 +1,103 @@
+@import url('https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap');
+/* Chỉ áp dụng cho trang chủ công khai. Không sửa common.css hay backend. */
+.medicare-public{--teal:#0f8f80;--teal-d:#0b6f63;--teal-l:#e3f4f1;--bg:#f2f7f7;--ink:#14282b;--mut:#7a8f92;--line:#e3ecec;--r:16px;background:var(--bg);color:var(--ink);font-family:'Be Vietnam Pro',system-ui,sans-serif;font-size:13px;margin:0}
+.medicare-public *{box-sizing:border-box}.medicare-public a{text-decoration:none}.medicare-public .mc-header{position:sticky;top:0;z-index:40;background:#fff;border-bottom:1px solid var(--line);box-shadow:0 2px 12px rgba(20,40,43,.025);height:80px;padding:0 max(28px,calc((100vw - 1370px)/2));display:flex;align-items:center;justify-content:space-between;gap:24px;max-width:none;margin:0}
+.medicare-public .mc-brand{display:flex;align-items:center;gap:12px;flex-shrink:0;color:var(--teal-d);background:none;padding:0;font-size:initial}.medicare-public .mc-brand-mark{height:52px;width:52px;display:grid;place-items:center;background:var(--teal-l);border-radius:14px;color:var(--teal);font-size:44px;font-weight:500;line-height:1}.mc-brand-text{display:flex;flex-direction:column;gap:2px}.mc-brand-text strong{font-size:25px;letter-spacing:-.9px;line-height:1.2}.mc-brand-text small{font-size:9px;letter-spacing:.8px;color:var(--teal);font-weight:700}
+.medicare-public .mc-nav{display:flex;align-items:center;gap:6px;flex-wrap:nowrap}.medicare-public .mc-nav a{font-size:13px;color:#455e61;padding:12px 15px;border-radius:10px;white-space:nowrap;font-weight:500}.medicare-public .mc-nav a:hover,.medicare-public .mc-nav a.active{background:var(--teal-l);color:var(--teal-d)}
+.medicare-public .auth-buttons{display:flex;gap:9px;align-items:center;flex-shrink:0}.medicare-public .login-btn,.medicare-public .register-btn{font-size:12px;font-weight:600;padding:11px 15px;border-radius:10px;border:1px solid var(--teal);white-space:nowrap;background:#fff;color:var(--teal-d)}.medicare-public .register-btn{background:var(--teal);color:#fff}.medicare-public .register-btn:hover{background:var(--teal-d)}
+.medicare-public .mc-container{max-width:1370px;width:calc(100% - 64px);padding:0;margin:0 auto}.medicare-public .mc-hero{margin:35px 0 0;display:grid;grid-template-columns:1.07fr .93fr;align-items:stretch;gap:0;min-height:445px;border:1px solid #d5ebea;border-radius:24px;overflow:hidden;background:linear-gradient(112deg,#fff 0%,#f5fbfa 42%,#dff5f2 100%);box-shadow:0 8px 28px rgba(20,40,43,.035)}.mc-hero-copy{padding:68px 32px 54px 64px;position:relative;z-index:2}.mc-eyebrow,.mc-kicker{font-size:10px;letter-spacing:1.4px;font-weight:700;color:var(--teal-d)}.mc-eyebrow{display:flex;align-items:center;gap:9px}.mc-pulse{height:8px;width:8px;background:var(--teal);border-radius:50%;box-shadow:0 0 0 5px var(--teal-l)}.medicare-public .mc-hero h1{font-size:clamp(30px,3.2vw,49px);line-height:1.24;letter-spacing:-1.5px;font-weight:700;margin:25px 0 20px;max-width:670px;color:var(--ink)}.mc-hero h1 span{color:var(--teal-d)}.medicare-public .mc-hero p{color:#587175;font-size:14px;line-height:1.9;max-width:570px;margin:0 0 29px}.medicare-public .hero-actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.medicare-public .btn{display:inline-flex;align-items:center;justify-content:center;gap:11px;padding:14px 20px;font-size:13px;font-weight:600;border-radius:11px;transition:transform .15s,background .15s}.medicare-public .mc-btn-primary{background:var(--teal);color:#fff;border:1px solid var(--teal)}.medicare-public .mc-btn-primary:hover{background:var(--teal-d);transform:translateY(-2px)}.medicare-public .mc-btn-secondary{background:#fff;color:var(--teal-d);border:1px solid #8ccdc5}.medicare-public .mc-btn-secondary:hover{background:var(--teal-l)}.mc-hero-note{color:#648080;font-size:11px;margin-top:24px}.mc-hero-note>span:first-child{color:var(--teal)}.mc-separator{margin:0 8px}
+.mc-hero-art{position:relative;min-height:445px;overflow:hidden}.mc-art-circle{position:absolute;width:460px;height:460px;border-radius:50%;background:linear-gradient(145deg,#c5eeea,#7acdc4);right:-35px;top:46px;opacity:.75}.mc-art-cross{position:absolute;color:#fff;font-size:68px;font-weight:700;opacity:.5}.mc-cross-one{top:55px;right:70px}.mc-cross-two{bottom:80px;left:28px;font-size:42px}.mc-doctor-illustration{position:absolute;width:270px;height:365px;bottom:0;left:50%;transform:translateX(-48%)}.mc-hair{position:absolute;left:79px;top:18px;width:118px;height:150px;background:#314d53;border-radius:70px 70px 42px 42px;box-shadow:12px 8px 0 #47676a}.mc-face{position:absolute;left:93px;top:45px;width:90px;height:113px;background:#f1bd9f;border-radius:44% 44% 47% 47%;z-index:2}.mc-face:before{content:'•   •';white-space:pre;position:absolute;top:37px;left:21px;font-size:18px;color:#314d53}.mc-face:after{content:'⌣';position:absolute;top:60px;left:40px;color:#b16d64;font-size:20px}.mc-neck{position:absolute;left:120px;top:139px;width:38px;height:38px;background:#e6a989;z-index:1}.mc-coat{position:absolute;left:23px;bottom:-26px;width:228px;height:239px;background:#fff;border-radius:90px 90px 10px 10px;box-shadow:inset -22px 0 0 #e5f3f2,0 12px 25px rgba(20,40,43,.08)}.mc-coat:before,.mc-coat:after{content:'';position:absolute;top:32px;width:65px;height:110px;background:#eef8f7;clip-path:polygon(0 0,100% 40%,55% 100%)}.mc-coat:before{left:52px}.mc-coat:after{right:45px;transform:scaleX(-1)}.mc-shirt{position:absolute;bottom:35px;left:108px;width:60px;height:160px;background:#0f8f80;clip-path:polygon(0 0,100% 0,68% 100%,32% 100%)}.mc-stethoscope{position:absolute;top:170px;left:97px;width:84px;height:100px;border:5px solid #486e76;border-top:0;border-radius:0 0 55px 55px;z-index:3}.mc-stethoscope:after{content:'';position:absolute;bottom:-9px;right:-10px;width:20px;height:20px;border-radius:50%;background:#537d82;border:4px solid #d4e6e6}.mc-clipboard{position:absolute;bottom:3px;right:-15px;width:125px;height:156px;background:#117e79;border:7px solid #0b6f63;border-radius:12px;transform:rotate(-11deg);z-index:4;display:flex;flex-direction:column;gap:15px;padding:22px}.mc-clipboard span{color:#fff;text-align:center;font-size:25px}.mc-clipboard i{height:4px;background:#9de3da;border-radius:5px}.mc-art-floating{position:absolute;right:22px;bottom:32px;z-index:5;background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:0 12px 35px rgba(20,40,43,.1);display:flex;align-items:center;gap:10px;padding:12px}.mc-art-floating>span{width:34px;height:34px;border-radius:10px;background:var(--teal-l);color:var(--teal);display:grid;place-items:center;font-size:20px}.mc-art-floating strong,.mc-art-floating small{display:block}.mc-art-floating strong{font-size:11px}.mc-art-floating small{font-size:9px;color:var(--mut);margin-top:4px}
+.mc-benefits{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));background:#fff;border:1px solid var(--line);border-radius:16px;margin:-24px 25px 0;position:relative;z-index:3;padding:20px 8px;box-shadow:0 9px 25px rgba(20,40,43,.045)}.mc-benefit{display:flex;align-items:center;gap:12px;padding:8px 19px;border-right:1px solid var(--line)}.mc-benefit:last-child{border:0}.mc-benefit-icon{display:grid;place-items:center;width:44px;height:44px;flex-shrink:0;background:var(--teal-l);color:var(--teal);border-radius:12px;font-size:26px}.mc-benefit strong,.mc-benefit small{display:block}.mc-benefit strong{font-size:12px;color:var(--ink);line-height:1.5}.mc-benefit small{font-size:10px;color:var(--mut);line-height:1.6;margin-top:4px}
+.medicare-public .mc-section{margin:75px 0 0}.mc-section-heading{display:flex;justify-content:space-between;align-items:end;gap:18px;margin-bottom:24px}.medicare-public .section-title{font-size:26px;font-weight:700;color:var(--ink);margin:10px 0}.medicare-public .section-description{font-size:13px;color:var(--mut);line-height:1.8;margin:0}.mc-text-link{color:var(--teal-d);font-size:12px;font-weight:600;white-space:nowrap}.mc-text-link span{margin-left:5px}.medicare-public .mc-specialty-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.medicare-public .specialty-card{position:relative;background:#fff;border:1px solid var(--line);border-radius:16px;padding:25px;min-height:170px;transition:transform .18s,box-shadow .18s,border-color .18s;cursor:pointer}.medicare-public .specialty-card:hover{transform:translateY(-4px);box-shadow:0 10px 28px rgba(20,40,43,.07);border-color:#b5ded8}.mc-specialty-icon{width:46px;height:46px;border-radius:13px;background:var(--teal-l);display:grid;place-items:center;color:var(--teal);font-size:26px}.medicare-public .specialty-card h3{font-size:15px;margin:16px 0 7px}.medicare-public .specialty-card p{font-size:12px;line-height:1.7;color:var(--mut);margin:0;max-width:280px}.mc-card-arrow{position:absolute;right:22px;top:30px;color:var(--teal);font-size:20px}
+.medicare-public .mc-steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}.medicare-public .feature-card{padding:24px;background:#fff;border:1px solid var(--line);border-radius:16px;position:relative;min-height:170px}.medicare-public .feature-icon{width:44px;height:44px;border-radius:12px;background:var(--teal-l);color:var(--teal-d);display:grid;place-items:center;font-size:16px;font-weight:700;margin-bottom:19px}.medicare-public .feature-card h3{font-size:14px;margin:0 0 9px;color:var(--ink)}.medicare-public .feature-card p{font-size:12px;color:var(--mut);line-height:1.7;margin:0}.medicare-public .mc-cta{display:flex;align-items:center;justify-content:space-between;gap:25px;padding:33px 42px;margin:75px 0 65px;border:1px solid #c6e7e2;border-radius:20px;background:linear-gradient(110deg,#e3f4f1,#f8fdfc)}.medicare-public .mc-cta h2{font-size:23px;margin:10px 0}.medicare-public .mc-cta p{font-size:12px;color:#5d7779;margin:0}.mc-cta .btn{flex-shrink:0}
+.medicare-public .mc-footer{background:#fff;border-top:1px solid var(--line);padding:48px max(32px,calc((100vw - 1370px)/2)) 18px;color:var(--ink)}.medicare-public .mc-footer-content{display:grid;grid-template-columns:2.2fr repeat(3,1fr);gap:40px;max-width:1370px;margin:auto}.mc-footer-brand{color:var(--teal-d);font-size:23px}.mc-footer-brand strong{margin-left:6px}.medicare-public .mc-footer p{max-width:330px;color:var(--mut);font-size:12px;line-height:1.9}.medicare-public .mc-footer h3{font-size:13px;margin:0 0 16px}.medicare-public .mc-footer a{display:block;color:#62777a;font-size:12px;margin:0 0 12px}.medicare-public .mc-footer a:hover{color:var(--teal)}.mc-copyright{text-align:center;border-top:1px solid var(--line);margin:35px auto 0;padding:20px 0 0;color:var(--mut);font-size:11px;max-width:1370px}
+/* JS hiện tại tạo menu tài khoản động: hỗ trợ đúng các class cũ */
+.medicare-public .patient-account{position:relative}.medicare-public .patient-account-toggle{display:flex;align-items:center;gap:9px;border:1px solid var(--line);background:#fff;padding:6px 10px;border-radius:12px;cursor:pointer;color:var(--ink);font:inherit}.medicare-public .patient-avatar{display:grid;place-items:center;background:var(--teal-l);color:var(--teal-d);width:34px;height:34px;border-radius:50%;font-weight:700}.medicare-public .patient-account-name{font-size:12px;font-weight:600}.medicare-public .patient-dropdown{position:absolute;right:0;top:calc(100% + 8px);min-width:195px;background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:0 15px 35px rgba(20,40,43,.1);padding:8px;z-index:60}.medicare-public .patient-dropdown.hidden{display:none}.medicare-public .patient-dropdown a,.medicare-public .patient-dropdown button{display:block;width:100%;text-align:left;border:0;background:none;color:var(--ink);font:inherit;font-size:12px;padding:10px;border-radius:8px;cursor:pointer}.medicare-public .patient-dropdown a:hover,.medicare-public .patient-dropdown button:hover{background:var(--teal-l)}
+@media(max-width:1200px){.medicare-public .mc-header{padding:0 25px;gap:12px}.medicare-public .mc-nav a{padding:10px;font-size:12px}.mc-brand-text strong{font-size:21px}.mc-hero-copy{padding-left:38px}.mc-benefit{padding:8px 12px}.mc-benefit-icon{width:38px;height:38px}}
+@media(max-width:900px){.medicare-public .mc-header{height:auto;min-height:76px;flex-wrap:wrap;padding:12px 20px}.medicare-public .mc-nav{order:3;width:100%;justify-content:center;overflow-x:auto}.medicare-public .mc-container{width:calc(100% - 36px)}.medicare-public .mc-hero{grid-template-columns:1fr}.mc-hero-copy{padding:45px 36px 25px}.mc-hero-art{min-height:280px}.mc-doctor-illustration{transform:translateX(-50%) scale(.78);transform-origin:bottom center}.mc-art-circle{right:calc(50% - 230px);top:0}.mc-benefits{grid-template-columns:repeat(2,1fr);margin:18px 0 0}.mc-benefit:nth-child(2){border:0}.mc-benefit:nth-child(-n+2){border-bottom:1px solid var(--line)}.medicare-public .mc-specialty-grid{grid-template-columns:repeat(2,1fr)}.medicare-public .mc-steps{grid-template-columns:repeat(2,1fr)}.medicare-public .mc-footer-content{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.medicare-public .mc-header{gap:10px}.mc-brand-text strong{font-size:19px}.mc-brand-text small{font-size:8px}.medicare-public .mc-brand-mark{width:42px;height:42px;font-size:36px}.medicare-public .login-btn,.medicare-public .register-btn{padding:9px 10px;font-size:11px}.medicare-public .mc-nav{justify-content:flex-start}.medicare-public .mc-nav a{font-size:11px}.mc-hero-copy{padding:32px 23px 18px}.medicare-public .mc-hero h1{font-size:30px}.medicare-public .mc-hero p{font-size:12px}.mc-hero-art{min-height:225px}.mc-doctor-illustration{transform:translateX(-50%) scale(.63)}.mc-art-floating{right:8px;bottom:12px}.mc-benefits{grid-template-columns:1fr;padding:8px}.mc-benefit{border-right:0;border-bottom:1px solid var(--line)!important}.mc-benefit:last-child{border-bottom:0!important}.medicare-public .mc-specialty-grid,.medicare-public .mc-steps{grid-template-columns:1fr}.mc-section-heading{align-items:flex-start;flex-direction:column}.medicare-public .mc-section{margin-top:52px}.medicare-public .mc-cta{flex-direction:column;align-items:flex-start;padding:28px 22px;margin:50px 0}.medicare-public .mc-footer-content{grid-template-columns:1fr 1fr;gap:24px}.medicare-public .mc-footer-content>div:first-child{grid-column:1/-1}.medicare-public .mc-footer{padding:35px 22px 16px}}
+
+/* TINH CHỈNH THEO MẪU HAI BÁC SĨ - ưu tiên hơn common.css */
+.medicare-public .mc-header .mc-brand,
+.medicare-public .mc-header .mc-brand:hover {
+  background: transparent !important; border: 0 !important; box-shadow: none !important;
+  padding: 0 !important; color: #0b6f63 !important; text-decoration: none !important;
+}
+.medicare-public .mc-header .mc-brand-mark {
+  background: #e3f4f1 !important; color: #0f8f80 !important;
+  border-radius: 13px !important; width: 48px; height: 48px;
+  font-size: 42px; font-weight: 500;
+}
+.medicare-public .mc-header .mc-brand-text,
+.medicare-public .mc-header .mc-brand-text strong,
+.medicare-public .mc-header .mc-brand-text small {
+  background: transparent !important; color: #0b6f63 !important;
+  box-shadow: none !important; border: 0 !important;
+}
+.medicare-public .mc-header .mc-brand-text strong {font-size: 23px;}
+.medicare-public .mc-header .mc-brand-text small {font-size: 9px; color: #0f8f80 !important;}
+.medicare-public .mc-hero {
+  min-height: 355px; margin-top: 22px; border-radius: 18px;
+  grid-template-columns: 48% 52%;
+  background: linear-gradient(105deg,#ffffff 0%,#f4fcfb 52%,#d9f4f1 100%);
+}
+.medicare-public .mc-hero-copy {padding: 46px 15px 45px 55px;}
+.medicare-public .mc-hero h1 {
+  font-size: clamp(28px,3vw,43px); line-height: 1.2;
+  margin: 16px 0 14px; letter-spacing: -1.2px;
+}
+.medicare-public .mc-hero h1 span {color: #14282b;}
+.medicare-public .mc-hero p {font-size: 13px; line-height: 1.75; margin-bottom: 21px;}
+.medicare-public .mc-hero-art {min-height: 355px; display: flex; align-items: stretch;}
+.medicare-public .mc-hero-photo {
+  display: block; width: 100%; height: 100%; object-fit: cover;
+  object-position: center 30%; border: 0;
+  mask-image: linear-gradient(to right, transparent 0%, black 12%);
+}
+.medicare-public .mc-benefits {margin: 24px 0 0;}
+.medicare-public .mc-nav a {background: transparent;}
+.medicare-public .mc-nav a.active {background: #e3f4f1;}
+@media (max-width:900px) {
+  .medicare-public .mc-hero {grid-template-columns: 1fr;}
+  .medicare-public .mc-hero-copy {padding: 36px 30px 20px;}
+  .medicare-public .mc-hero-art {min-height: 250px; max-height: 330px;}
+  .medicare-public .mc-hero-photo {object-position:center 30%;mask-image:none;}
+}
+@media (max-width:560px) {
+  .medicare-public .mc-hero-copy {padding: 27px 22px 20px;}
+  .medicare-public .mc-hero-art {min-height: 210px;}
+  .medicare-public .mc-benefits {margin: 12px 0 0;}
+}
+
+
+
+/* Tiêu đề chính */
+.mc-hero h1 {
+    font-size: 56px;
+}
+
+/* Mô tả dưới tiêu đề */
+.mc-hero-copy p {
+    font-size: 18px;
+}
+
+/* Tiêu đề các phần */
+.mc-section .section-title {
+    font-size: 32px;
+}
+
+/* Tên chuyên khoa */
+.specialty-card h3 {
+    font-size: 21px;
+}
+
+/* Mô tả chuyên khoa */
+.specialty-card p {
+    font-size: 16px;
+}
+
+/* Nút đặt lịch */
+.mc-btn-primary,
+.mc-btn-secondary {
+    font-size: 17px;
+}

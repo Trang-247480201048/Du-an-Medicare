@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Trang chủ bệnh nhân - MediCare</title>
+<link rel="stylesheet" href="common.css">
+<link rel="stylesheet" href="trang-chu-benh-nhan.css">
+<link rel="stylesheet" href="medicare-chatbot.css">
+<script src="medicare-chatbot.js" defer></script>
+<link rel="stylesheet" href="patient-notifications.css">
+<script src="patient-auth.js"></script>
+<script src="trang-chu-benh-nhan.js" defer></script>
+<script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js" defer></script>
+<script defer>document.addEventListener('DOMContentLoaded',function(){if(window.lucide)lucide.createIcons();});</script>
+<style>
+/* Chỉ áp dụng trang bệnh nhân, không ảnh hưởng các trang khác */
+.mc-patient-home .ph-heading-icon{display:inline-flex;align-items:center;vertical-align:middle;margin-right:9px;color:#0f8f80}
+.mc-patient-home .ph-heading-icon svg{width:24px;height:24px;stroke-width:1.9}
+.mc-patient-home .ph-quick-grid a>span{display:flex;align-items:center;justify-content:center}
+.mc-patient-home .ph-quick-grid a>span svg{width:27px;height:27px;stroke:#0f8f80;stroke-width:1.8}
+.mc-patient-home .ph-specialty-grid a>span{display:flex;align-items:center;justify-content:center}
+.mc-patient-home .ph-specialty-grid a>span svg{width:33px;height:33px;stroke:#0f8f80;stroke-width:1.7}
+.mc-patient-home .ph-hero-actions a{gap:9px}
+.mc-patient-home .ph-hero-actions a svg{width:18px;height:18px;stroke-width:2}
+.mc-patient-home .ph-empty-icon svg{width:32px;height:32px;stroke:#0f8f80}
+.mc-patient-home .ph-notification{position:relative;display:grid;place-items:center;width:39px;height:39px;border:1px solid #e1eeee;background:white;border-radius:50%;color:#0b6f65;flex-shrink:0}
+.mc-patient-home .ph-notification svg{width:21px;height:21px}
+.mc-patient-home .ph-notification-dot{position:absolute;top:6px;right:7px;width:6px;height:6px;background:#e65b62;border-radius:50%}
+.mc-patient-home .ph-account-area{display:flex;align-items:center;gap:12px}
+.mc-patient-home .ph-account-btn svg{width:14px;height:14px}
+</style>
+</head>
+<body class="mc-patient-home">
+<header class="ph-header">
+  <a class="ph-brand" href="trang-chu-benh-nhan.html"><span class="ph-plus">+</span><span><strong>MediCare</strong><small>PHÒNG KHÁM ĐA KHOA</small></span></a>
+  <nav class="ph-nav" aria-label="Điều hướng bệnh nhân"><a class="active" href="trang-chu-benh-nhan.html">Trang chủ</a><a href="dat-lich.html">Đặt lịch khám</a><a href="bac-si.html">Bác sĩ</a><a href="lich-su-kham.html">Lịch hẹn của tôi</a><a href="ho-so.html">Hồ sơ sức khỏe</a></nav>
+  <div class="ph-account-area"><span class="ph-notification" title="Thông báo"><i data-lucide="bell"></i></span><div class="ph-account"><button id="phAccountBtn" class="ph-account-btn" type="button" aria-expanded="false" aria-controls="phAccountMenu"><span class="ph-avatar" id="phAvatar">BN</span><span class="ph-account-name" id="phAccountName">Bệnh nhân</span><i data-lucide="chevron-down" aria-hidden="true"></i></button><div id="phAccountMenu" class="ph-account-menu" hidden><a href="ho-so.html">Thông tin hồ sơ</a><a href="lich-su-kham.html">Lịch sử khám bệnh</a><button type="button" id="phLogout">Đăng xuất</button></div></div></div>
+</header>
+<main class="ph-main">
+  <section class="ph-hero"><div class="ph-hero-copy"><p class="ph-eyebrow">CHĂM SÓC SỨC KHỎE CÙNG MEDICARE</p><h1>Xin chào, <span id="phGreetingName">bạn</span>! <span aria-hidden="true">👋</span></h1><p>Đặt lịch khám với bác sĩ phù hợp, theo dõi lịch hẹn và quản lý hồ sơ sức khỏe ngay trên MediCare.</p><div class="ph-hero-actions"><a class="ph-primary" href="dat-lich.html"><i data-lucide="calendar-plus"></i> Đặt lịch khám</a><a class="ph-outline" href="bac-si.html"><i data-lucide="stethoscope"></i> Tìm bác sĩ</a></div></div><div class="ph-hero-visual" aria-hidden="true"><div class="ph-halo"></div><img src="medicare-bac-si.png" alt="" onerror="this.style.display='none'"><span class="ph-visual-cross">+</span></div></section>
+  <div class="ph-content-grid"><div class="ph-left">
+    <section class="ph-panel ph-appointments"><div class="ph-panel-heading"><h2><span class="ph-heading-icon"><i data-lucide="calendar-days"></i></span> Lịch khám sắp tới</h2><a href="lich-su-kham.html">Xem tất cả →</a></div><div class="ph-empty" id="phAppointmentState"><span class="ph-empty-icon"><i data-lucide="calendar-days"></i></span><h3>Theo dõi lịch khám của bạn</h3><p>Vào mục “Lịch hẹn của tôi” để xem lịch khám và trạng thái xác nhận từ hệ thống.</p><a href="lich-su-kham.html">Xem lịch hẹn →</a></div></section>
+    <section class="ph-panel ph-specialties"><div class="ph-panel-heading"><h2><span class="ph-heading-icon"><i data-lucide="layers-2"></i></span> Chuyên khoa nổi bật</h2><a href="dat-lich.html">Đặt lịch theo chuyên khoa →</a></div><div class="ph-specialty-grid"><a href="dat-lich.html" data-specialty="Tim mạch"><span><i data-lucide="heart-pulse"></i></span>Tim mạch</a><a href="dat-lich.html" data-specialty="Nội khoa"><span><i data-lucide="stethoscope"></i></span>Nội khoa</a><a href="dat-lich.html" data-specialty="Ngoại khoa"><span><i data-lucide="scissors"></i></span>Ngoại khoa</a><a href="dat-lich.html" data-specialty="Nhi khoa"><span><i data-lucide="baby"></i></span>Nhi khoa</a><a href="dat-lich.html" data-specialty="Da liễu"><span><i data-lucide="scan-face"></i></span>Da liễu</a><a href="dat-lich.html" data-specialty="Tai - Mũi - Họng"><span><i data-lucide="ear"></i></span>Tai - Mũi - Họng</a></div></section>
+  </div><aside class="ph-panel ph-quick"><div class="ph-panel-heading"><h2>Bạn muốn làm gì?</h2></div><div class="ph-quick-grid"><a href="dat-lich.html"><span><i data-lucide="calendar-plus"></i></span><strong>Đặt lịch khám</strong><small>Chọn chuyên khoa, bác sĩ</small></a><a href="lich-su-kham.html"><span><i data-lucide="calendar-days"></i></span><strong>Lịch hẹn của tôi</strong><small>Xem và quản lý lịch hẹn</small></a><a href="ho-so.html"><span><i data-lucide="scissors"></i></span><strong>Hồ sơ sức khỏe</strong><small>Lịch sử khám, kết quả</small></a><a href="bac-si.html"><span><i data-lucide="stethoscope"></i></span><strong>Tìm bác sĩ</strong><small>Thông tin bác sĩ</small></a></div><div class="ph-tip"><strong>💚 MediCare đồng hành cùng bạn</strong><p>Chủ động theo dõi lịch khám và chuẩn bị trước khi đến phòng khám.</p></div></aside></div>
+</main>
+<script src="patient-notifications.js"></script>
+</body>
+</html>

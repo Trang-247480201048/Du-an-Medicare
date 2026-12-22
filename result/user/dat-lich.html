@@ -1,257 +1,164 @@
 <!DOCTYPE html>
+
 <html lang="vi">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Đặt lịch khám - MediCare</title>
-
-    <link rel="stylesheet" href="common.css">
-    <link rel="stylesheet" href="dat-lich.css">
-</head>
-<body>
-
-<header class="header">
-    <div class="logo">
-        <span>+</span> MediCare
-    </div>
-
-    <nav>
-        <a href="trang-chu.html">Trang chủ</a>
-        <a href="dat-lich.html" class="active">Đặt lịch khám</a>
-        <a href="bac-si.html">Bác sĩ</a>
-        <a href="ho-so.html">Hồ sơ</a>
-    </nav>
-
-    <div class="auth-buttons">
-        <a href="dang-nhap.html" class="login-btn">Đăng nhập</a>
-        <a href="dang-ky.html" class="register-btn">Đăng ký</a>
-    </div>
-</header>
-
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Đặt lịch khám - MediCare</title>
+<link href="common.css" rel="stylesheet"/>
+<link href="dat-lich.css" rel="stylesheet"/>
+<link rel="stylesheet" href="medicare-layout.css">
+<link rel="stylesheet" href="medicare-chatbot.css">
+<script src="medicare-chatbot.js" defer></script>
+<link rel="stylesheet" href="patient-notifications.css">
+<script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script></head>
+<body class="mc-booking-page">
+<header class="mb-header"><a class="mb-brand" href="trang-chu-benh-nhan.html"><span class="mb-brand-plus">+</span><span><strong>MediCare</strong><small>PHÒNG KHÁM ĐA KHOA</small></span></a><nav class="mb-nav" aria-label="Điều hướng bệnh nhân"><a href="trang-chu-benh-nhan.html">Trang chủ</a><a class="active" href="dat-lich.html">Đặt lịch khám</a><a href="bac-si.html">Bác sĩ</a><a href="lich-su-kham.html">Lịch hẹn của tôi</a><a href="ho-so.html">Hồ sơ sức khỏe</a></nav><div class="mb-right"><span class="mb-bell" title="Thông báo"><i data-lucide="bell"></i></span><div class="mb-account"><button class="mb-account-btn" id="mbAccountBtn" type="button" aria-expanded="false" aria-controls="mbAccountMenu"><span class="mb-avatar" id="mbAvatar">BN</span><span id="mbAccountName" class="mb-account-name">Bệnh nhân</span><i data-lucide="chevron-down"></i></button><div class="mb-account-menu" id="mbAccountMenu" hidden><a href="ho-so.html">Thông tin hồ sơ</a><a href="lich-su-kham.html">Lịch sử khám bệnh</a><button type="button" id="mbLogout">Đăng xuất</button></div></div><div class="auth-buttons" hidden><a href="dang-nhap.html" class="login-btn">Đăng nhập</a><a href="dang-ky.html" class="register-btn">Đăng ký</a></div></div></header>
 <main>
-    <section class="booking-title">
-        <h1>Đặt lịch khám</h1>
-        <p>Chọn chuyên khoa, bác sĩ và thời gian khám phù hợp với bạn.</p>
-    </section>
+<section class="booking-title"><div class="mb-title-inner"><div class="mb-title-icon"><i data-lucide="calendar-plus-2"></i></div><div><p class="mb-kicker">CHĂM SÓC SỨC KHỎE CÙNG MEDICARE</p><h1>Đặt lịch khám</h1><p>Chọn chuyên khoa, dịch vụ, bác sĩ và thời gian khám phù hợp với bạn.</p></div><div aria-hidden="true" class="mb-hero-art"><div class="mb-art-circle"></div><i class="mb-art-calendar" data-lucide="calendar-check-2"></i><i class="mb-art-hospital" data-lucide="hospital"></i><i class="mb-art-plus" data-lucide="plus"></i></div></div></section>
+<div class="booking-container">
+<div class="progress-box"><div class="progress-step active"><span>1</span><p>Chuyên khoa & dịch vụ</p></div><div class="progress-line"></div><div class="progress-step"><span>2</span><p>Chọn bác sĩ</p></div><div class="progress-line"></div><div class="progress-step"><span>3</span><p>Chọn thời gian</p></div><div class="progress-line"></div><div class="progress-step"><span>4</span><p>Thông tin bệnh nhân</p></div><div class="progress-line"></div><div class="progress-step"><span>5</span><p>Xác nhận</p></div></div>
+<div class="booking-layout">
+<section class="booking-box">
+<div class="box-heading"><h2><i data-lucide="stethoscope"></i> Thông tin đặt lịch khám</h2><p>Vui lòng chọn chuyên khoa, dịch vụ, bác sĩ và thời gian khám.</p></div>
+<div class="mb-field-grid"><div class="form-group">
+<label for="specialty">Chuyên khoa</label>
+<select id="specialty">
+<option value="">-- Chọn chuyên khoa --</option>
+<option value="Nội khoa">Nội khoa</option>
+<option value="Ngoại khoa">Ngoại khoa</option>
+<option value="Nhi khoa">Nhi khoa</option>
+<option value="Tim mạch">Tim mạch</option>
+<option value="Da liễu">Da liễu</option>
+<option value="Tai - Mũi - Họng">Tai - Mũi - Họng</option>
+</select>
+</div><div class="form-group">
+<label for="service">Dịch vụ khám</label>
+<select id="service" disabled><option value="">-- Chọn chuyên khoa trước --</option></select>
+<small id="service-hint" style="display:block;color:#6d8588;margin-top:6px">Giá khám sẽ cập nhật theo dịch vụ được chọn.</small>
+</div></div>
+<div class="mb-field-grid"><div class="form-group">
+<label for="doctor">Bác sĩ</label>
+<select disabled="" id="doctor">
+<option value="">-- Vui lòng chọn chuyên khoa trước --</option>
+</select>
+</div></div>
 
-    <div class="booking-container">
-
-        <div class="progress-box">
-            <div class="progress-step active">
-                <span>1</span>
-                <p>Chọn bác sĩ</p>
-            </div>
-
-            <div class="progress-line"></div>
-
-            <div class="progress-step">
-                <span>2</span>
-                <p>Chọn thời gian</p>
-            </div>
-
-            <div class="progress-line"></div>
-
-            <div class="progress-step">
-                <span>3</span>
-                <p>Thông tin bệnh nhân</p>
-            </div>
-
-            <div class="progress-line"></div>
-
-            <div class="progress-step">
-                <span>4</span>
-                <p>Xác nhận</p>
-            </div>
-        </div>
-
-        <div class="booking-layout">
-
-            <section class="booking-box">
-                <div class="box-heading">
-                    <h2>Thông tin lịch khám</h2>
-                    <p>Vui lòng nhập đầy đủ thông tin bên dưới.</p>
-                </div>
-
-                <div class="form-group">
-                    <label for="specialty">Chuyên khoa</label>
-                    <select id="specialty">
-                        <option value="">-- Chọn chuyên khoa --</option>
-                        <option value="Nội khoa">Nội khoa</option>
-                        <option value="Ngoại khoa">Ngoại khoa</option>
-                        <option value="Nhi khoa">Nhi khoa</option>
-                        <option value="Tim mạch">Tim mạch</option>
-                        <option value="Da liễu">Da liễu</option>
-                        <option value="Tai - Mũi - Họng">Tai - Mũi - Họng</option>
-                    </select>
-                </div>
-
-                <div class="form-group">
-                    <label for="doctor">Bác sĩ</label>
-                    <select id="doctor" disabled>
-                        <option value="">-- Vui lòng chọn chuyên khoa trước --</option>
-                    </select>
-                </div>
-
-                <div id="doctor-preview" class="doctor-preview hidden">
-                    <div class="doctor-avatar" id="doctor-avatar">BS</div>
-
-                    <div class="doctor-info">
-                        <h3 id="doctor-name">-</h3>
-                        <p id="doctor-specialty">-</p>
-                        <span id="doctor-status">Đang làm việc</span>
-                    </div>
-                </div>
-
-                <div class="form-group">
-                    <label for="date">Ngày khám</label>
-                    <input type="date" id="date">
-                    <small>Vui lòng chọn ngày khám từ hôm nay trở đi.</small>
-                </div>
-
-                <div class="form-group">
-                    <label>Khung giờ khám</label>
-
-                    <div id="time-list" class="time-list">
-                        <p class="time-empty">
+<div class="doctor-preview hidden" id="doctor-preview">
+<div class="doctor-avatar" id="doctor-avatar">BS</div>
+<div class="doctor-info">
+<h3 id="doctor-name">-</h3>
+<p id="doctor-specialty">-</p>
+<span id="doctor-status">Đang làm việc</span>
+</div>
+</div>
+<div class="mb-field-grid"><div class="form-group">
+<label for="date">Ngày khám</label>
+<input id="date" type="date"/>
+<small>Vui lòng chọn ngày khám từ hôm nay trở đi.</small>
+</div><div class="form-group">
+<label>Khung giờ khám</label>
+<div class="time-list" id="time-list">
+<p class="time-empty">
                             Vui lòng chọn bác sĩ và ngày khám trước.
                         </p>
-                    </div>
-                </div>
+</div>
+</div></div>
 
-                <div class="form-section-title">
-                    <h2>Thông tin bệnh nhân</h2>
-                </div>
+<div class="form-section-title">
+<h2><i data-lucide="user-round"></i> Thông tin bệnh nhân</h2>
+</div>
+<div class="mb-field-grid"><div class="form-group">
+<label for="patient-name">Họ và tên</label>
+<input id="patient-name" placeholder="Nhập họ và tên" type="text"/>
+</div><div class="form-group">
+<label for="patient-phone">Số điện thoại</label>
+<input id="patient-phone" placeholder="Nhập số điện thoại" type="tel"/>
+</div></div>
 
-                <div class="form-group">
-                    <label for="patient-name">Họ và tên</label>
-                    <input
-                        type="text"
-                        id="patient-name"
-                        placeholder="Nhập họ và tên"
-                    >
-                </div>
-
-                <div class="form-group">
-                    <label for="patient-phone">Số điện thoại</label>
-                    <input
-                        type="tel"
-                        id="patient-phone"
-                        placeholder="Nhập số điện thoại"
-                    >
-                </div>
-
-                <div class="form-group">
-                    <label for="reason">
+<div class="form-group">
+<label for="reason">
                         Lý do khám <span>(không bắt buộc)</span>
-                    </label>
-
-                    <textarea
-                        id="reason"
-                        rows="4"
-                        placeholder="Mô tả ngắn gọn triệu chứng hoặc lý do khám..."
-                    ></textarea>
-                </div>
-
-                <div class="booking-warning">
-                    <strong>Lưu ý:</strong>
+</label>
+<textarea id="reason" placeholder="Mô tả ngắn gọn triệu chứng hoặc lý do khám..." rows="4"></textarea>
+</div>
+<div class="booking-warning">
+<strong>Lưu ý:</strong>
                     Vui lòng kiểm tra kỹ thông tin trước khi xác nhận đặt lịch.
                 </div>
-
-                <div class="confirmation-box">
-                    <h2>Xác nhận thông tin</h2>
-
-                    <div class="confirm-row">
-                        <span>Chuyên khoa</span>
-                        <strong id="confirm-specialty">-</strong>
-                    </div>
-
-                    <div class="confirm-row">
-                        <span>Bác sĩ</span>
-                        <strong id="confirm-doctor">-</strong>
-                    </div>
-
-                    <div class="confirm-row">
-                        <span>Ngày khám</span>
-                        <strong id="confirm-date">-</strong>
-                    </div>
-
-                    <div class="confirm-row">
-                        <span>Khung giờ</span>
-                        <strong id="confirm-time">-</strong>
-                    </div>
-
-                    <div class="confirm-row">
-                        <span>Giá khám</span>
-                        <strong id="confirm-price">-</strong>
-                    </div>
-                </div>
-
-                <button type="button" id="booking-btn" class="booking-btn">
+<div class="confirmation-box">
+<h2><i data-lucide="clipboard-check"></i> Xác nhận thông tin</h2>
+<div class="confirm-row">
+<span>Chuyên khoa</span>
+<strong id="confirm-specialty">-</strong>
+</div>
+<div class="confirm-row"><span>Dịch vụ khám</span><strong id="confirm-service">-</strong></div>
+<div class="confirm-row">
+<span>Bác sĩ</span>
+<strong id="confirm-doctor">-</strong>
+</div>
+<div class="confirm-row">
+<span>Ngày khám</span>
+<strong id="confirm-date">-</strong>
+</div>
+<div class="confirm-row">
+<span>Khung giờ</span>
+<strong id="confirm-time">-</strong>
+</div>
+<div class="confirm-row">
+<span>Giá khám</span>
+<strong id="confirm-price">-</strong>
+</div>
+</div>
+<button class="booking-btn" id="booking-btn" type="button">
                     Xác nhận đặt lịch
                 </button>
-
-                <div id="success-box" class="success-box hidden">
-                    <div class="success-icon">✓</div>
-                    <h2>Đặt lịch thành công!</h2>
-                    <p>Lịch khám của bạn đã được ghi nhận.</p>
-                    <p>
+<div class="success-box hidden" id="success-box">
+<div class="success-icon">✓</div>
+<h2>Đặt lịch thành công!</h2>
+<p>Lịch khám của bạn đã được ghi nhận.</p>
+<p>
                         Mã lịch khám:
                         <strong id="booking-code">-</strong>
-                    </p>
-                </div>
-            </section>
-
-            <aside class="booking-summary">
-                <div class="summary-card">
-                    <h2>Thông tin lịch khám</h2>
-
-                    <div class="summary-item">
-                        <span>Chuyên khoa</span>
-                        <strong id="summary-specialty">-</strong>
-                    </div>
-
-                    <div class="summary-item">
-                        <span>Bác sĩ</span>
-                        <strong id="summary-doctor">-</strong>
-                    </div>
-
-                    <div class="summary-item">
-                        <span>Ngày khám</span>
-                        <strong id="summary-date">-</strong>
-                    </div>
-
-                    <div class="summary-item">
-                        <span>Khung giờ</span>
-                        <strong id="summary-time">-</strong>
-                    </div>
-
-                    <div class="summary-item">
-                        <span>Giá khám</span>
-                        <strong id="summary-price">-</strong>
-                    </div>
-                </div>
-            </aside>
-
-        </div>
-    </div>
+</p>
+</div>
+</section>
+<aside class="booking-summary">
+<div class="summary-card">
+<h2><i data-lucide="calendar-check-2"></i> Thông tin lịch khám</h2>
+<div class="summary-item"><i data-lucide="layers-2"></i>
+<span>Chuyên khoa</span>
+<strong id="summary-specialty">-</strong>
+</div>
+<div class="summary-item"><i data-lucide="clipboard-list"></i><span>Dịch vụ khám</span><strong id="summary-service">-</strong></div>
+<div class="summary-item"><i data-lucide="user-round"></i>
+<span>Bác sĩ</span>
+<strong id="summary-doctor">-</strong>
+</div>
+<div class="summary-item"><i data-lucide="calendar-days"></i>
+<span>Ngày khám</span>
+<strong id="summary-date">-</strong>
+</div>
+<div class="summary-item"><i data-lucide="clock-3"></i>
+<span>Khung giờ</span>
+<strong id="summary-time">-</strong>
+</div>
+<div class="summary-item"><i data-lucide="wallet"></i>
+<span>Giá khám</span>
+<strong id="summary-price">-</strong>
+</div>
+</div>
+<div class="mb-tips"><h3><i data-lucide="info"></i> Lưu ý khi đặt lịch</h3><ul><li>Chọn đúng chuyên khoa và bác sĩ phù hợp.</li><li>Đến trước giờ hẹn ít nhất 15 phút.</li><li>Mang theo giấy tờ tùy thân và hồ sơ khám (nếu có).</li></ul></div></aside>
+</div>
+</div>
 </main>
-
-<footer class="footer">
-    <div class="footer-content">
-        <div>
-            <h3>MediCare</h3>
-            <p>Hệ thống đặt lịch khám bệnh trực tuyến.</p>
-        </div>
-
-        <div>
-            <h3>Liên hệ</h3>
-            <p>Hotline: 1900 1234</p>
-            <p>Email: support@medicare.vn</p>
-        </div>
-    </div>
-</footer>
-
-<script src="dat-lich.js"></script>
+<footer class="mb-footer">© MediCare · Chăm sóc sức khỏe cùng bạn</footer>
+<script src="patient-auth.js"></script>
+<script src="dat-lich.js?v=services-20261121"></script>
 <script src="tai-khoan.js"></script>
+<script src="dat-lich-tien-trinh.js"></script>
+<script src="dat-lich-header.js"></script>
+<script>document.addEventListener("DOMContentLoaded", function(){ if(window.lucide) lucide.createIcons(); });</script>
+<script src="patient-notifications.js"></script>
 </body>
 </html>

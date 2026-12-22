@@ -1,3 +1,4 @@
+@import url('https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap');
 /* ================================
    TRANG ĐẶT LỊCH KHÁM
 ================================ */
@@ -219,7 +220,7 @@
     background: #087f8c;
     color: white;
     font-weight: bold;
-    font-size: 17px;
+    font-size: 19px;
 }
 
 .doctor-info h3 {
@@ -608,3 +609,70 @@
         text-align: right;
     }
 }
+
+
+/* ===== MEDICARE PATIENT BOOKING REDESIGN ===== */
+
+body.mc-booking-page{--mb-teal:#0f8f80;--mb-dark:#0b6f63;--mb-ink:#172e35;--mb-muted:#70878f;--mb-line:#e1eded;margin:0;background:#f3f9fa;color:var(--mb-ink);font-family:'Be Vietnam Pro',sans-serif;font-size:14px}
+.mc-booking-page *{box-sizing:border-box}
+.mc-booking-page a{text-decoration:none}
+.mc-booking-page button,.mc-booking-page input,.mc-booking-page select,.mc-booking-page textarea{font-family:inherit}
+.mc-booking-page [data-lucide]{width:21px;height:21px;stroke-width:1.9;vertical-align:middle}
+.mb-header{height:84px;background:#fff;border-bottom:1px solid var(--mb-line);display:flex;align-items:center;justify-content:space-between;gap:22px;padding:0 max(28px,calc((100vw - 1480px)/2));position:sticky;top:0;z-index:50}
+.mb-brand{display:flex;align-items:center;gap:11px;flex-shrink:0;color:var(--mb-dark)}
+.mb-brand-plus{display:grid;place-items:center;width:42px;height:42px;background:linear-gradient(145deg,#007c75,#0da69a);color:white;font-size:35px;font-weight:800;border-radius:11px;line-height:1}
+.mb-brand strong{display:block;font-size:25px;letter-spacing:-.8px;line-height:1.15}.mb-brand small{display:block;font-size:10px;letter-spacing:.3px;font-weight:700;color:var(--mb-teal)}
+.mb-nav{display:flex;gap:5px;align-items:center}.mb-nav a{font-size:13px;font-weight:600;color:#344e56;padding:13px 15px;border-radius:13px;white-space:nowrap}.mb-nav a.active,.mb-nav a:hover{background:#e2f5f2;color:var(--mb-dark)}
+.mb-right{display:flex;align-items:center;gap:18px}.mb-bell{color:var(--mb-dark);display:flex;align-items:center}.mb-header .auth-buttons{display:flex;align-items:center;gap:9px}.mb-header .auth-buttons a{font-size:12px;border-radius:12px;padding:10px 14px}.mb-header .login-btn{color:var(--mb-dark);background:#e9f7f5}.mb-header .register-btn{color:white;background:var(--mb-teal)}
+.mc-booking-page .booking-title{text-align:left;padding:0;background:linear-gradient(105deg,#f1fdfc 0%,#e6f9f7 65%,#d2f4ef 100%);border-bottom:1px solid #d5f0ec;overflow:hidden}
+.mb-title-inner{max-width:1480px;min-height:192px;margin:auto;padding:30px 28px;display:flex;align-items:center;gap:24px;position:relative}
+.mb-title-icon{width:77px;height:77px;display:grid;place-items:center;background:#e0f7f3;border:1px solid #c2eae4;border-radius:20px;color:var(--mb-teal);flex-shrink:0}.mb-title-icon svg{width:44px;height:44px}
+.mc-booking-page .booking-title h1{font-size:36px;color:var(--mb-ink);margin:2px 0 7px;letter-spacing:-1px;font-weight:800}.mc-booking-page .booking-title p{font-size:14px;color:#506a75}.mc-booking-page .booking-title .mb-kicker{font-size:10px;font-weight:800;letter-spacing:1.5px;color:var(--mb-teal)}
+.mb-hero-art{position:absolute;right:40px;top:0;width:430px;height:100%;color:#14a99d}.mb-art-circle{position:absolute;width:340px;height:250px;border-radius:55% 45% 0 0;background:#c7f1eb;right:50px;bottom:-95px}.mb-hero-art .mb-art-calendar{position:absolute;width:130px;height:130px;right:190px;top:22px;stroke-width:1.25;filter:drop-shadow(0 12px 10px #107e7a19)}.mb-hero-art .mb-art-hospital{position:absolute;width:160px;height:160px;right:10px;top:35px;stroke-width:1.1;color:#47c8bc}.mb-hero-art .mb-art-plus{position:absolute;width:40px;height:40px;right:130px;top:14px;color:#7adbd2}
+.mc-booking-page .booking-container{width:1480px;max-width:calc(100% - 56px);margin:24px auto 65px}
+.mc-booking-page .progress-box{padding:22px 30px;margin-bottom:22px;border-radius:18px;border:1px solid var(--mb-line);box-shadow:0 8px 24px #0b4c5010;justify-content:space-around;gap:9px}
+.mc-booking-page .progress-step{gap:10px}.mc-booking-page .progress-step span{width:39px;height:39px;background:#e9f0f3;color:#456674;font-weight:800}.mc-booking-page .progress-step p{font-size:12px;font-weight:600}.mc-booking-page .progress-step.active{color:var(--mb-dark)}.mc-booking-page .progress-step.active span{background:var(--mb-teal);color:#fff}.mc-booking-page .progress-line{flex:1;width:auto;max-width:90px;height:2px;margin:0 8px;background:#dce6e9}
+.mc-booking-page .booking-layout{grid-template-columns:minmax(0,1.8fr) minmax(310px,.94fr);gap:22px}
+.mc-booking-page .booking-box,.mc-booking-page .summary-card{border:1px solid var(--mb-line);border-radius:19px;box-shadow:0 8px 28px #0b4c5010;background:#fff}
+.mc-booking-page .booking-box{padding:30px}.mc-booking-page .box-heading{margin-bottom:30px}.mc-booking-page .box-heading h2{display:flex;align-items:center;gap:12px;color:var(--mb-ink);font-size:22px;font-weight:800}.mc-booking-page .box-heading h2 svg{width:29px;height:29px;color:var(--mb-teal)}.mc-booking-page .box-heading p{font-size:13px;color:var(--mb-muted)}
+.mb-field-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 22px}.mc-booking-page .form-group{min-width:0;margin-bottom:24px}.mc-booking-page .form-group label{font-size:13px;font-weight:700;color:var(--mb-ink);margin-bottom:10px}.mc-booking-page .form-group input,.mc-booking-page .form-group select,.mc-booking-page .form-group textarea{font-family:inherit;border:1px solid #d6e5e8;border-radius:11px;padding:14px 15px;min-height:51px;font-size:13px;background:#fff;color:#243b46}.mc-booking-page .form-group textarea{min-height:95px}.mc-booking-page .form-group input:focus,.mc-booking-page .form-group select:focus,.mc-booking-page .form-group textarea:focus{border-color:var(--mb-teal);box-shadow:0 0 0 3px #0f8f8017}.mc-booking-page .form-group select:disabled{background:#f2f5f7}.mc-booking-page .form-group small{font-size:11px;color:#8a9ba3}
+.mc-booking-page .doctor-preview{background:#effaf8;border-color:#cdece6;border-radius:13px}.mc-booking-page .doctor-avatar{background:var(--mb-teal)}
+.mc-booking-page .time-list{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.mc-booking-page .time-btn{font-family:inherit;border-radius:10px;border-color:#cce4e0;color:var(--mb-dark);font-size:12px}.mc-booking-page .time-btn.selected,.mc-booking-page .time-btn.selected:hover{background:var(--mb-teal)!important;border-color:var(--mb-dark)!important}.mc-booking-page .time-empty{background:#f5faf9;border:1px dashed #d0e8e5;color:#7a9397}
+.mc-booking-page .form-section-title{border-color:var(--mb-line)}.mc-booking-page .form-section-title h2,.mc-booking-page .confirmation-box h2{display:flex;align-items:center;gap:9px;color:var(--mb-ink);font-size:19px}.mc-booking-page .form-section-title h2 svg,.mc-booking-page .confirmation-box h2 svg{color:var(--mb-teal)}.mc-booking-page .confirmation-box{background:#f8fcfb;border-color:var(--mb-line);border-radius:13px}
+.mc-booking-page .booking-btn{background:var(--mb-teal);border-radius:11px;font-size:14px;padding:15px 24px;min-height:50px}.mc-booking-page .booking-btn:hover{background:var(--mb-dark)}
+.mc-booking-page .booking-summary{top:105px}.mc-booking-page .summary-card{padding:27px}.mc-booking-page .summary-card h2{font-size:19px;font-weight:800;color:var(--mb-ink);display:flex;align-items:center;gap:10px;margin-bottom:18px}.mc-booking-page .summary-card h2 svg{color:var(--mb-teal)}.mc-booking-page .summary-item{display:grid;grid-template-columns:28px 1fr auto;align-items:center;gap:10px;padding:15px 0;border-color:var(--mb-line)}.mc-booking-page .summary-item>svg{color:var(--mb-teal);background:#ecf8f6;width:27px;height:27px;padding:5px;border-radius:8px}.mc-booking-page .summary-item span{font-size:12px;margin:0;color:#647d86}.mc-booking-page .summary-item strong{font-size:12px;text-align:right;max-width:155px;overflow-wrap:anywhere}
+.mb-tips{margin-top:16px;padding:22px 25px;background:#e8f7f5;border:8px solid #fff;outline:1px solid var(--mb-line);border-radius:19px}.mb-tips h3{display:flex;align-items:center;gap:9px;margin:0 0 13px;color:var(--mb-dark);font-size:15px}.mb-tips h3 svg{color:var(--mb-teal)}.mb-tips ul{padding-left:21px;margin:0;color:#365460;font-size:12px;line-height:2}
+.mb-footer{text-align:center;color:#799197;font-size:12px;padding:20px;border-top:1px solid var(--mb-line)}
+@media(max-width:1200px){.mb-nav a{padding:10px 8px;font-size:11px}.mb-brand strong{font-size:21px}.mb-hero-art{opacity:.55}.mc-booking-page .progress-step p{font-size:11px}}
+@media(max-width:950px){.mb-header{height:auto;min-height:78px;flex-wrap:wrap;padding:12px 20px}.mb-nav{order:3;width:100%;justify-content:center;overflow:auto}.mb-hero-art{opacity:.25}.mc-booking-page .booking-layout{grid-template-columns:1fr}.mc-booking-page .booking-summary{position:static}.mc-booking-page .progress-box{justify-content:flex-start;overflow-x:auto}.mc-booking-page .progress-step{flex-shrink:0}}
+@media(max-width:640px){.mc-booking-page .booking-container{max-width:calc(100% - 24px)}.mb-title-inner{padding:22px 15px;gap:12px;min-height:150px}.mb-title-icon{width:53px;height:53px}.mb-title-icon svg{width:30px;height:30px}.mc-booking-page .booking-title h1{font-size:25px}.mc-booking-page .booking-title p{font-size:11px}.mb-hero-art{display:none}.mc-booking-page .booking-box{padding:18px}.mb-field-grid{grid-template-columns:1fr}.mc-booking-page .progress-box{padding:14px}.mc-booking-page .progress-step p{display:block}.mc-booking-page .time-list{grid-template-columns:repeat(2,1fr)}.mb-bell{display:none}}
+
+/* Trạng thái tiến trình được cập nhật tự động theo lựa chọn */
+.progress-step.completed { color: #0b8d7d; }
+.progress-step.completed span { background: #d9f4ed; color: #087c70; }
+.progress-step.active span { background: #0f8f80; color: #fff; box-shadow: 0 0 0 4px #dff6f0; }
+.progress-line.completed { background: #0f8f80; }
+
+/* Header đồng bộ 1:1 với trang chủ bệnh nhân */
+.mc-booking-page .mb-header{min-height:78px;height:auto;background:#fff;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:12px max(28px,calc((100% - 1390px)/2));border-bottom:1px solid #e1eeee;box-shadow:0 3px 12px #0b595b08;position:sticky;top:0;z-index:50}
+.mc-booking-page .mb-brand{display:flex;align-items:center;gap:10px;color:#0b6f65;flex-shrink:0;text-decoration:none}
+.mc-booking-page .mb-brand-plus{width:42px;height:42px;border-radius:11px;background:#e2f4f1;color:#0f8f80;font-size:34px;font-weight:700;line-height:1;display:grid;place-items:center}
+.mc-booking-page .mb-brand strong{display:block;font-size:23px;line-height:1.2;letter-spacing:-.7px}
+.mc-booking-page .mb-brand small{display:block;font-size:9px;font-weight:700;letter-spacing:.5px;color:#0f8f80}
+.mc-booking-page .mb-nav{display:flex;align-items:center;gap:4px}
+.mc-booking-page .mb-nav a{padding:11px 13px;color:#455f62;border-radius:10px;white-space:nowrap;font-size:12px;font-weight:600;text-decoration:none}
+.mc-booking-page .mb-nav a.active,.mc-booking-page .mb-nav a:hover{background:#e5f5f2;color:#0b6f65}
+.mc-booking-page .mb-right{display:flex;align-items:center;gap:12px}
+.mc-booking-page .mb-bell{display:grid;place-items:center;width:39px;height:39px;border:1px solid #e1eeee;background:#fff;border-radius:50%;color:#0b6f65}
+.mc-booking-page .mb-bell svg{width:21px;height:21px}
+.mc-booking-page .mb-account{position:relative;flex-shrink:0}
+.mc-booking-page .mb-account-btn{display:flex;align-items:center;gap:9px;border:0;background:#fff;cursor:pointer;color:#183033;font:700 12px 'Be Vietnam Pro',sans-serif}
+.mc-booking-page .mb-account-btn>svg{width:14px;height:14px}
+.mc-booking-page .mb-avatar{width:38px;height:38px;display:grid;place-items:center;border-radius:50%;background:#d7f2ed;color:#0b6f65;font-weight:800}
+.mc-booking-page .mb-account-name{max-width:170px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mc-booking-page .mb-account-menu{position:absolute;right:0;top:calc(100% + 12px);width:210px;background:#fff;border:1px solid #e1eeee;box-shadow:0 12px 35px #1d5d5b22;border-radius:12px;padding:7px;z-index:60}
+.mc-booking-page .mb-account-menu[hidden],.mc-booking-page .auth-buttons[hidden]{display:none!important}
+.mc-booking-page .mb-account-menu a,.mc-booking-page .mb-account-menu button{display:block;width:100%;text-align:left;background:none;border:0;color:#183033;padding:11px;border-radius:8px;cursor:pointer;font:inherit;text-decoration:none}
+.mc-booking-page .mb-account-menu a:hover,.mc-booking-page .mb-account-menu button:hover{background:#e5f5f2}
+@media(max-width:1100px){.mc-booking-page .mb-header{flex-wrap:wrap}.mc-booking-page .mb-nav{order:3;width:100%;overflow:auto;justify-content:center}}
+@media(max-width:760px){.mc-booking-page .mb-header{padding:12px 15px}.mc-booking-page .mb-nav{justify-content:flex-start}.mc-booking-page .mb-bell{display:grid}.mc-booking-page .mb-account-name{max-width:105px}}

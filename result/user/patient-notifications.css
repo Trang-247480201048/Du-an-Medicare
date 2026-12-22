@@ -1,0 +1,167 @@
+
+/* MEDICARE - THONG BAO DONG BO */
+
+.mc-notification-bell {
+    position: relative !important;
+    cursor: pointer;
+}
+
+.mc-notification-count {
+    position: absolute;
+    right: -4px;
+    top: -4px;
+    border-radius: 12px;
+    background: #c74646;
+    color: #fff;
+    padding: 2px 6px;
+    font-size: 10px;
+    font-weight: 600;
+    line-height: 1.5;
+}
+
+.mc-notification-count[hidden],
+.mc-notification-modal[hidden] {
+    display: none !important;
+}
+
+/* Nen phia sau hop thong bao */
+
+.mc-notification-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 99999;
+    background: #112e3499;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+/* Hop thong bao */
+
+.mc-notification-dialog {
+    position: relative;
+    background: #fff;
+    border-radius: 18px;
+    width: min(100%, 520px);
+    padding: 30px;
+    max-height: 90vh;
+    overflow: auto;
+    scrollbar-width: thin;
+    color: #183033;
+    font-family: 'Be Vietnam Pro', sans-serif;
+    font-size: 13px;
+    line-height: 1.6;
+    box-sizing: border-box;
+}
+
+.mc-notification-dialog h2 {
+    margin: 0 0 20px;
+    padding-right: 35px;
+    font-size: 21px;
+    font-weight: 700;
+    line-height: 1.5;
+    color: #183033;
+}
+
+.mc-notification-hint {
+    margin: 0;
+    color: #607780;
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+/* Nut dong */
+
+.mc-notification-close {
+    position: absolute;
+    right: 18px;
+    top: 18px;
+    border: 0;
+    background: #eaf7f5;
+    border-radius: 50%;
+    width: 35px;
+    height: 35px;
+    display: grid;
+    place-items: center;
+    color: #183033;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    padding: 0;
+}
+
+.mc-notification-close:hover {
+    background: #d5eeea;
+}
+
+/* Tung email */
+
+.mc-notification-item {
+    border: 1px solid #dce8e6;
+    border-radius: 10px;
+    padding: 12px;
+    margin: 10px 0;
+    overflow-wrap: anywhere;
+    background: #fff;
+}
+
+.mc-notification-item[open] {
+    background: #f5fbfa;
+}
+
+.mc-notification-item.is-unread {
+    border-left: 4px solid #0f8f80;
+}
+
+.mc-notification-item summary {
+    cursor: pointer;
+    font-size: 15px;
+    font-weight: 700;
+    color: #0b6f63;
+    line-height: 1.6;
+}
+
+.mc-notification-item summary:focus:not(:focus-visible) {
+    outline: none;
+}
+
+.mc-notification-item summary:focus-visible {
+    outline: 2px solid #0f8f80;
+    outline-offset: 3px;
+    border-radius: 3px;
+}
+
+.mc-notification-item small {
+    display: block;
+    color: #607780;
+    font-size: 13px;
+    margin: 0;
+    line-height: 1.6;
+}
+
+.mc-notification-item p {
+    margin: 0;
+    color: #183033;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.mc-notification-empty {
+    text-align: center;
+    color: #607780;
+    padding: 20px 10px;
+}
+
+@media (max-width: 560px) {
+    .mc-notification-dialog {
+        padding: 22px;
+        max-height: 90vh;
+    }
+
+    .mc-notification-dialog h2 {
+        font-size: 19px;
+    }
+}

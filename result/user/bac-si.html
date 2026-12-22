@@ -5,10 +5,18 @@
 <title>Đội ngũ bác sĩ - MediCare</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="bac-si.css">
+<link rel="stylesheet" href="common.css"><link rel="stylesheet" href="bac-si.css">
 <link rel="stylesheet" href="medicare-layout.css">
+<link rel="stylesheet" href="medicare-chatbot.css">
+<script src="medicare-chatbot.js" defer></script>
+<link rel="stylesheet" href="patient-notifications.css">
 
 <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js" defer></script>
+
+<style>
+/* Bổ sung vào modal hiện có; không sửa CSS dùng chung */
+.mc-service-section{margin:24px 0 18px}.mc-service-section h3{margin:0 0 6px;font-size:19px;color:#16343a}.mc-service-section .mc-service-note{color:#769099;font-size:13px;margin:0 0 14px}.mc-service-list{display:grid;gap:11px}.mc-service-row{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:14px 16px;background:#f3faf8;border:1px solid #d5ebe7;border-radius:14px}.mc-service-row h4{margin:0 0 5px;font-size:14px;line-height:1.55;color:#153840}.mc-service-row small{color:#7b9299;font-size:12px}.mc-service-action{display:flex;flex-direction:column;align-items:flex-end;gap:8px;flex-shrink:0}.mc-service-price{font-size:16px;font-weight:800;color:#0f8f80;white-space:nowrap}.mc-service-book{background:#0f8f80;border:0;border-radius:9px;color:#fff;padding:9px 12px;font-weight:700;cursor:pointer}.mc-service-book:hover{background:#0b6f63}.mc-service-message{background:#f2f9f7;border-radius:10px;padding:14px;color:#607e84;font-size:13px}.doctor-modal .modal-content{max-height:90vh;overflow-y:auto}@media(max-width:560px){.mc-service-row{flex-direction:column;align-items:stretch}.mc-service-action{align-items:stretch}.mc-service-book{width:100%}}
+</style>
 </head>
 <body class="mc-doctors">
 <header class="mc-header">
@@ -31,7 +39,15 @@
 </div></section>
 <section class="doctor-cta"><div><h2>Bạn đã tìm được bác sĩ phù hợp?</h2><p>Chọn thời gian thuận tiện và đặt lịch khám trực tuyến.</p></div><a href="dat-lich.html" class="cta-btn"><i data-lucide="calendar-plus"></i> Đặt lịch khám</a></section>
 </section></main>
-<div id="doctorModal" class="doctor-modal" role="dialog" aria-modal="true" aria-labelledby="modalDoctorName"><div class="modal-content"><button type="button" id="closeModal" class="close-modal" aria-label="Đóng">&times;</button><div class="modal-header"><div id="modalAvatar" class="modal-avatar">BS</div><div><h2 id="modalDoctorName">Bác sĩ</h2><p id="modalSpecialty">Chuyên khoa</p></div></div><div class="doctor-detail-grid"><div class="detail-item"><span>Học vị</span><strong id="modalDegree">-</strong></div><div class="detail-item"><span>Kinh nghiệm</span><strong id="modalExperience">-</strong></div><div class="detail-item"><span>Chuyên môn</span><strong id="modalSkills">-</strong></div></div><div class="doctor-description"><h3>Giới thiệu</h3><p id="modalDescription">Thông tin đang cập nhật.</p></div><button type="button" id="modalBookBtn" class="modal-book-btn">Đặt lịch khám</button></div></div>
+<div id="doctorModal" class="doctor-modal" role="dialog" aria-modal="true" aria-labelledby="modalDoctorName"><div class="modal-content"><button type="button" id="closeModal" class="close-modal" aria-label="Đóng">&times;</button><div class="modal-header"><div id="modalAvatar" class="modal-avatar">BS</div><div><h2 id="modalDoctorName">Bác sĩ</h2><p id="modalSpecialty">Chuyên khoa</p></div></div><div class="doctor-detail-grid"><div class="detail-item"><span>Học vị</span><strong id="modalDegree">-</strong></div><div class="detail-item"><span>Kinh nghiệm</span><strong id="modalExperience">-</strong></div><div class="detail-item"><span>Chuyên môn</span><strong id="modalSkills">-</strong></div></div><div class="doctor-description"><h3>Giới thiệu</h3><p id="modalDescription">Thông tin đang cập nhật.</p></div><section class="mc-service-section" aria-label="Dịch vụ bác sĩ phụ trách">
+<h3>Dịch vụ bác sĩ phụ trách</h3>
+<p class="mc-service-note">Giá theo dịch vụ được cập nhật trực tiếp từ MediCare.</p>
+<div id="modalServices" class="mc-service-list" aria-live="polite"><p class="mc-service-message">Đang tải dịch vụ...</p></div>
+</section>
+<button type="button" id="modalBookBtn" class="modal-book-btn">Chọn dịch vụ để đặt lịch</button></div></div>
 <footer class="footer"><div class="footer-content"><div><div class="footer-logo">✚ MediCare</div><p>Đặt lịch khám và quản lý sức khỏe dễ dàng cùng MediCare.</p></div><div><h3>Liên hệ</h3><p>Thông tin hỗ trợ vui lòng xem tại phòng khám.</p></div></div><div class="footer-bottom">© 2026 MediCare</div></footer>
-<script src="bac-si.js"></script><script src="tai-khoan.js"></script><script>document.addEventListener('DOMContentLoaded',function(){if(window.lucide)lucide.createIcons();});</script>
+
+<script src="patient-auth.js">
+</script><script src="bac-si.js"></script><script src="tai-khoan.js"></script><script>document.addEventListener('DOMContentLoaded',function(){if(window.lucide)lucide.createIcons();});</script>
+<script src="patient-notifications.js"></script>
 </body></html>

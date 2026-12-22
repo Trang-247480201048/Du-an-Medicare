@@ -1,0 +1,411 @@
+@import url('https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap');
+
+/* ==========================================================
+   MEDICARE – LAYOUT CHUNG (header đồng bộ theo trang chủ bệnh nhân)
+   Thứ tự gắn: common.css -> <trang>.css -> medicare-layout.css
+   Hỗ trợ cả 3 họ class: ph-* (trang chủ), mb-* (đặt lịch), mc-* (chung)
+   và class do tai-khoan.js sinh ra: patient-*
+   ========================================================== */
+
+:root {
+    --mc-primary: #0d8e81;
+    --mc-primary-dark: #0b6f65;
+    --mc-mint: #e5f5f2;
+    --mc-background: #f5fafb;
+    --mc-border: #e1eeee;
+    --mc-text: #183033;
+    --mc-muted: #6c8589;
+
+    /* Chỉnh nhanh header tại đây */
+    --mc-nav-size: 13px;
+    --mc-account-size: 14px;
+    --mc-account-weight: 700;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: var(--mc-background);
+    color: var(--mc-text);
+    font-family: 'Be Vietnam Pro', sans-serif;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+/* ==========================================================
+   HEADER
+   Tiền tố ":root body" để thắng các rule header còn sót
+   trong file CSS riêng của từng trang (vd .mc-booking-page .mb-header)
+   ========================================================== */
+
+:root body :is(.ph-header, .mb-header, .mc-header) {
+    min-height: 78px;
+    height: auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 12px max(28px, calc((100% - 1390px) / 2));
+    background: #fff;
+    border-bottom: 1px solid var(--mc-border);
+    box-shadow: 0 3px 12px #0b595b08;
+    position: sticky;
+    top: 0;
+    z-index: 50;
+
+    /* khoá font để không phụ thuộc body của từng trang */
+    font-family: 'Be Vietnam Pro', system-ui, sans-serif;
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+:root body :is(.ph-header, .mb-header, .mc-header) * {
+    box-sizing: border-box;
+}
+
+:root body :is(.ph-header, .mb-header, .mc-header) a {
+    text-decoration: none;
+}
+
+:root body :is(.ph-header, .mb-header, .mc-header) button {
+    font: inherit;
+}
+
+/* ---------- Logo ---------- */
+:root body :is(.ph-header, .mb-header, .mc-header) :is(.ph-brand, .mb-brand, .mc-brand) {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-shrink: 0;
+    width: auto;
+    padding: 0;
+    background: transparent;
+    border: 0;
+    color: var(--mc-primary-dark);
+}
+
+:root body :is(.ph-header, .mb-header, .mc-header) :is(.ph-plus, .mb-brand-plus, .mc-logo-mark) {
+    width: 42px;
+    height: 42px;
+    display: grid;
+    place-items: center;
+    border-radius: 11px;
+    background: #e2f4f1;
+    color: var(--mc-primary);
+    font-size: 34px;
+    font-weight: 700;
+    line-height: 1;
+}
+
+:root body :is(.ph-header, .mb-header, .mc-header) :is(.ph-brand, .mb-brand, .mc-brand-copy) strong {
+    display: block;
+    color: var(--mc-primary-dark);
+    font-size: 23px;
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: -.7px;
+}
+
+:root body :is(.ph-header, .mb-header, .mc-header) :is(.ph-brand, .mb-brand, .mc-brand-copy) small {
+    display: block;
+    color: var(--mc-primary);
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: .5px;
+}
+
+:root body :is(.ph-header, .mb-header, .mc-header) .mc-brand-copy {
+    display: block;
+    padding: 0;
+    background: transparent;
+}
+
+/* ---------- Menu ---------- */
+:root body :is(.ph-header, .mb-header, .mc-header) :is(.ph-nav, .mb-nav, .mc-nav) {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 4px;
+    width: auto;
+}
+
+:root body :is(.ph-header, .mb-header, .mc-header) :is(.ph-nav, .mb-nav, .mc-nav) a {
+    display: inline-flex;
+    align-items: center;
+    padding: 11px 13px;
+    border-radius: 10px;
+    color: #455f62;
+    font-size: var(--mc-nav-size);
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+:root body :is(.ph-header, .mb-header, .mc-header) :is(.ph-nav, .mb-nav, .mc-nav) a:hover,
+:root body :is(.ph-header, .mb-header, .mc-header) :is(.ph-nav, .mb-nav, .mc-nav) a.active {
+    background: var(--mc-mint);
+    color: var(--mc-primary-dark);
+}
+
+/* ---------- Khu vực bên phải ---------- */
+:root body :is(.ph-header, .mb-header, .mc-header) :is(.mb-right, .mc-header-right) {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 12px;
+}
+
+/* Chuông */
+:root body :is(.ph-header, .mb-header, .mc-header) :is(.ph-notification, .mb-bell, .mc-bell) {
+    width: 42px;
+    height: 42px;
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    border: 1px solid var(--mc-border);
+    border-radius: 50%;
+    background: #fff;
+    color: var(--mc-primary-dark);
+}
+
+:root body :is(.ph-header, .mb-header, .mc-header) :is(.ph-notification, .mb-bell, .mc-bell) svg {
+    width: 22px;
+    height: 22px;
+}
+
+/* Nút đăng nhập / đăng ký (khi chưa đăng nhập) */
+:root body :is(.ph-header, .mb-header, .mc-header) .auth-buttons {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+}
+
+:root body :is(.ph-header, .mb-header, .mc-header) .auth-buttons a {
+    padding: 10px 14px;
+    border-radius: 10px;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+:root body :is(.ph-header, .mb-header, .mc-header) .login-btn {
+    background: #e9f7f5;
+    color: var(--mc-primary-dark);
+}
+
+:root body :is(.ph-header, .mb-header, .mc-header) .register-btn {
+    background: var(--mc-primary);
+    color: #fff;
+}
+
+/* ---------- Tài khoản ---------- */
+:root body :is(.ph-header, .mb-header, .mc-header) :is(.ph-account, .mb-account, .patient-account) {
+    position: relative;
+    flex-shrink: 0;
+}
+
+:root body :is(.ph-header, .mb-header, .mc-header) :is(.ph-account-btn, .mb-account-btn, .patient-account-toggle) {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+    color: var(--mc-text);
+    font-family: inherit;
+    font-size: var(--mc-account-size);
+    font-weight: var(--mc-account-weight);
+    line-height: 1.8;
+    cursor: pointer;
+}
+
+:root body :is(.ph-header, .mb-header, .mc-header) :is(.ph-account-btn, .mb-account-btn, .patient-account-toggle):hover {
+    background: transparent;
+    border: 0;
+    box-shadow: none;
+}
+
+:root body :is(.ph-header, .mb-header, .mc-header) :is(.ph-account-btn, .mb-account-btn, .patient-account-toggle):focus-visible {
+    outline: 2px solid var(--mc-primary);
+    outline-offset: 5px;
+}
+
+:root body :is(.ph-header, .mb-header, .mc-header) :is(.ph-avatar, .mb-avatar, .patient-avatar, .mc-account-avatar) {
+    width: 38px;
+    height: 38px;
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: #d7f2ed;
+    color: var(--mc-primary-dark);
+    font-size: 14px;
+    font-weight: 800;
+    line-height: 1;
+}
+
+:root body :is(.ph-header, .mb-header, .mc-header) :is(.ph-account-name, .mb-account-name, .patient-account-name, .mc-account-name) {
+    max-width: 170px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    color: var(--mc-text);
+    font-family: inherit;
+    font-size: var(--mc-account-size);
+    font-weight: var(--mc-account-weight);
+    line-height: 1.8;
+}
+
+/* Mũi tên: trang chủ/đặt lịch có sẵn svg */
+:root body :is(.ph-header, .mb-header, .mc-header) :is(.ph-account-btn, .mb-account-btn) > svg {
+    width: 14px;
+    height: 14px;
+    flex-shrink: 0;
+}
+
+/* Mũi tên cho nút do tai-khoan.js tạo (chưa có svg) */
+:root body :is(.ph-header, .mb-header, .mc-header) .patient-account-toggle::after {
+    content: "";
+    display: block;
+    width: 7px;
+    height: 7px;
+    margin: -4px 3px 0 5px;
+    border-right: 1.5px solid currentColor;
+    border-bottom: 1.5px solid currentColor;
+    transform: rotate(45deg);
+    flex-shrink: 0;
+}
+
+/* ---------- Menu tài khoản (dropdown) ---------- */
+:root body :is(.ph-header, .mb-header, .mc-header) :is(.ph-account-menu, .mb-account-menu, .patient-dropdown) {
+    position: absolute;
+    right: 0;
+    top: calc(100% + 12px);
+    width: 210px;
+    padding: 7px;
+    background: #fff;
+    border: 1px solid var(--mc-border);
+    border-radius: 12px;
+    box-shadow: 0 12px 35px #1d5d5b22;
+    z-index: 60;
+}
+
+:root body :is(.ph-header, .mb-header, .mc-header) :is(.ph-account-menu, .mb-account-menu, .patient-dropdown) :is(a, button) {
+    display: block;
+    width: 100%;
+    padding: 11px;
+    border: 0;
+    border-radius: 8px;
+    background: none;
+    color: var(--mc-text);
+    font-family: inherit;
+    font-size: 14px;
+    line-height: 1.5;
+    text-align: left;
+    cursor: pointer;
+}
+
+:root body :is(.ph-header, .mb-header, .mc-header) :is(.ph-account-menu, .mb-account-menu, .patient-dropdown) :is(a, button):hover {
+    background: var(--mc-mint);
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 1100px) {
+    :root body :is(.ph-header, .mb-header, .mc-header) {
+        flex-wrap: wrap;
+    }
+
+    :root body :is(.ph-header, .mb-header, .mc-header) :is(.ph-nav, .mb-nav, .mc-nav) {
+        order: 3;
+        width: 100%;
+        overflow-x: auto;
+        justify-content: center;
+    }
+}
+
+@media (max-width: 760px) {
+    :root body :is(.ph-header, .mb-header, .mc-header) {
+        padding: 12px 15px;
+    }
+
+    :root body :is(.ph-header, .mb-header, .mc-header) :is(.ph-nav, .mb-nav, .mc-nav) {
+        justify-content: flex-start;
+    }
+
+    :root body :is(.ph-header, .mb-header, .mc-header) :is(.ph-account-name, .mb-account-name, .patient-account-name, .mc-account-name) {
+        max-width: 105px;
+    }
+}
+
+
+/* ==========================================================
+   BANNER TIÊU ĐỀ TRANG CON – giống hero trang chủ bệnh nhân
+   (thẻ bo góc, có lề hai bên, cùng bề rộng với nội dung)
+   ========================================================== */
+
+/* Lớp ngoài: bỏ nền/viền tràn ngang, chỉ còn khoảng cách */
+:root body .booking-title {
+    width: min(1330px, calc(100% - 60px));
+    max-width: none;
+    margin: 28px auto 0;
+    padding: 0;
+    background: none;
+    border: 0;
+    overflow: visible;
+}
+
+/* Lớp trong: chính là thẻ banner */
+:root body .booking-title .mb-title-inner {
+    max-width: none;
+    min-height: 275px;
+    margin: 0;
+    padding: 34px 42px;
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    position: relative;
+    overflow: hidden;
+    border: 1px solid #d6eeeb;
+    border-radius: 20px;
+    background: linear-gradient(100deg, #f2fdfb 0%, #e6f9f7 50%, #b9e9e5 100%);
+}
+
+/* Khối nội dung chữ phía trên hình minh hoạ */
+:root body .booking-title .mb-title-inner > :not(.mb-hero-art) {
+    position: relative;
+    z-index: 2;
+}
+
+/* Hình minh hoạ bên phải nằm gọn trong thẻ */
+:root body .booking-title .mb-hero-art {
+    right: 30px;
+}
+
+/* Khối nội dung bên dưới banner cùng bề rộng với banner */
+:root body .booking-container {
+    width: min(1330px, calc(100% - 60px));
+    max-width: none;
+    margin: 19px auto 65px;
+}
+
+@media (max-width: 760px) {
+    :root body .booking-title,
+    :root body .booking-container {
+        width: calc(100% - 28px);
+    }
+
+    :root body .booking-title {
+        margin-top: 18px;
+    }
+
+    :root body .booking-title .mb-title-inner {
+        min-height: 155px;
+        padding: 26px;
+    }
+}
